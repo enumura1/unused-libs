@@ -20,6 +20,7 @@ npm run build && node dist/cli.js examples
 | `src/template.ts` | Go template syntax |
 | `src/html.ts` | Finds scripts in a page |
 | `src/script.ts` | Reads a script without running it |
+| `src/gocode.ts` | What Go code can insert into a page |
 | `src/known.ts` | Libraries that need special treatment |
 | `src/analyze.ts` | Decides used, UNUSED or REVIEW |
 

@@ -24,6 +24,9 @@ const CHART = `${CDN}chart.js@4`;
 const tag = (...urls: string[]) => urls.map((u) => `<script src="${u}"></script>`).join('\n');
 const page = (head: string, script = '', body = '') => `<!doctype html><html>${head}<body>${body}<script>${script}</script></body></html>`;
 
+/** A Go project that lets html/template escape everything. */
+const GO = { 'go.mod': 'module x', 'main.go': 'package main\n\nimport "html/template"\n\nvar t = template.Must(template.ParseGlob("*"))\n' };
+
 async function run(files: Record<string, string>, target = '.') {
   const cwd = await mkdtemp(path.join(tmpdir(), 'unused-libs-'));
   for (const [name, text] of Object.entries(files)) {
@@ -38,6 +41,7 @@ const verdict = async (script: string, body = '', url = CHART) => (await run({ '
 
 test('the Safecast case', async () => {
   const r = await run({
+    ...GO,
     'map.html': page(
       tag(`${CDN}leaflet@1.9.4/dist/leaflet.js`, `${CDN}leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js`, CHART, `${CDN}hammerjs@2.0.8`, `${CDN}chartjs-plugin-zoom@2.0.1`),
       `const cfg = { auto: {{if .Auto}}true{{else}}false{{end}}, zoom: {{.Zoom}} };
@@ -119,13 +123,50 @@ describe('must never be called unused', () => {
     expect(r.of('chart.js').verdict).toBe('review');
   });
   test('mentioned in a fragment that Go code may insert', async () => {
-    const r = await run({ 'a.html': page(tag(CHART) + '{{.Body}}'), 'part.html': '<script>new Chart()</script>' });
+    const r = await run({ ...GO, 'a.html': page(tag(CHART) + '{{.Body}}'), 'part.html': '<script>new Chart()</script>' });
     expect(r.of('chart.js').verdict).toBe('review');
   });
+  describe('values printed by a template', () => {
+    const goWith = (code: string, pkg = 'html') => ({ 'go.mod': 'module x', 'main.go': `package main\n\nimport "${pkg}/template"\n\n${code}\n` });
+    const html = page(tag(CHART), '', '{{.Body}}');
+    const js = page(tag(CHART), 'var a = {{.Data}};');
+    const of = async (files: Record<string, string>) => (await run(files)).of('chart.js');
+
+    test('without Go code to check', async () => {
+      const l = await of({ 'a.html': html });
+      expect(l.verdict).toBe('review');
+      expect(l.reasons[0]).toContain('no Go code was found');
+    });
+    test('from template.HTML in page text', async () => {
+      const l = await of({ 'a.html': html, ...goWith('func f(s string) any { return template.HTML(s) }') });
+      expect(l.verdict).toBe('review');
+      expect(l.reasons[0]).toContain('main.go:5 makes unescaped template.HTML');
+    });
+    test('from template.JS in a script', async () => {
+      expect((await of({ 'a.html': js, ...goWith('func f(s string) any { return template.JS(s) }') })).verdict).toBe('review');
+    });
+    test('from text/template', async () => {
+      expect((await of({ 'a.html': html, ...goWith('', 'text') })).verdict).toBe('review');
+    });
+    test('when Go code writes the call itself', async () => {
+      const l = await of({ 'a.html': page(tag(CHART)), ...goWith('const s = `<script>new Chart(x)</script>`') });
+      expect(l.verdict).toBe('review');
+      expect(l.reasons[0]).toContain('main.go:5');
+    });
+  });
+
   test('pages written for another template engine', async () => {
     expect(await verdict('', '{% include "charts.html" %}')).toBe('review');
     expect(await verdict('', '<%= render "charts" %>')).toBe('review');
   });
+});
+
+test('escaped values are not a reason for doubt', async () => {
+  const text = page(tag(CHART), 'var a = {{.Data}};', '<h1 title="{{.T}}">{{.T}}</h1>');
+  expect((await run({ 'web/a.html': text, ...GO })).of('chart.js').verdict).toBe('unused');
+  // template.HTML cannot reach a page that prints nothing as text.
+  const go = { 'go.mod': 'module x', 'main.go': 'package main\n\nimport "html/template"\n\nfunc f(s string) any { return template.HTML(s) }' };
+  expect((await run({ 'a.html': page('<title>{{.T}}</title>' + tag(CHART)), ...go })).of('chart.js').verdict).toBe('unused');
 });
 
 test('jQuery plugins', async () => {

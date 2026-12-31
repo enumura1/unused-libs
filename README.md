@@ -65,7 +65,7 @@ Exit codes: `0` done, `1` unused library found (with `--fail`), `2` error.
 
 ## How it works
 
-1. **Reads each page.** In Go templates, every `if` / `else` branch is checked.
+1. **Reads each page.** In Go templates, every `if` / `else` branch is checked. Your Go code is read too, to see whether it can insert scripts.
 2. **Finds the globals each library creates**, such as `Chart` or `$`. Library code is parsed and **never run**. Downloads come only from well-known public CDNs unless you allow another host.
 3. **Follows your code** from what runs on load, through function calls and `onclick` attributes, to see whether it reaches those globals. A library used only by a function nobody calls is still unused.
 
@@ -79,7 +79,7 @@ Exit codes: `0` done, `1` unused library found (with `--fail`), `2` error.
 
 ## Limits
 
-- HTML or scripts that your server code builds as strings are not seen.
+- For Go, values printed by a template are checked through your Go code: anything made with `template.HTML`, `template.JS` or `text/template` leads to REVIEW. HTML made inside Go packages you import is not seen.
 - Stylesheets are not checked.
 - Pages with ERB, PHP or Jinja tags only ever get REVIEW.
 

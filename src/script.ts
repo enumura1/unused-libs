@@ -56,6 +56,8 @@ export interface TopLevelFunction {
 export interface ScriptFacts {
   facts: Fact[];
   functions: TopLevelFunction[];
+  /** The search for possible values was cut short, so facts may be missing. */
+  incomplete: boolean;
 }
 
 const GLOBAL_OBJECTS = new Set(['window', 'self', 'globalThis', 'global', 'top', 'parent', 'frames']);
@@ -91,7 +93,7 @@ export const words = (s: string): string[] => s.match(/[A-Za-z_$][\w$]*/g) ?? []
 /** Returns null when the code does not parse. */
 export function analyzeScript(
   code: string,
-  opts: { module?: boolean; builtins: ReadonlySet<string> },
+  opts: { module?: boolean; builtins: ReadonlySet<string>; maxRounds?: number },
 ): ScriptFacts | null {
   const parsed = parseSync('script.js', code, {
     lang: 'js',
@@ -288,9 +290,11 @@ export function analyzeScript(
     fn.params.forEach((p: Node, i: number) => { if (args[i]) flow(p, args[i]); });
   };
 
+  // Sets only grow, so this always settles. The limit is for pathological input.
+  const maxRounds = opts.maxRounds ?? 200;
   const flows = nodes.filter((n) =>
     n.type === 'VariableDeclarator' || n.type === 'AssignmentExpression' || n.type === 'CallExpression' || isFn(n));
-  for (let round = 0; changed && round < 12; round++) {
+  for (let round = 0; changed && round < maxRounds; round++) {
     changed = false;
     for (const n of flows) {
       if (n.type === 'VariableDeclarator') flow(n.id, n.init);
@@ -312,6 +316,8 @@ export function analyzeScript(
       } else for (const p of n.params) if (p.type === 'AssignmentPattern') flow(p.left, p.right);
     }
   }
+
+  const incomplete = changed;
 
   // ---- pass 3: collect facts
   const facts: Fact[] = [];
@@ -418,5 +424,5 @@ export function analyzeScript(
     else if (s.type === 'VariableDeclaration')
       for (const d of s.declarations) if (d.id.type === 'Identifier' && isFn(d.init)) functions.push({ name: d.id.name, start: d.start, end: d.end });
   }
-  return { facts, functions };
+  return { facts, functions, incomplete };
 }
