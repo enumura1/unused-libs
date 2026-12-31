@@ -22,7 +22,6 @@ jobs:
         os: [ubuntu-latest]
         node: [20, 22, 24]
         include:
-          - { os: macos-latest, node: 24 }
           - { os: windows-latest, node: 24 }
     steps:
       - uses: actions/checkout@v7
@@ -59,6 +58,23 @@ jobs:
           "$cli" examples --markdown | tee -a "$GITHUB_STEP_SUMMARY"
           "$cli" examples --json > "$RUNNER_TEMP/report.json"
           node .github/check-example.mjs "$RUNNER_TEMP/report.json"
+
+  # GitHub's macOS machines are often busy, so a pull request does not wait for them.
+  # This runs after each merge and every week instead.
+  macos:
+    if: github.event_name != 'pull_request'
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: node dist/cli.js --version
 
   # The one check that branch rules need to require.
   ci-ok:
