@@ -1,27 +1,71 @@
-import type { Report } from './analyze.js';
+import { styleText } from 'node:util';
+import type { LibraryResult, Report } from './analyze.js';
 
 const kb = (n: number): string => `${(n / 1024).toFixed(1)} KB`;
 const LABEL = { unused: 'UNUSED', review: 'REVIEW', used: 'used', service: 'skipped' } as const;
+const COLOR = { unused: 'red', review: 'yellow', used: 'green', service: 'gray' } as const;
 
-export function formatReport(report: Report): string {
+/** URLs come from the scanned files, so do not let them control the terminal. */
+const clean = (s: string): string => s.replace(/[\u0000-\u001f\u007f-\u009f]/g, '?');
+
+interface Totals { unused: LibraryResult[]; review: number }
+
+function totals(libraries: LibraryResult[]): Totals {
+  return {
+    unused: libraries.filter((l) => l.verdict === 'unused'),
+    review: libraries.filter((l) => l.verdict === 'review').length,
+  };
+}
+
+function savings(unused: LibraryResult[]): string {
+  const n = unused.length;
+  const bytes = unused.reduce((sum, l) => sum + (l.gzipBytes ?? 0), 0);
+  return `Removing ${n} unused ${n === 1 ? 'library' : 'libraries'} saves ${n} ${n === 1 ? 'request' : 'requests'} and about ${kb(bytes)} (gzip).`;
+}
+
+const heading = (files: string[]): string =>
+  files.length > 3 ? `${files.slice(0, 3).join(', ')} and ${files.length - 3} more (checked together)` : files.join(', ');
+
+const summary = (report: Report): string => {
+  const t = totals(report.pages.flatMap((p) => p.libraries));
+  return `${report.scannedFiles} file(s) scanned: ${t.unused.length} unused, ${t.review} to review.`;
+};
+
+export function formatReport(report: Report, options: { color?: boolean } = {}): string {
+  const paint = (style: Parameters<typeof styleText>[0], text: string) =>
+    options.color ? styleText(style, text, { validateStream: false }) : text;
   const out: string[] = [];
-  let unused = 0;
-  let review = 0;
   for (const p of report.pages) {
-    out.push(p.files.length > 3 ? `${p.files.slice(0, 3).join(', ')} and ${p.files.length - 3} more (checked together)` : p.files.join(', '));
-    let bytes = 0;
-    let n = 0;
+    out.push(paint('bold', clean(heading(p.files))));
     for (const l of p.libraries) {
       const size = l.gzipBytes === undefined ? '' : `  ${kb(l.gzipBytes)}`;
-      out.push(`  ${LABEL[l.verdict].padEnd(8)}${l.url}${size}`);
-      if (l.verdict === 'unused' || l.verdict === 'review') for (const r of l.reasons) out.push(`          ${l.file}:${l.line}  ${r}`);
-      if (l.verdict === 'unused') { n++; bytes += l.gzipBytes ?? 0; }
-      if (l.verdict === 'review') review++;
+      out.push(`  ${paint(COLOR[l.verdict], LABEL[l.verdict].padEnd(8))}${clean(l.url)}${paint('gray', size)}`);
+      if (l.verdict === 'unused' || l.verdict === 'review')
+        for (const r of l.reasons) out.push(paint('gray', `          ${clean(`${l.file}:${l.line}  ${r}`)}`));
     }
-    if (n) out.push(`  -> Removing ${n} unused ${n === 1 ? 'library' : 'libraries'} saves ${n} ${n === 1 ? 'request' : 'requests'} and about ${kb(bytes)} (gzip).`);
-    unused += n;
+    const { unused } = totals(p.libraries);
+    if (unused.length) out.push(`  -> ${paint('bold', savings(unused))}`);
     out.push('');
   }
-  out.push(`${report.scannedFiles} file(s) scanned: ${unused} unused, ${review} to review.`);
+  out.push(summary(report));
+  return out.join('\n');
+}
+
+/** For pull request descriptions and GitHub job summaries. */
+export function formatMarkdown(report: Report): string {
+  const text = (s: string) => clean(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\|/g, '\\|');
+  const code = (s: string) => `\`${clean(s).replace(/`/g, '').replace(/\|/g, '\\|')}\``;
+  const out: string[] = ['## Unused libraries', ''];
+  for (const p of report.pages) {
+    const rows = p.libraries.filter((l) => l.verdict === 'unused' || l.verdict === 'review');
+    if (!rows.length) continue;
+    out.push(`### ${text(heading(p.files))}`, '', '| Result | Library | Size (gzip) | Why |', '|---|---|---:|---|');
+    for (const l of rows)
+      out.push(`| ${LABEL[l.verdict]} | ${code(l.url)} | ${l.gzipBytes === undefined ? '?' : kb(l.gzipBytes)} | ${text(`${l.file}:${l.line}: ${l.reasons.join('; ')}`)} |`);
+    const { unused } = totals(p.libraries);
+    if (unused.length) out.push('', `**${savings(unused)}**`);
+    out.push('');
+  }
+  out.push(summary(report));
   return out.join('\n');
 }
