@@ -51,3 +51,10 @@ test('unreadable lookups are reported', () => {
 test('returns null for code that does not parse', () => {
   expect(analyzeScript('var a = ;', { builtins })).toBeNull();
 });
+
+test('says so when it stops before the facts settle', () => {
+  const code = 'var c = b, b = a, a = window; c.Foo = 1';
+  expect(analyzeScript(code, { builtins, maxRounds: 1 })!.incomplete).toBe(true);
+  expect(analyzeScript(code, { builtins })!.incomplete).toBe(false);
+  expect(names(code, 'write')).toContain('Foo');
+});
