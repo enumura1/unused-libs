@@ -1,0 +1,422 @@
+import { parseSync } from 'oxc-parser';
+
+/**
+ * Static facts about one script. Nothing here ever runs the script.
+ *
+ * The hard part is minified UMD code such as
+ *   !function(t,e){t.Chart=e()}(this,function(){...})
+ * so we track which local variables can hold the global object, a function,
+ * a constant string, or the value of a named global.
+ */
+type Node = any;
+
+interface Binding {
+  global: boolean;
+  /** Globals this may refer to, or be a member of. */
+  names: Set<string>;
+  /** Globals this may be exactly equal to. */
+  exact: Set<string>;
+  strings: Set<string>;
+  fns: Set<Node>;
+}
+
+interface Scope {
+  parent: Scope | null;
+  fn: boolean;
+  vars: Map<string, Binding>;
+}
+
+export type FactKind =
+  | 'read' // global read: `Chart` or `window.Chart`
+  | 'write' // global created
+  | 'prop' // any other property name: `x.foo`
+  | 'text' // word inside a string
+  | 'extend' // property added to a named global: `L.foo = ...`
+  | 'dynamic-read' // `window[expr]`, eval
+  | 'dynamic-write'
+  | 'patch' // changes a built-in: `Array.prototype.x = ...`
+  | 'loads-script';
+
+export interface Fact {
+  kind: FactKind;
+  name: string;
+  /** For `extend`: the global being extended. */
+  target?: string;
+  /** For `extend`: set on the global itself (or `$.fn`), not deeper inside it. */
+  direct?: boolean;
+  offset: number;
+}
+
+export interface TopLevelFunction {
+  name: string;
+  start: number;
+  end: number;
+}
+
+export interface ScriptFacts {
+  facts: Fact[];
+  functions: TopLevelFunction[];
+}
+
+const GLOBAL_OBJECTS = new Set(['window', 'self', 'globalThis', 'global', 'top', 'parent', 'frames']);
+const isFn = (n: Node): boolean =>
+  n?.type === 'FunctionExpression' || n?.type === 'FunctionDeclaration' || n?.type === 'ArrowFunctionExpression';
+
+function children(node: Node): Node[] {
+  const out: Node[] = [];
+  for (const key in node) {
+    if (key === 'type' || key === 'start' || key === 'end' || key === 'range') continue;
+    const v = node[key];
+    if (Array.isArray(v)) {
+      for (const x of v) if (x && typeof x.type === 'string') out.push(x);
+    } else if (v && typeof v.type === 'string') out.push(v);
+  }
+  return out;
+}
+
+function patternIds(p: Node, out: Node[] = []): Node[] {
+  if (!p) return out;
+  switch (p.type) {
+    case 'Identifier': out.push(p); break;
+    case 'ObjectPattern': for (const q of p.properties) patternIds(q.type === 'RestElement' ? q.argument : q.value, out); break;
+    case 'ArrayPattern': for (const q of p.elements) patternIds(q, out); break;
+    case 'AssignmentPattern': patternIds(p.left, out); break;
+    case 'RestElement': patternIds(p.argument, out); break;
+  }
+  return out;
+}
+
+export const words = (s: string): string[] => s.match(/[A-Za-z_$][\w$]*/g) ?? [];
+
+/** Returns null when the code does not parse. */
+export function analyzeScript(
+  code: string,
+  opts: { module?: boolean; builtins: ReadonlySet<string> },
+): ScriptFacts | null {
+  const parsed = parseSync('script.js', code, {
+    lang: 'js',
+    sourceType: opts.module ? 'module' : 'script',
+    preserveParens: false,
+  });
+  if (parsed.errors.some((e) => e.severity === 'Error')) return null;
+  const program: Node = parsed.program;
+
+  // ---- pass 1: scopes and declarations
+  const scopeOf = new Map<Node, Scope>(); // identifier/this/function -> scope it is evaluated in
+  const parentOf = new Map<Node, Node>();
+  const declared = new Set<Node>(); // identifiers that only declare
+  const nodes: Node[] = [];
+  const thisFn = new Map<Node, Node | null>(); // ThisExpression -> owning non-arrow function
+
+  const newScope = (parent: Scope | null, fn: boolean): Scope => ({ parent, fn, vars: new Map() });
+  const root = newScope(null, true);
+  const declare = (scope: Scope, name: string): Binding => {
+    let b = scope.vars.get(name);
+    if (!b) scope.vars.set(name, (b = { global: false, names: new Set(), exact: new Set(), strings: new Set(), fns: new Set() }));
+    return b;
+  };
+  const fnScope = (s: Scope): Scope => { while (!s.fn) s = s.parent!; return s; };
+
+  const work: [Node, Scope, Node | null][] = [[program, root, null]];
+  while (work.length) {
+    const [node, outer, owner] = work.pop()!;
+    let scope = outer;
+    let own = owner;
+    nodes.push(node);
+    if (isFn(node)) {
+      if (node.type === 'FunctionDeclaration' && node.id) {
+        // Also hoist out of blocks, as sloppy mode does.
+        const b = declare(fnScope(outer), node.id.name);
+        b.fns.add(node);
+        if (outer !== fnScope(outer)) declare(outer, node.id.name).fns.add(node);
+        declared.add(node.id);
+      }
+      scope = newScope(outer, true);
+      if (node.type === 'FunctionExpression' && node.id) {
+        declare(scope, node.id.name).fns.add(node);
+        declared.add(node.id);
+      }
+      if (node.type !== 'ArrowFunctionExpression') { own = node; declare(scope, 'arguments'); }
+      for (const p of node.params) for (const id of patternIds(p)) { declare(scope, id.name); declared.add(id); }
+    } else if (['BlockStatement', 'ForStatement', 'ForInStatement', 'ForOfStatement', 'SwitchStatement', 'CatchClause', 'StaticBlock'].includes(node.type)) {
+      scope = newScope(outer, false);
+      if (node.type === 'CatchClause') for (const id of patternIds(node.param)) { declare(scope, id.name); declared.add(id); }
+    } else if (node.type === 'VariableDeclaration') {
+      const target = node.kind === 'var' ? fnScope(outer) : outer;
+      for (const d of node.declarations) for (const id of patternIds(d.id)) { declare(target, id.name); declared.add(id); }
+    } else if (node.type === 'ClassDeclaration' && node.id) {
+      declare(outer, node.id.name);
+      declared.add(node.id);
+    } else if (node.type === 'ClassExpression' && node.id) {
+      scope = newScope(outer, false);
+      declare(scope, node.id.name);
+      declared.add(node.id);
+    } else if (/^Import(Default|Namespace)?Specifier$/.test(node.type)) {
+      declare(outer, node.local.name);
+      declared.add(node.local);
+      if (node.imported) declared.add(node.imported);
+    }
+    scopeOf.set(node, scope);
+    if (node.type === 'ThisExpression') thisFn.set(node, own);
+    for (const c of children(node)) {
+      parentOf.set(c, node);
+      work.push([c, scope, own]);
+    }
+  }
+
+  const lookup = (id: Node): Binding | null => {
+    for (let s: Scope | null = scopeOf.get(id) ?? root; s; s = s.parent) {
+      const b = s.vars.get(id.name);
+      if (b) return b;
+    }
+    return null;
+  };
+
+  // Identifiers that are names rather than variable references.
+  const isName = (id: Node): boolean => {
+    const p = parentOf.get(id);
+    if (!p) return false;
+    if (p.type === 'MemberExpression') return p.property === id && !p.computed;
+    if (p.type === 'Property' || p.type === 'MethodDefinition' || p.type === 'PropertyDefinition')
+      return p.key === id && !p.computed && !(p.shorthand && p.value === id);
+    return p.type === 'LabeledStatement' || p.type === 'BreakStatement' || p.type === 'ContinueStatement' ||
+      p.type === 'MetaProperty' || p.type === 'ExportSpecifier';
+  };
+
+  // ---- pass 2: what can each variable hold?
+  const globalThisFns = new Set<Node>(); // functions called with this === window
+
+  const isGlobal = (n: Node): boolean => {
+    switch (n?.type) {
+      case 'Identifier': { const b = lookup(n); return b ? b.global : GLOBAL_OBJECTS.has(n.name); }
+      case 'ThisExpression': { const f = thisFn.get(n); return f ? globalThisFns.has(f) : !opts.module; }
+      case 'ConditionalExpression': return isGlobal(n.consequent) || isGlobal(n.alternate);
+      case 'LogicalExpression': return isGlobal(n.left) || isGlobal(n.right);
+      case 'AssignmentExpression': return isGlobal(n.right);
+      case 'SequenceExpression': return isGlobal(n.expressions.at(-1));
+      case 'MemberExpression': return !n.computed && GLOBAL_OBJECTS.has(n.property.name) && isGlobal(n.object);
+      case 'CallExpression': case 'NewExpression': {
+        // Function("return this")()
+        const c = n.callee;
+        const inner = c?.type === 'CallExpression' || c?.type === 'NewExpression' ? c : null;
+        if (inner && inner.callee.type === 'Identifier' && inner.callee.name === 'Function') return true;
+        return [...fnsOf(c)].some((f) => f.type === 'ArrowFunctionExpression' && f.body.type !== 'BlockStatement' && isGlobal(f.body));
+      }
+    }
+    return false;
+  };
+
+  const propName = (n: Node): string[] => {
+    if (!n.computed) return [n.property.name];
+    return [...stringsOf(n.property)];
+  };
+
+  const stringsOf = (n: Node): Set<string> => {
+    if (n?.type === 'Literal' && typeof n.value === 'string') return new Set([n.value]);
+    if (n?.type === 'TemplateLiteral' && !n.expressions.length) return new Set([n.quasis[0].value.cooked ?? '']);
+    if (n?.type === 'Identifier') return lookup(n)?.strings ?? new Set();
+    return new Set();
+  };
+
+  /** Names of globals this expression may refer to, following member access. */
+  const namesOf = (n: Node): Set<string> => {
+    switch (n?.type) {
+      case 'Identifier': {
+        const b = lookup(n);
+        if (b) return b.names;
+        return GLOBAL_OBJECTS.has(n.name) ? new Set() : new Set([n.name]);
+      }
+      case 'MemberExpression':
+        if (isGlobal(n.object)) return new Set(propName(n));
+        return namesOf(n.object);
+      case 'AssignmentExpression': return new Set([...namesOf(n.right), ...(n.left.type === 'MemberExpression' ? namesOf(n.left) : [])]);
+      case 'LogicalExpression': return new Set([...namesOf(n.left), ...namesOf(n.right)]);
+      case 'ConditionalExpression': return new Set([...namesOf(n.consequent), ...namesOf(n.alternate)]);
+      case 'SequenceExpression': return namesOf(n.expressions.at(-1));
+    }
+    return new Set();
+  };
+
+  /** Like namesOf, but only when the expression is the global itself or its `fn`. */
+  const exactOf = (n: Node): Set<string> => {
+    switch (n?.type) {
+      case 'Identifier': {
+        const b = lookup(n);
+        if (b) return b.exact;
+        return GLOBAL_OBJECTS.has(n.name) ? new Set() : new Set([n.name]);
+      }
+      case 'MemberExpression':
+        if (isGlobal(n.object)) return new Set(propName(n));
+        return !n.computed && n.property.name === 'fn' ? exactOf(n.object) : new Set();
+      case 'AssignmentExpression': return new Set([...exactOf(n.right), ...(n.left.type === 'MemberExpression' ? exactOf(n.left) : [])]);
+      case 'LogicalExpression': return new Set([...exactOf(n.left), ...exactOf(n.right)]);
+      case 'ConditionalExpression': return new Set([...exactOf(n.consequent), ...exactOf(n.alternate)]);
+      case 'SequenceExpression': return exactOf(n.expressions.at(-1));
+    }
+    return new Set();
+  };
+
+  const fnsOf = (n: Node): Set<Node> => {
+    if (isFn(n)) return new Set([n]);
+    switch (n?.type) {
+      case 'Identifier': return lookup(n)?.fns ?? new Set();
+      case 'ConditionalExpression': return new Set([...fnsOf(n.consequent), ...fnsOf(n.alternate)]);
+      case 'LogicalExpression': return new Set([...fnsOf(n.left), ...fnsOf(n.right)]);
+      case 'AssignmentExpression': return fnsOf(n.right);
+      case 'SequenceExpression': return fnsOf(n.expressions.at(-1));
+    }
+    return new Set();
+  };
+
+  let changed = true;
+  const add = <T>(set: Set<T>, items: Iterable<T>) => {
+    for (const i of items) if (!set.has(i)) { set.add(i); changed = true; }
+  };
+  const flow = (target: Node, value: Node) => {
+    if (target?.type === 'AssignmentPattern') { flow(target.left, target.right); target = target.left; }
+    if (target?.type !== 'Identifier' || !value) return;
+    const b = lookup(target);
+    if (!b) return;
+    if (!b.global && isGlobal(value)) { b.global = true; changed = true; }
+    add(b.names, namesOf(value));
+    add(b.exact, exactOf(value));
+    add(b.strings, stringsOf(value));
+    add(b.fns, fnsOf(value));
+  };
+  // Parameters live in the function's own scope, so resolve them there.
+  const bindParams = (fn: Node, args: Node[]) => {
+    fn.params.forEach((p: Node, i: number) => { if (args[i]) flow(p, args[i]); });
+  };
+
+  const flows = nodes.filter((n) =>
+    n.type === 'VariableDeclarator' || n.type === 'AssignmentExpression' || n.type === 'CallExpression' || isFn(n));
+  for (let round = 0; changed && round < 12; round++) {
+    changed = false;
+    for (const n of flows) {
+      if (n.type === 'VariableDeclarator') flow(n.id, n.init);
+      else if (n.type === 'AssignmentExpression') { if (n.operator === '=' || n.operator === '||=' || n.operator === '??=') flow(n.left, n.right); }
+      else if (n.type === 'CallExpression') {
+        const c = n.callee;
+        for (const f of fnsOf(c)) {
+          bindParams(f, n.arguments);
+          if (!globalThisFns.has(f) && isFn(c)) { globalThisFns.add(f); changed = true; }
+        }
+        if (c.type === 'MemberExpression' && !c.computed && (c.property.name === 'call' || c.property.name === 'apply')) {
+          for (const f of fnsOf(c.object)) {
+            const args = c.property.name === 'call' ? n.arguments.slice(1)
+              : n.arguments[1]?.type === 'ArrayExpression' ? n.arguments[1].elements : [];
+            bindParams(f, args);
+            if (!globalThisFns.has(f) && isGlobal(n.arguments[0])) { globalThisFns.add(f); changed = true; }
+          }
+        }
+      } else for (const p of n.params) if (p.type === 'AssignmentPattern') flow(p.left, p.right);
+    }
+  }
+
+  // ---- pass 3: collect facts
+  const facts: Fact[] = [];
+  const emit = (kind: FactKind, name: string, n: Node) => facts.push({ kind, name, offset: n.start });
+  const extend = (name: string, n: Node, target: string, base: Node) =>
+    facts.push({ kind: 'extend', name, target, direct: exactOf(base).has(target), offset: n.start });
+
+  if (!opts.module) for (const name of root.vars.keys()) facts.push({ kind: 'write', name, offset: 0 });
+
+  const writeTo = (left: Node, at: Node): void => {
+    if (left.type === 'Identifier') { if (!lookup(left)) emit('write', left.name, at); return; }
+    if (left.type !== 'MemberExpression') return;
+    const props = propName(left);
+    if (isGlobal(left.object)) {
+      if (props.length) for (const p of props) emit('write', p, at);
+      else emit('dynamic-write', '', at);
+    }
+    for (const g of namesOf(left.object)) {
+      if (opts.builtins.has(g)) {
+        // `document.title = x` is normal; replacing methods on prototypes is not.
+        if (/(^|\.)prototype$/.test(memberPath(left.object))) emit('patch', g, at);
+      } else for (const p of props) extend(p, at, g, left.object);
+    }
+  };
+  const memberPath = (n: Node): string =>
+    n.type === 'MemberExpression' && !n.computed ? `${memberPath(n.object)}.${n.property.name}` : n.type === 'Identifier' ? n.name : '?';
+
+  const writeOnly = new Set<Node>();
+  for (const n of nodes) {
+    if (n.type === 'AssignmentExpression') {
+      if (n.operator === '=') writeOnly.add(n.left);
+      writeTo(n.left, n);
+    }
+  }
+  for (const n of nodes) {
+    switch (n.type) {
+      case 'Identifier':
+        if (declared.has(n) || isName(n)) break;
+        // Top-level names are shared between scripts, so using one counts as a global read.
+        if (!writeOnly.has(n)) { const b = lookup(n); if (!b || b === root.vars.get(n.name)) emit('read', n.name, n); }
+        break;
+      case 'MemberExpression': {
+        const props = propName(n);
+        if (isGlobal(n.object)) {
+          if (writeOnly.has(n)) break;
+          if (props.length) for (const p of props) emit('read', p, n);
+          else emit('dynamic-read', '', n);
+        } else for (const p of props) emit('prop', p, n);
+        break;
+      }
+      case 'VariableDeclarator':
+        if (n.id.type === 'ObjectPattern' && isGlobal(n.init))
+          for (const p of n.id.properties) if (p.type === 'Property' && !p.computed) emit('read', p.key.name ?? String(p.key.value), p);
+        break;
+      case 'Literal':
+        if (typeof n.value === 'string') for (const w of words(n.value)) emit('text', w, n);
+        break;
+      case 'TemplateElement':
+        for (const w of words(n.value.raw)) emit('text', w, n);
+        break;
+      case 'ImportExpression': emit('loads-script', 'import()', n); break;
+      case 'ImportDeclaration': emit('loads-script', 'import', n); break;
+      case 'NewExpression':
+      case 'CallExpression': {
+        const c = n.callee;
+        if (c.type === 'Identifier' && !lookup(c)) {
+          if (c.name === 'eval' || c.name === 'Function') emit('dynamic-read', c.name, n);
+          if (c.name === 'importScripts') emit('loads-script', c.name, n);
+          if ((c.name === 'setTimeout' || c.name === 'setInterval') && stringsOf(n.arguments[0]).size) emit('dynamic-read', c.name, n);
+        }
+        if (c.type !== 'MemberExpression' || c.computed) break;
+        const method = c.property.name;
+        const [a0, a1] = n.arguments;
+        if (method === 'createElement' && [...stringsOf(a0)].some((s) => s.toLowerCase() === 'script')) emit('loads-script', 'createElement', n);
+        if (method === 'getScript') emit('loads-script', method, n);
+        if ((method === 'write' || method === 'writeln') && namesOf(c.object).has('document')) emit('loads-script', 'document.write', n);
+        if (method === 'defineProperty' && c.object.type === 'Identifier' && c.object.name === 'Object' && a0) {
+          const names = stringsOf(a1);
+          if (isGlobal(a0)) { if (names.size) for (const s of names) emit('write', s, n); else emit('dynamic-write', '', n); }
+          for (const g of namesOf(a0)) {
+            if (opts.builtins.has(g)) { if (/(^|\.)prototype$/.test(memberPath(a0))) emit('patch', g, n); }
+            else for (const s of names) extend(s, n, g, a0);
+          }
+        }
+        if (method === 'extend' || method === 'assign') {
+          // $.fn.extend({ plugin() {} }), Object.assign(L, {...})
+          const base = method === 'assign' ? a0 : c.object;
+          const obj = method === 'assign' ? n.arguments.slice(1) : n.arguments;
+          if (method === 'assign' && a0 && isGlobal(a0)) emit('dynamic-write', '', n);
+          for (const g of base ? namesOf(base) : []) if (opts.builtins.has(g)) {
+            if (method === 'assign' && /(^|\.)prototype$/.test(memberPath(base))) emit('patch', g, n);
+          } else
+            for (const o of obj) if (o.type === 'ObjectExpression')
+              for (const p of o.properties) if (p.type === 'Property' && !p.computed) extend(p.key.name ?? String(p.key.value), p, g, base);
+        }
+        break;
+      }
+    }
+  }
+
+  const functions: TopLevelFunction[] = [];
+  for (const s of program.body) {
+    if (s.type === 'FunctionDeclaration' && s.id) functions.push({ name: s.id.name, start: s.start, end: s.end });
+    else if (s.type === 'VariableDeclaration')
+      for (const d of s.declarations) if (d.id.type === 'Identifier' && isFn(d.init)) functions.push({ name: d.id.name, start: d.start, end: d.end });
+  }
+  return { facts, functions };
+}
