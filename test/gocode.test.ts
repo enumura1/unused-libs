@@ -12,10 +12,10 @@ test('comments and strings are not code', () => {
 });
 
 test('conversions that switch escaping off are found, with their place', () => {
-  expect(raw('func f(s string) any { return template.HTML(s) }')).toEqual([['HTML', 'main.go:7']]);
-  expect(raw('func f(s string) any { return t.JS(s) }', 't "html/template"')).toEqual([['JS', 'main.go:7']]);
-  expect(raw('func f(s string) any { return HTML(s) }', '. "html/template"')).toEqual([['HTML', 'main.go:7']]);
-  expect(raw('type Safe template.HTML')).toEqual([['HTML', 'main.go:7']]);
+  expect(raw('func f(s string) any { return template.HTML(s) }')).toEqual([['HTML', ['main.go:7']]]);
+  expect(raw('func f(s string) any { return t.JS(s) }', 't "html/template"')).toEqual([['JS', ['main.go:7']]]);
+  expect(raw('func f(s string) any { return HTML(s) }', '. "html/template"')).toEqual([['HTML', ['main.go:7']]]);
+  expect(raw('type Safe template.HTML')).toEqual([['HTML', ['main.go:7']]]);
 });
 
 test('JSON made by json.Marshal is data, not code', () => {
@@ -45,4 +45,11 @@ func f(payload []byte) template.JS { return template.JS(payload) }`)).toHaveLeng
 
 test('text/template is noticed', () => {
   expect(go('', '"text/template"').textTemplate).toBe('main.go:4');
+});
+
+test('a large project is read in reasonable time', () => {
+  const source = `package x\n\nvar a = []string{\n${'\t"text", // note\n'.repeat(40_000)}}\n`;
+  const start = performance.now();
+  expect(readGo([{ name: 'a.go', source }]).strings).toHaveLength(40_000);
+  expect(performance.now() - start).toBeLessThan(3000); // was minutes when lines were counted for every string
 });
