@@ -1,0 +1,53 @@
+{
+  "name": "unused-libs",
+  "version": "0.0.0",
+  "description": "Find JavaScript libraries your HTML loads with <script src> but never uses. For projects without a package.json: plain HTML and Go templates.",
+  "type": "module",
+  "bin": {
+    "unused-libs": "dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepack": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/enumura1/unused-libs.git"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "globals": "^17.15.1",
+    "oxc-parser": "^0.165.1",
+    "parse5": "^8.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "bootstrap": "^5.3.9",
+    "chart.js": "^4.6.4",
+    "chartjs-plugin-zoom": "^2.0.1",
+    "d3": "^7.9.2",
+    "hammerjs": "^2.0.8",
+    "jquery": "^3.8.0",
+    "leaflet": "^1.9.4",
+    "leaflet.markercluster": "^1.5.3",
+    "lodash": "^4.18.1",
+    "moment": "^2.31.0",
+    "sortablejs": "^1.15.2",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
