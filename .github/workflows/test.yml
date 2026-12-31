@@ -3,17 +3,30 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: '23 4 * * 1' # weekly: notice when a CDN changes
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   test:
-    runs-on: ubuntu-latest
+    name: test (${{ matrix.os }}, Node ${{ matrix.node }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
     strategy:
+      fail-fast: false
       matrix:
+        os: [ubuntu-latest]
         node: [20, 22, 24]
+        include:
+          - { os: macos-latest, node: 24 }
+          - { os: windows-latest, node: 24 }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
           cache: npm
@@ -22,3 +35,36 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: node dist/cli.js --version
+
+  package:
+    name: installed package, real CDNs
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm pack --pack-destination "$RUNNER_TEMP"
+      - name: Install it the way a user would
+        run: |
+          mkdir "$RUNNER_TEMP/user" && cd "$RUNNER_TEMP/user"
+          npm init -y > /dev/null
+          npm install "$RUNNER_TEMP"/unused-libs-*.tgz
+      - name: Check the example page
+        run: |
+          cli="$RUNNER_TEMP/user/node_modules/.bin/unused-libs"
+          "$cli" examples --markdown | tee -a "$GITHUB_STEP_SUMMARY"
+          "$cli" examples --json > "$RUNNER_TEMP/report.json"
+          node .github/check-example.mjs "$RUNNER_TEMP/report.json"
+
+  # The one check that branch rules need to require.
+  ci-ok:
+    if: always()
+    needs: [test, package]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: test "${{ needs.test.result }}" = success && test "${{ needs.package.result }}" = success
