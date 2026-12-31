@@ -189,3 +189,12 @@ test('local files are matched by the end of their path', () => {
   expect(resolveLocal('/static/js/app.js?v=1', '/p/a.html', files)).toBe(files[0]);
   expect(resolveLocal('/app.js', '/p/a.html', files)).toBeNull();
 });
+
+test('the same input always gives the same report, with the hash of each file', async () => {
+  const cwd = await mkdtemp(path.join(tmpdir(), 'unused-libs-'));
+  const files = { ...GO, 'b.html': page(tag(CHART), 'new Chart()'), 'a.html': page(tag(CHART, `${CDN}jquery@3`)), 'part.html': '<p>x</p>' };
+  for (const [name, text] of Object.entries(files)) await writeFile(path.join(cwd, name), text);
+  const runs = await Promise.all(Array.from({ length: 5 }, async () => JSON.stringify(await analyze(['.'], { fetchScript, cwd }))));
+  expect(new Set(runs).size).toBe(1);
+  expect(JSON.parse(runs[0]!).pages[0].libraries[0].sha256).toMatch(/^[0-9a-f]{64}$/);
+});

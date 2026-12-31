@@ -35,6 +35,16 @@ Old pages collect `<script>` tags. Someone replaces the chart library but leaves
 
 `unused-libs` reads the pages themselves, and gives you a **reason and a line number** you can put in a pull request.
 
+## Evidence, not a guess
+
+Asking an AI "is this library used?" can give a good answer, but not one a reviewer can check. `unused-libs` uses no AI. It parses the code and applies fixed rules:
+
+- **Repeatable.** The same files give the same result, every time.
+- **Checkable.** Each result has a reason and a line number, and records the SHA-256 of the library file it read.
+- **Fixable.** A wrong result comes from a rule that can be found, corrected and covered by a test.
+
+What UNUSED claims is exact: *in the files that were read, no path from code that can run reaches this library.* It is not a proof about code the tool cannot see, so [the limits](#limits) matter.
+
 ## What the results mean
 
 | Result | Meaning | What to do |

@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readdir, readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { gzipSync } from 'node:zlib';
@@ -20,6 +21,8 @@ export interface LibraryResult {
   /** Global names the library creates. */
   globals: string[];
   gzipBytes?: number;
+  /** SHA-256 of the exact file that was checked. A URL like `chart.js@4` can change. */
+  sha256?: string;
 }
 
 export interface PageResult {
@@ -88,6 +91,7 @@ interface Lib {
   facts?: ScriptFacts;
   exports: Set<string>;
   size?: number;
+  sha256?: string;
   problem?: string;
   service?: boolean;
 }
@@ -275,6 +279,7 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
             }
           }
           lib.size = gzipSync(got.code).length;
+          lib.sha256 = createHash('sha256').update(got.code).digest('hex');
           if (got.facts) lib.facts = got.facts;
           else lib.problem = 'its code could not be parsed';
         } catch (e) {
@@ -390,6 +395,7 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
     libraries: libs.map((l) => ({
       url: l.url, file: l.file, line: l.line, ...verdicts.get(l)!, globals: [...l.exports],
       ...(l.size === undefined ? {} : { gzipBytes: l.size }),
+      ...(l.sha256 === undefined ? {} : { sha256: l.sha256 }),
     })),
     deadFunctions: [...new Map(dead.map((f) => [`${f.file}:${f.line}`, { name: f.name, file: f.file, line: f.line }])).values()],
   };

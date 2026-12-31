@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-import { readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { analyze } from './analyze.js';
 import { createFetcher } from './loader.js';
 import { formatMarkdown, formatReport } from './report.js';
+import { VERSION } from './version.js';
 
 const HELP = `Usage: unused-libs [options] <file or folder>...
 
@@ -36,7 +36,7 @@ try {
     },
   });
   if (values.version) {
-    console.log(JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version);
+    console.log(VERSION);
   } else if (values.help || !positionals.length) {
     console.log(HELP);
     if (!values.help) process.exitCode = 2;
@@ -46,7 +46,7 @@ try {
       assets: values.assets ?? [],
     });
     const color = !process.env.NO_COLOR && (process.stdout.isTTY || Boolean(process.env.FORCE_COLOR));
-    console.log(values.json ? JSON.stringify(report, null, 2)
+    console.log(values.json ? JSON.stringify({ version: VERSION, ...report }, null, 2)
       : values.markdown ? formatMarkdown(report)
       : formatReport(report, { color }));
     if (values.fail && report.pages.some((p) => p.libraries.some((l) => l.verdict === 'unused'))) process.exitCode = 1;
