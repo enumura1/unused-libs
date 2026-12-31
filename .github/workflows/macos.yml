@@ -1,0 +1,29 @@
+name: macOS
+# GitHub's macOS machines can take a long time to become free. In a workflow of
+# its own, that never holds up pull requests or the checks on main.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '41 4 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: macos
+  cancel-in-progress: true # only the newest commit matters
+
+jobs:
+  test:
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: node dist/cli.js --version
