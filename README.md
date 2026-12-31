@@ -85,7 +85,9 @@ Exit codes: `0` done, `1` unused library found (with `--fail`), `2` error.
 
 ## Contributing
 
-The most useful thing you can send is a **wrong result**: a library marked UNUSED that your page needs. Please [open an issue](https://github.com/enumura1/unused-libs/issues).
+The most useful thing you can send is a **wrong result**: a library marked UNUSED that your page needs. Please [open an issue](https://github.com/enumura1/unused-libs/issues/new/choose).
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, branches and releases.
 
 ## License
 
