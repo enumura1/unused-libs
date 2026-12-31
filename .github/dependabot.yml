@@ -5,6 +5,19 @@ updates:
     schedule: { interval: monthly }
     groups:
       npm: { patterns: ['*'] }
+    # Test inputs, not tools. Their versions are part of what the tests describe.
+    ignore:
+      - dependency-name: bootstrap
+      - dependency-name: chart.js
+      - dependency-name: chartjs-plugin-zoom
+      - dependency-name: d3
+      - dependency-name: hammerjs
+      - dependency-name: jquery
+      - dependency-name: leaflet
+      - dependency-name: leaflet.markercluster
+      - dependency-name: lodash
+      - dependency-name: moment
+      - dependency-name: sortablejs
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }
