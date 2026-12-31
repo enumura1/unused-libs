@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { analyze } from './analyze.js';
 import { createFetcher } from './loader.js';
-import { formatReport } from './report.js';
+import { formatMarkdown, formatReport } from './report.js';
 
 const HELP = `Usage: unused-libs [options] <file or folder>...
 
@@ -15,8 +15,11 @@ Options:
   --offline              use only cached downloads
   --fail                 exit with code 1 if an unused library is found
   --json                 print JSON
+  --markdown             print Markdown for a pull request or job summary
   -v, --version
-  -h, --help`;
+  -h, --help
+
+Exit codes: 0 done, 1 unused library found (with --fail), 2 error`;
 
 try {
   const { values, positionals } = parseArgs({
@@ -27,6 +30,7 @@ try {
       offline: { type: 'boolean' },
       fail: { type: 'boolean' },
       json: { type: 'boolean' },
+      markdown: { type: 'boolean' },
       version: { type: 'boolean', short: 'v' },
       help: { type: 'boolean', short: 'h' },
     },
@@ -41,7 +45,10 @@ try {
       fetchScript: createFetcher({ offline: values.offline ?? false, allowHosts: values['allow-host'] ?? [] }),
       assets: values.assets ?? [],
     });
-    console.log(values.json ? JSON.stringify(report, null, 2) : formatReport(report));
+    const color = !process.env.NO_COLOR && (process.stdout.isTTY || Boolean(process.env.FORCE_COLOR));
+    console.log(values.json ? JSON.stringify(report, null, 2)
+      : values.markdown ? formatMarkdown(report)
+      : formatReport(report, { color }));
     if (values.fail && report.pages.some((p) => p.libraries.some((l) => l.verdict === 'unused'))) process.exitCode = 1;
   }
 } catch (e) {
