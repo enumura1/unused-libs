@@ -24,10 +24,11 @@ npm run build && node dist/cli.js examples
 | `src/known.ts` | Libraries that need special treatment |
 | `src/analyze.ts` | Decides used, UNUSED or REVIEW |
 
-Two rules guide every change:
+Three rules guide every change:
 
 1. **When in doubt, say REVIEW.** Missing an unused library is fine. Calling a needed one UNUSED is a bug.
 2. **Never run library code.**
+3. **Same input, same result.** No AI, no randomness, no guessing. Every result needs a reason that a person can check.
 
 A change to results needs a test in `test/analyze.test.ts`.
 
