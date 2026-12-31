@@ -1,5 +1,5 @@
 import { parse } from 'parse5';
-import { maskForHtml } from './template.js';
+import { maskForHtml, printedValues } from './template.js';
 
 export interface ScriptTag {
   /** Raw value, may still contain template actions. */
@@ -10,7 +10,12 @@ export interface ScriptTag {
   offset: number;
 }
 
+/** Where a template prints a value: page text, inside a tag, or in a script. */
+export type Place = 'text' | 'tag' | 'script';
+
 export interface Page {
+  /** First printed value in each kind of place. */
+  values: Map<Place, number>;
   scripts: ScriptTag[];
   /** Code in on* attributes and javascript: links. */
   handlers: string[];
@@ -22,10 +27,19 @@ const JS_TYPE = /^(|module|text\/babel|(text|application)\/(x-)?(java|ecma)scrip
 const FRAMEWORK_ATTR = /^(data-|x-|hx-|ng-|v-|@|:)/;
 
 export function parsePage(source: string): Page {
-  const page: Page = { scripts: [], handlers: [], attributes: [] };
+  const page: Page = { values: new Map(), scripts: [], handlers: [], attributes: [] };
+  const areas: { start: number; end: number; place: Place | null }[] = [];
   const visit = (node: any): void => {
     const attrs: { name: string; value: string }[] = node.attrs ?? [];
     const loc = node.sourceCodeLocation;
+    if (node.nodeName === '#comment' && loc) areas.push({ start: loc.startOffset, end: loc.endOffset, place: null });
+    if (loc?.startTag) {
+      const { startOffset: start, endOffset: end } = loc.startTag;
+      areas.push({ start, end, place: 'tag' });
+      // Nothing inserted here can become an element.
+      if (['title', 'textarea', 'style', 'script'].includes(node.tagName))
+        areas.push({ start: end, end: loc.endTag?.startOffset ?? loc.endOffset, place: null });
+    } else if (loc && node.tagName) areas.push({ start: loc.startOffset, end: loc.endOffset, place: 'tag' }); // <img>, <br>...
     const raw = (name: string, fallback: string): string => {
       const a = loc?.attrs?.[name] ?? loc?.startTag?.attrs?.[name];
       if (!a) return fallback;
@@ -47,6 +61,7 @@ export function parsePage(source: string): Page {
           const start = loc.startTag.endOffset;
           const end = loc.endTag?.startOffset ?? loc.endOffset;
           page.scripts.push({ code: source.slice(start, end), module, offset: start });
+          areas.push({ start, end, place: 'script' });
         }
       }
     }
@@ -54,5 +69,10 @@ export function parsePage(source: string): Page {
     if (node.content) visit(node.content);
   };
   visit(parse(maskForHtml(source), { sourceCodeLocationInfo: true }));
+  for (const at of printedValues(source)) {
+    const area = areas.findLast((a) => at >= a.start && at < a.end);
+    const place = area ? area.place : 'text';
+    if (place && !page.values.has(place)) page.values.set(place, at);
+  }
   return page;
 }

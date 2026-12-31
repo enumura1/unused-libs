@@ -30,6 +30,13 @@ export function tokenize(source: string): Token[] {
   return tokens;
 }
 
+/** Offsets of actions that print a value (not control flow or `{{$x := 1}}`). */
+export function printedValues(source: string): number[] {
+  return tokenize(source)
+    .filter((t) => t.kind === 'value' && !/^\{\{-?\s*\$\w+(\s*,\s*\$\w+)?\s*:?=/.test(source.slice(t.start, t.end)))
+    .map((t) => t.start);
+}
+
 /** Blank out all actions but keep the content of every branch. */
 export function maskForHtml(source: string): string {
   return source.replace(ACTION, (t) => t.replace(/[^\n]/g, ' '));
