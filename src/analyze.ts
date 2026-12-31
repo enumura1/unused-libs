@@ -148,7 +148,7 @@ export function resolveLocal(src: string, from: string, scripts: Iterable<string
   let best: string[] = [];
   let score = 0;
   for (const f of all) {
-    const have = f.split(path.sep).reverse();
+    const have = f.split(/[\\/]/).reverse();
     let n = 0;
     while (n < want.length && have[n] === want[n]) n++;
     if (n > score) { score = n; best = [f]; } else if (n && n === score) best.push(f);
