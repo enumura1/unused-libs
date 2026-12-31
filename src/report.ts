@@ -1,5 +1,6 @@
 import { styleText } from 'node:util';
 import type { LibraryResult, Report } from './analyze.js';
+import { VERSION } from './version.js';
 
 const kb = (n: number): string => `${(n / 1024).toFixed(1)} KB`;
 const LABEL = { unused: 'UNUSED', review: 'REVIEW', used: 'used', service: 'skipped' } as const;
@@ -59,13 +60,13 @@ export function formatMarkdown(report: Report): string {
   for (const p of report.pages) {
     const rows = p.libraries.filter((l) => l.verdict === 'unused' || l.verdict === 'review');
     if (!rows.length) continue;
-    out.push(`### ${text(heading(p.files))}`, '', '| Result | Library | Size (gzip) | Why |', '|---|---|---:|---|');
+    out.push(`### ${text(heading(p.files))}`, '', '| Result | Library | Size (gzip) | Why | File checked |', '|---|---|---:|---|---|');
     for (const l of rows)
-      out.push(`| ${LABEL[l.verdict]} | ${code(l.url)} | ${l.gzipBytes === undefined ? '?' : kb(l.gzipBytes)} | ${text(`${l.file}:${l.line}: ${l.reasons.join('; ')}`)} |`);
+      out.push(`| ${LABEL[l.verdict]} | ${code(l.url)} | ${l.gzipBytes === undefined ? '?' : kb(l.gzipBytes)} | ${text(`${l.file}:${l.line}: ${l.reasons.join('; ')}`)} | ${l.sha256 ? code(`sha256:${l.sha256.slice(0, 12)}`) : '?'} |`);
     const { unused } = totals(p.libraries);
     if (unused.length) out.push('', `**${savings(unused)}**`);
     out.push('');
   }
-  out.push(summary(report));
+  out.push(`${summary(report)} Checked with unused-libs ${VERSION}, by fixed rules.`);
   return out.join('\n');
 }
