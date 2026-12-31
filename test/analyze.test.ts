@@ -1,43 +1,9 @@
-import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
+import { mkdtemp, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { describe, expect, test } from 'vitest';
 import { analyze, resolveLocal } from '../src/analyze.js';
-
-/** Serves CDN URLs from node_modules. */
-const fetchScript = async (url: string): Promise<string> => {
-  if (url in custom) return custom[url]!;
-  const m = /npm\/([^@/]+)@[^/]+(\/.*)?$/.exec(url);
-  if (!m) throw new Error('HTTP 404');
-  const dir = new URL(`../node_modules/${m[1]}/`, import.meta.url);
-  const pkg = JSON.parse(await readFile(new URL('package.json', dir), 'utf8'));
-  return readFile(new URL(m[2]?.slice(1) ?? pkg.jsdelivr ?? pkg.main, dir), 'utf8');
-};
-const custom: Record<string, string> = {
-  'https://unpkg.com/auto': 'window.Auto = {}; document.querySelectorAll(".auto").forEach(function (e) { e.hidden = true })',
-  'https://unpkg.com/patch': 'window.Fmt = {}; Date.prototype.format = function () {}',
-  'https://unpkg.com/pick': '(function ($) { $.fn.pick = function () {} })(jQuery)',
-};
-
-const CDN = 'https://cdn.jsdelivr.net/npm/';
-const CHART = `${CDN}chart.js@4`;
-const tag = (...urls: string[]) => urls.map((u) => `<script src="${u}"></script>`).join('\n');
-const page = (head: string, script = '', body = '') => `<!doctype html><html>${head}<body>${body}<script>${script}</script></body></html>`;
-
-/** A Go project that lets html/template escape everything. */
-const GO = { 'go.mod': 'module x', 'main.go': 'package main\n\nimport "html/template"\n\nvar t = template.Must(template.ParseGlob("*"))\n' };
-
-async function run(files: Record<string, string>, target = '.') {
-  const cwd = await mkdtemp(path.join(tmpdir(), 'unused-libs-'));
-  for (const [name, text] of Object.entries(files)) {
-    await mkdir(path.dirname(path.join(cwd, name)), { recursive: true });
-    await writeFile(path.join(cwd, name), text);
-  }
-  const report = await analyze([target], { fetchScript, cwd });
-  const all = report.pages.flatMap((p) => p.libraries);
-  return { report, of: (part: string) => all.find((l) => l.url.includes(part))!, reasons: all.flatMap((l) => l.reasons).join('\n') };
-}
-const verdict = async (script: string, body = '', url = CHART) => (await run({ 'a.html': page(tag(url), script, body) })).of(url).verdict;
+import { CDN, CHART, fetchScript, GO, page, run, tag, verdict } from './helpers.js';
 
 test('the Safecast case', async () => {
   const r = await run({
@@ -135,12 +101,12 @@ describe('must never be called unused', () => {
     test('without Go code to check', async () => {
       const l = await of({ 'a.html': html });
       expect(l.verdict).toBe('review');
-      expect(l.reasons[0]).toContain('no Go code was found');
+      expect(l.reasons.join()).toContain('no Go or Python code was found');
     });
     test('from template.HTML in page text', async () => {
       const l = await of({ 'a.html': html, ...goWith('func f(s string) any { return template.HTML(s) }') });
       expect(l.verdict).toBe('review');
-      expect(l.reasons[0]).toContain('main.go:5 makes unescaped template.HTML');
+      expect(l.reasons.join()).toContain('main.go:5 makes unescaped template.HTML');
     });
     test('from template.JS in a script', async () => {
       expect((await of({ 'a.html': js, ...goWith('func f(s string) any { return template.JS(s) }') })).verdict).toBe('review');
@@ -156,7 +122,6 @@ describe('must never be called unused', () => {
   });
 
   test('pages written for another template engine', async () => {
-    expect(await verdict('', '{% include "charts.html" %}')).toBe('review');
     expect(await verdict('', '<%= render "charts" %>')).toBe('review');
   });
 });
@@ -197,4 +162,13 @@ test('the same input always gives the same report, with the hash of each file', 
   const runs = await Promise.all(Array.from({ length: 5 }, async () => JSON.stringify(await analyze(['.'], { fetchScript, cwd }))));
   expect(new Set(runs).size).toBe(1);
   expect(JSON.parse(runs[0]!).pages[0].libraries[0].sha256).toMatch(/^[0-9a-f]{64}$/);
+});
+
+test('a Go block filled in elsewhere with script code', async () => {
+  const r = await run({
+    ...GO,
+    'layout.html': `<html>${tag(CHART)}<script>{{block "js" .}}{{end}}</script></html>`,
+    'page.html': '{{define "js"}}new Chart(){{end}}',
+  });
+  expect(r.of('chart.js').verdict).not.toBe('unused');
 });

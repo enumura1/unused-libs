@@ -1,5 +1,5 @@
 import { parse } from 'parse5';
-import { maskForHtml, printedValues } from './template.js';
+import { maskForHtml, type Dialect } from './template.js';
 
 export interface ScriptTag {
   /** Raw value, may still contain template actions. */
@@ -14,8 +14,8 @@ export interface ScriptTag {
 export type Place = 'text' | 'tag' | 'script';
 
 export interface Page {
-  /** First printed value in each kind of place. */
-  values: Map<Place, number>;
+  /** Null where inserted text cannot become an element, such as in <title>. */
+  placeAt: (offset: number) => Place | null;
   scripts: ScriptTag[];
   /** Code in on* attributes and javascript: links. */
   handlers: string[];
@@ -26,8 +26,8 @@ export interface Page {
 const JS_TYPE = /^(|module|text\/babel|(text|application)\/(x-)?(java|ecma)script)$/i;
 const FRAMEWORK_ATTR = /^(data-|x-|hx-|ng-|v-|@|:)/;
 
-export function parsePage(source: string): Page {
-  const page: Page = { values: new Map(), scripts: [], handlers: [], attributes: [] };
+export function parsePage(source: string, dialect: Dialect = 'go'): Page {
+  const page: Page = { placeAt: (at) => { const a = areas.findLast((x) => at >= x.start && at < x.end); return a ? a.place : 'text'; }, scripts: [], handlers: [], attributes: [] };
   const areas: { start: number; end: number; place: Place | null }[] = [];
   const visit = (node: any): void => {
     const attrs: { name: string; value: string }[] = node.attrs ?? [];
@@ -44,7 +44,7 @@ export function parsePage(source: string): Page {
       const a = loc?.attrs?.[name] ?? loc?.startTag?.attrs?.[name];
       if (!a) return fallback;
       const text = source.slice(a.startOffset, a.endOffset);
-      return text.includes('{{') ? text.slice(text.indexOf('=') + 1).trim().replace(/^["']|["']$/g, '') : fallback;
+      return /\{[{%]/.test(text) ? text.slice(text.indexOf('=') + 1).trim().replace(/^["']|["']$/g, '') : fallback;
     };
     for (const a of attrs) {
       if (/^on/.test(a.name)) page.handlers.push(raw(a.name, a.value));
@@ -68,11 +68,6 @@ export function parsePage(source: string): Page {
     for (const c of node.childNodes ?? []) visit(c);
     if (node.content) visit(node.content);
   };
-  visit(parse(maskForHtml(source), { sourceCodeLocationInfo: true }));
-  for (const at of printedValues(source)) {
-    const area = areas.findLast((a) => at >= a.start && at < a.end);
-    const place = area ? area.place : 'text';
-    if (place && !page.values.has(place)) page.values.set(place, at);
-  }
+  visit(parse(maskForHtml(source, dialect), { sourceCodeLocationInfo: true }));
   return page;
 }

@@ -17,10 +17,11 @@ npm run build && node dist/cli.js examples
 
 | File | Role |
 |---|---|
-| `src/template.ts` | Go template syntax |
+| `src/template.ts` | Go, Django and Jinja template syntax |
 | `src/html.ts` | Finds scripts in a page |
 | `src/script.ts` | Reads a script without running it |
-| `src/gocode.ts` | What Go code can insert into a page |
+| `src/gocode.ts`, `src/pythoncode.ts` | What server code can insert into a page |
+| `src/insertions.ts` | Which printed values cannot be checked |
 | `src/known.ts` | Libraries that need special treatment |
 | `src/analyze.ts` | Decides used, UNUSED or REVIEW |
 

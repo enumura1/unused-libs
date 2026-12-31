@@ -2,7 +2,7 @@
 
 <p align="center">
   <b>Find the libraries your HTML loads with <code>&lt;script src&gt;</code> but never uses.</b><br>
-  For sites without a <code>package.json</code>: plain HTML and Go templates.
+  For sites without a <code>package.json</code>: plain HTML, Go, Django and Jinja templates.
 </p>
 
 <p align="center">
@@ -50,7 +50,7 @@ What UNUSED claims is exact: *in the files that were read, no path from code tha
 | Result | Meaning | What to do |
 |---|---|---|
 | **UNUSED** | No use found, and nothing on the page made the check unreliable | Test the page, then remove the tag |
-| **REVIEW** | Cannot be sure. The reason is printed | Read the reason and check by hand |
+| **REVIEW** | Cannot be sure. The reason is printed. If no use was found, you get the list of places that could hide one | Check those places by hand |
 | **used** | Your code uses it | Keep it |
 
 A wrong UNUSED can break a site, so any doubt becomes REVIEW: a plugin of a library you use, a library that works without being called, `window[name]`, a script that could not be read, and so on. Most of [the tests](test/analyze.test.ts) check exactly this.
@@ -73,9 +73,22 @@ unused-libs templates --fail        # exit code 1 if something is unused
 
 Exit codes: `0` done, `1` unused library found (with `--fail`), `2` error.
 
+## What it reads
+
+| Pages | Server code that is checked |
+|---|---|
+| Plain HTML | |
+| Go `html/template` | `template.HTML`, `template.JS`, `text/template` |
+| Django, Jinja (Flask, FastAPI) | `mark_safe`, `Markup`, `format_html`, `autoescape`, and `\|safe` in templates |
+| ERB, PHP and others | Not supported yet: always REVIEW |
+
+The server's language does not matter for the rules. Only the template tags differ.
+
+Large Django sites often print HTML from a database with `mark_safe`. No tool can tell from the code what that HTML contains, so expect REVIEW with a list to check.
+
 ## How it works
 
-1. **Reads each page.** In Go templates, every `if` / `else` branch is checked. Your Go code is read too, to see whether it can insert scripts.
+1. **Reads each page.** In templates, every `if` / `else` branch is checked, and layouts are read together with the pages that use them. Your Go or Python code is read too, to see whether it can insert scripts.
 2. **Finds the globals each library creates**, such as `Chart` or `$`. Library code is parsed and **never run**. Downloads come only from well-known public CDNs unless you allow another host.
 3. **Follows your code** from what runs on load, through function calls and `onclick` attributes, to see whether it reaches those globals. A library used only by a function nobody calls is still unused.
 
@@ -89,9 +102,8 @@ Exit codes: `0` done, `1` unused library found (with `--fail`), `2` error.
 
 ## Limits
 
-- For Go, values printed by a template are checked through your Go code: anything made with `template.HTML`, `template.JS` or `text/template` leads to REVIEW. HTML made inside Go packages you import is not seen.
+- HTML made inside Go or Python packages you install is not seen, apart from common helpers such as `form.media`.
 - Stylesheets are not checked.
-- Pages with ERB, PHP or Jinja tags only ever get REVIEW.
 
 ## Contributing
 

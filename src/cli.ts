@@ -8,6 +8,7 @@ import { VERSION } from './version.js';
 const HELP = `Usage: unused-libs [options] <file or folder>...
 
 Finds libraries loaded with <script src> that your pages never use.
+Reads plain HTML, Go html/template, Django and Jinja templates.
 
 Options:
   --assets <folder>      also look here for local scripts (repeatable)
