@@ -2,7 +2,8 @@ import { readdir, readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { gzipSync } from 'node:zlib';
 import globals from 'globals';
-import { parsePage } from './html.js';
+import { findGo, type GoCode, type RawType } from './gocode.js';
+import { parsePage, type Place } from './html.js';
 import { isPassive, isSelfActivating, isService } from './known.js';
 import type { FetchScript } from './loader.js';
 import { analyzeScript, words, type Fact, type ScriptFacts } from './script.js';
@@ -62,6 +63,13 @@ async function listFiles(dir: string, want: RegExp): Promise<string[]> {
 const lineAt = (source: string, offset: number): number => source.slice(0, offset).split('\n').length;
 const short = (s: string): string => s.replace(/^https?:\/\/[^/]+\/(npm\/|ajax\/libs\/)?/, '');
 
+/** `Chart(`, `Chart.x` or `Chart[`, but not the word "Chart" in a sentence. */
+function usesName(text: string, name: string): boolean {
+  for (let i = text.indexOf(name); i >= 0; i = text.indexOf(name, i + 1))
+    if (!/[\w$]/.test(text[i - 1] ?? ' ') && /^\s*[.([]\s*[\w$'"`)({[]/.test(text.slice(i + name.length))) return true;
+  return false;
+}
+
 interface SourceFile {
   name: string;
   path: string;
@@ -119,7 +127,19 @@ export async function analyze(targets: string[], options: Options): Promise<Repo
   const groups = single.map((f) => [f]);
   if (composed.length) groups.push(composed);
 
-  const ctx: Context = { files, localScripts, fetchScript: options.fetchScript, cache: new Map(), cwd };
+  const goOf = new Map<string, Promise<GoCode | null>>();
+  const go = (file: string) => {
+    const dir = path.dirname(file);
+    let g = goOf.get(dir);
+    // Fall back to the scanned folders when no go.mod is found above the page.
+    if (!g) goOf.set(dir, (g = findGo(dir, cwd).then(async (own) => {
+      for (const r of own ? [] : [...roots]) if ((own = await findGo(r, cwd))) break;
+      return own;
+    })));
+    return g;
+  };
+
+  const ctx: Context = { go, files, localScripts, fetchScript: options.fetchScript, cache: new Map(), cwd };
   const pages: PageResult[] = [];
   for (const g of groups) {
     const r = await analyzeGroup(g, ctx);
@@ -129,6 +149,7 @@ export async function analyze(targets: string[], options: Options): Promise<Repo
 }
 
 interface Context {
+  go: (file: string) => Promise<GoCode | null>;
   files: SourceFile[];
   localScripts: Set<string>;
   fetchScript: FetchScript;
@@ -161,6 +182,23 @@ const looksVendored = (file: string, code: string): boolean =>
   /\.min\.m?js$/i.test(file) || /[\\/](vendor|vendors|third[-_]party|libs?|plugins)[\\/]/i.test(file) ||
   /@preserve|@license|^\s*\/\*!/.test(code.slice(0, 1000));
 
+const PLACES: Record<Place, RawType[]> = { text: ['HTML'], tag: ['HTMLAttr', 'JS', 'JSStr'], script: ['JS', 'JSStr'] };
+
+/** Could a value printed by the template bring in code that we cannot see? */
+function insertionDoubts(f: SourceFile, go: GoCode | null): string[] {
+  const out: string[] = [];
+  for (const [place, offset] of f.page.values) {
+    const at = `${f.name}:${lineAt(f.source, offset)}`;
+    if (!go) return [`no Go code was found to check what the template prints at ${at}`];
+    if (go.textTemplate) return [`${go.textTemplate} uses text/template, which does not escape what is printed at ${at}`];
+    for (const type of PLACES[place]) {
+      const made = go.raw.get(type);
+      if (made) out.push(`${made} makes unescaped template.${type}, which may be printed at ${at}`);
+    }
+  }
+  return out;
+}
+
 async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResult | null> {
   const libs: Lib[] = [];
   const live: Fact[] = [];
@@ -179,6 +217,7 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
       return;
     }
     for (const p of parsed as ScriptFacts[]) {
+      if (p.incomplete) doubts.add(`the script at ${where} is too complex to follow completely`);
       const own = p.functions.map((f) => ({ ...f, facts: [] as Fact[] }));
       for (const fact of p.facts) {
         allFacts.push(fact);
@@ -195,7 +234,13 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
     return p;
   };
 
+  /** Go code that belongs to these pages. */
+  const goCode = new Set<GoCode>();
+
   for (const f of group) {
+    const go = await ctx.go(f.path);
+    if (go) goCode.add(go);
+    if (!hasForeignSyntax(f.source)) for (const d of insertionDoubts(f, go)) doubts.add(d);
     if (hasForeignSyntax(f.source)) doubts.add(`${f.name} uses template syntax other than Go's`);
     const known = new Set(ctx.files.flatMap((x) => [...x.comp.defines, path.basename(x.path)]));
     for (const inc of f.comp.includes) if (!known.has(inc)) doubts.add(`template "${inc}" is not in the scanned files`);
@@ -307,6 +352,11 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
       if (facts.some((x) => x.kind === 'prop' && /^(querySelector(All)?|getElementsBy\w+|MutationObserver)$/.test(x.name)))
         why.push('searches the page for elements, so it may act by itself');
       if (facts.some((x) => x.kind === 'loads-script')) why.push('loads more scripts');
+    }
+    if (l.facts!.incomplete) why.push('its code is too complex to follow completely');
+    for (const g of goCode) {
+      const inGo = g.strings.find((s) => [...l.exports].some((n) => usesName(s.text, n)));
+      if (inGo) { why.push(`Go code may use it, in a string at ${inGo.at}`); break; }
     }
     const elsewhere = ctx.files.find((f) => !f.complete && !group.includes(f) &&
       [...l.exports].some((n) => n.length > 1 && words(f.source).includes(n)));
