@@ -1,7 +1,7 @@
 {
   "name": "unused-libs",
   "version": "0.0.0",
-  "description": "Find JavaScript libraries your HTML loads with <script src> but never uses. For projects without a package.json: plain HTML and Go templates.",
+  "description": "Find JavaScript libraries your HTML loads with <script src> but never uses. For projects without a package.json: plain HTML, Go, Django and Jinja templates.",
   "type": "module",
   "bin": {
     "unused-libs": "dist/cli.js"
