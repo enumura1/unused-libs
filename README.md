@@ -1,51 +1,92 @@
-# unused-libs
+<h1 align="center">unused-libs</h1>
 
-Find JavaScript libraries that your HTML loads with `<script src>` but never uses.
+<p align="center">
+  <b>Find the libraries your HTML loads with <code>&lt;script src&gt;</code> but never uses.</b><br>
+  For sites without a <code>package.json</code>: plain HTML and Go templates.
+</p>
 
-Made for projects **without a `package.json`**: plain HTML and Go templates. If you use npm and a bundler, use [Knip](https://knip.dev) instead.
+<p align="center">
+  <a href="https://github.com/enumura1/unused-libs/actions/workflows/test.yml"><img alt="Test" src="https://github.com/enumura1/unused-libs/actions/workflows/test.yml/badge.svg?branch=main"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue"></a>
+</p>
 
-> Early version, not on npm yet.
+<p align="center"><a href="README.ja.md">日本語</a></p>
 
-## Try it
+<p align="center"><img alt="unused-libs reports three unused libraries in the example page, with the reason for each and the bytes saved" src="docs/demo.svg" width="860"></p>
+
+## Quick start
+
+> Not on npm yet. Until the first release, run it from source. It needs Node 20.19+ or 22.12+.
 
 ```bash
-git clone https://github.com/enumura1/unused-libs && cd unused-libs
+git clone https://github.com/enumura1/unused-libs
+cd unused-libs
 npm ci && npm run build
-node dist/cli.js path/to/templates
+
+node dist/cli.js examples             # the page in the picture
+node dist/cli.js path/to/templates    # your project
 ```
 
-```
-map.html
-  used    /static/leaflet.js  41.6 KB
-  REVIEW  https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js  8.5 KB
-          map.html:2738  never called, but it extends /static/leaflet.js
-  UNUSED  https://cdn.jsdelivr.net/npm/chart.js@4  74.9 KB
-          map.html:2741  `Chart` is only used in renderSpectrumChart() (map.html:6459), which nothing calls
-  -> Removing 1 unused library saves 1 request and about 74.9 KB (gzip).
-```
+No config, and nothing to add to your project.
 
-Options: `--assets <folder>`, `--allow-host <host>`, `--offline`, `--fail`, `--json`. See `--help`.
+## Why
 
-## How it works
+Old pages collect `<script>` tags. Someone replaces the chart library but leaves the tag, and every visitor keeps downloading it. Nothing complains: the server's tests do not look at the page's JavaScript, and tools that compare imports with `package.json` have no `package.json` to read.
 
-1. Reads each page and its scripts. For Go templates, every `if`/`else` branch is checked.
-2. Downloads each library from a known public CDN and works out which globals it creates. **Library code is parsed, never run.**
-3. Follows calls from code that runs, and checks whether it ever reaches those globals.
+`unused-libs` reads the pages themselves, and gives you a **reason and a line number** you can put in a pull request.
 
 ## What the results mean
 
-- **UNUSED**: no use found, and nothing on the page made the check unreliable.
-- **REVIEW**: probably unused or needed only indirectly. The reason is printed. For example, it is a plugin of a library you use, it works without being called, or a script could not be parsed.
-- **used**: your code uses it.
+| Result | Meaning | What to do |
+|---|---|---|
+| **UNUSED** | No use found, and nothing on the page made the check unreliable | Test the page, then remove the tag |
+| **REVIEW** | Cannot be sure. The reason is printed | Read the reason and check by hand |
+| **used** | Your code uses it | Keep it |
 
-When in doubt, the answer is REVIEW. Still, test the page before removing anything.
+A wrong UNUSED can break a site, so any doubt becomes REVIEW: a plugin of a library you use, a library that works without being called, `window[name]`, a script that could not be read, and so on. Most of [the tests](test/analyze.test.ts) check exactly this.
+
+## Use it in a pull request or CI
+
+```bash
+unused-libs templates --markdown    # a table to paste into a pull request
+unused-libs templates --fail        # exit code 1 if something is unused
+```
+
+| Option | |
+|---|---|
+| `--assets <folder>` | Also look here for local scripts (repeatable) |
+| `--allow-host <host>` | Also download scripts from this host (repeatable) |
+| `--offline` | Use only cached downloads |
+| `--fail` | Exit with code 1 if an unused library is found |
+| `--json` | Print JSON, for scripts and coding agents |
+| `--markdown` | Print Markdown, for pull requests and job summaries |
+
+Exit codes: `0` done, `1` unused library found (with `--fail`), `2` error.
+
+## How it works
+
+1. **Reads each page.** In Go templates, every `if` / `else` branch is checked.
+2. **Finds the globals each library creates**, such as `Chart` or `$`. Library code is parsed and **never run**. Downloads come only from well-known public CDNs unless you allow another host.
+3. **Follows your code** from what runs on load, through function calls and `onclick` attributes, to see whether it reaches those globals. A library used only by a function nobody calls is still unused.
+
+## Which tool should I use?
+
+| Your project | Tool |
+|---|---|
+| `<script src>` tags, no bundler | **unused-libs** |
+| `package.json` and `import` | [Knip](https://knip.dev) |
+| You want to know how much of a *used* library runs | Coverage panel in Chrome DevTools |
 
 ## Limits
 
-- It cannot see HTML or scripts that your server code builds as strings.
+- HTML or scripts that your server code builds as strings are not seen.
 - Stylesheets are not checked.
-- ERB, PHP, Jinja and similar pages are only ever reported as REVIEW.
+- Pages with ERB, PHP or Jinja tags only ever get REVIEW.
+
+## Contributing
+
+The most useful thing you can send is a **wrong result**: a library marked UNUSED that your page needs. Please [open an issue](https://github.com/enumura1/unused-libs/issues).
 
 ## License
 
-MIT
+[MIT](LICENSE)
