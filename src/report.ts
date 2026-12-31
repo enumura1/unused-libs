@@ -42,7 +42,7 @@ export function formatReport(report: Report, options: { color?: boolean } = {}):
       const size = l.gzipBytes === undefined ? '' : `  ${kb(l.gzipBytes)}`;
       out.push(`  ${paint(COLOR[l.verdict], LABEL[l.verdict].padEnd(8))}${clean(l.url)}${paint('gray', size)}`);
       if (l.verdict === 'unused' || l.verdict === 'review')
-        for (const r of l.reasons) out.push(paint('gray', `          ${clean(`${l.file}:${l.line}  ${r}`)}`));
+        l.reasons.forEach((r, i) => out.push(paint('gray', `          ${clean(i ? `  - ${r}` : `${l.file}:${l.line}  ${r}`)}`)));
     }
     const { unused } = totals(p.libraries);
     if (unused.length) out.push(`  -> ${paint('bold', savings(unused))}`);
