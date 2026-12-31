@@ -1,0 +1,31 @@
+name: Wrong result
+description: A library got the wrong verdict
+labels: [wrong-result]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What happened?
+      options:
+        - Marked UNUSED, but the page needs it
+        - Marked REVIEW or used, but nothing needs it
+    validations: { required: true }
+  - type: input
+    id: tag
+    attributes:
+      label: Library
+      placeholder: <script src="https://cdn.jsdelivr.net/npm/...">
+    validations: { required: true }
+  - type: textarea
+    id: code
+    attributes:
+      label: How the page uses it
+      description: The smallest HTML or JavaScript that shows it. Please remove anything private.
+      render: html
+    validations: { required: true }
+  - type: textarea
+    id: output
+    attributes:
+      label: Output and version
+      description: The lines printed for this library, and `unused-libs --version`.
+      render: text

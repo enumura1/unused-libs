@@ -63,7 +63,9 @@ unused-libs templates --fail        # 未使用があれば終了コード1
 
 ## 協力のお願い
 
-一番助かるのは、**間違った判定の報告**です。必要なライブラリがUNUSEDになったら、[Issue](https://github.com/enumura1/unused-libs/issues)で教えてください。日本語でも構いません。
+一番助かるのは、**間違った判定の報告**です。必要なライブラリがUNUSEDになったら、[Issue](https://github.com/enumura1/unused-libs/issues/new/choose)で教えてください。日本語でも構いません。
+
+開発の手順とブランチのルールは[CONTRIBUTING.md](CONTRIBUTING.md)（英語）にあります。
 
 ## ライセンス
 
