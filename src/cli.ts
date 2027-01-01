@@ -12,7 +12,8 @@ Reads plain HTML, Go html/template, Django and Jinja templates.
 
 Options:
   --assets <folder>      also look here for local scripts (repeatable)
-  --allow-host <host>    also download scripts from this host (repeatable)
+  --cdn-only             download only from well-known CDNs
+  --allow-host <host>    with --cdn-only, also download from this host (repeatable)
   --offline              use only cached downloads
   --fail                 exit with code 1 if an unused library is found
   --json                 print JSON
@@ -28,6 +29,7 @@ try {
     options: {
       assets: { type: 'string', multiple: true },
       'allow-host': { type: 'string', multiple: true },
+      'cdn-only': { type: 'boolean' },
       offline: { type: 'boolean' },
       fail: { type: 'boolean' },
       json: { type: 'boolean' },
@@ -43,7 +45,7 @@ try {
     if (!values.help) process.exitCode = 2;
   } else {
     const report = await analyze(positionals, {
-      fetchScript: createFetcher({ offline: values.offline ?? false, allowHosts: values['allow-host'] ?? [] }),
+      fetchScript: createFetcher({ offline: values.offline ?? false, cdnOnly: values['cdn-only'] ?? false, allowHosts: values['allow-host'] ?? [] }),
       assets: values.assets ?? [],
     });
     const color = !process.env.NO_COLOR && (process.stdout.isTTY || Boolean(process.env.FORCE_COLOR));
