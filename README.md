@@ -96,16 +96,17 @@ Large Django sites often print HTML from a database with `mark_safe`. No tool ca
 
 ## Does it work?
 
-Measured on [775 real projects](survey/README.md): 265 plain HTML sites, 296 in Python and 214 in Go. Each round used projects the tool had never seen, and every mistake became a general rule and a test. The last round, 140 new projects:
+It rarely calls a used library unused. It still misses many unused ones, above all less common libraries.
 
-| | On projects it had never seen |
+| Test | Result |
 |---|---|
-| Unused libraries that we added and it found | 294 of 315 (93%) |
-| Used libraries that we added and it called UNUSED | 0 of 1,088 |
-| Libraries already there that got an answer, not REVIEW | 364 of 385 (95%) |
-| Unused libraries already there, checked by hand | 47 of 48 right, and 33 of 33 for UNUSED |
+| Used libraries called UNUSED, on [775 real projects](survey/README.md) | 0 of 5,623 |
+| Used libraries called UNUSED or LIKELY, 241 drawn at random | 0 |
+| UNUSED or LIKELY results in 140 new projects, checked by hand | 47 of 48 right |
+| **Unused libraries found, 558 drawn at random from cdnjs** | **314 (56%)** |
+| Unused libraries found, five popular ones on the 775 projects | 93% |
 
-Earlier rounds did worse, and [the survey](survey/README.md) lists those mistakes too. A new kind of page can still surprise it, so test the page before you remove a tag.
+The last two rows differ because popular libraries such as Chart.js and Bootstrap have rules of their own. For others, the tool often says REVIEW: it sees that the library does something when it loads, and cannot tell whether that matters. [The survey](survey/README.md) has the details and every mistake. Test the page before you remove a tag.
 
 ## Which tool should I use?
 

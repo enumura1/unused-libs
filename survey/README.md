@@ -18,7 +18,38 @@ node survey/run.mjs /tmp/projects 1/16    # part 1 of 16
 node survey/summary.mjs survey-*.json
 ```
 
-## Results today
+## How much depends on rules for single libraries?
+
+A lot, and the table below hides it. The added unused libraries are almost always the same five: Chart.js, Choices, Cleave, Bootstrap and a jQuery plugin. The pages vary, the libraries do not, and `src/known.ts` and `src/markup.ts` name three of them. Two tests show what is left without that help.
+
+**1. The same projects with every rule for a named library switched off** (726 of the 775 projects)
+
+| | With the rules | Without |
+|---|---|---|
+| Added plain library found (Chart.js, Choices or Cleave) | 679 of 713 | 21 of 713 |
+| Added jQuery plugin found | 630 of 667 | 624 of 667 |
+| Libraries already there and decided, not REVIEW | 93% | 75% |
+| Used libraries called UNUSED | 0 | 0 |
+
+**2. Libraries drawn at random.** `survey/libraries.json` holds 700 of the 2,573 cdnjs libraries that come from npm. 558 have a file for a plain script tag. Each was put on a page of its own.
+
+| | Result |
+|---|---|
+| Unused, and called UNUSED or LIKELY | 314 of 558 (56%) |
+| The same without rules for named libraries | 276 of 558 (49%) |
+| Used in three ways, and called used | 241 of 241, each way |
+
+The last row only has libraries whose author declares the global name, so that the answer does not come from this tool. Plugins were tested without the library they belong to, which makes some of the 558 harder than on a real page.
+
+The most common reasons for REVIEW there: no global name was found (69), the library listens to events when it loads (49), or it searches the page for elements when it loads (42).
+
+So the general part is safe, but it gives up too often. Without a rule for the name, it cannot tell a library that works by itself from one that only prepares itself.
+
+```bash
+node survey/libraries.mjs    # downloads about 3 GB, runs no library code
+```
+
+## Results today, with the same few added libraries
 
 | Set | Projects | Added unused ones found | Added used ones called UNUSED | Already there and decided, not REVIEW |
 |---|---|---|---|---|

@@ -1,0 +1,3502 @@
+[
+ {
+  "name": "svgaplayerweb",
+  "npm": "svgaplayerweb",
+  "file": "svga.min.js"
+ },
+ {
+  "name": "superagent",
+  "npm": "superagent",
+  "file": "superagent.min.js"
+ },
+ {
+  "name": "react-markdown",
+  "npm": "react-markdown",
+  "file": "index.js"
+ },
+ {
+  "name": "evil-icons",
+  "npm": "evil-icons",
+  "file": "evil-icons.min.js"
+ },
+ {
+  "name": "limonte-sweetalert2",
+  "npm": "sweetalert2",
+  "file": "sweetalert2.min.js"
+ },
+ {
+  "name": "document-register-element",
+  "npm": "document-register-element",
+  "file": "document-register-element.js"
+ },
+ {
+  "name": "yamljs",
+  "npm": "yamljs",
+  "file": "yaml.min.js"
+ },
+ {
+  "name": "tsparticles-shape-line",
+  "npm": "@tsparticles/shape-line",
+  "file": "tsparticles.shape.line.min.js"
+ },
+ {
+  "name": "datatables.net-colreorder-bs",
+  "npm": "datatables.net-colreorder-bs",
+  "file": "colReorder.bootstrap.min.js"
+ },
+ {
+  "name": "auth0-js",
+  "npm": "auth0-js",
+  "file": "auth0.min.js"
+ },
+ {
+  "name": "ng-prettyjson",
+  "npm": "ng-prettyjson",
+  "file": "ng-prettyjson.min.js"
+ },
+ {
+  "name": "drift-zoom",
+  "npm": "drift-zoom",
+  "file": "Drift.min.js"
+ },
+ {
+  "name": "particle-api-js",
+  "npm": "particle-api-js",
+  "file": "particle.min.js"
+ },
+ {
+  "name": "angular-bootstrap-lightbox",
+  "npm": "angular-bootstrap-lightbox",
+  "file": "angular-bootstrap-lightbox.min.js"
+ },
+ {
+  "name": "webcodecs-utils",
+  "npm": "webcodecs-utils",
+  "file": "index.js"
+ },
+ {
+  "name": "tsparticles-preset-hyperspace",
+  "npm": "@tsparticles/preset-hyperspace",
+  "file": "tsparticles.preset.hyperspace.min.js"
+ },
+ {
+  "name": "monkberry",
+  "npm": "monkberry",
+  "file": "monkberry.min.js"
+ },
+ {
+  "name": "angular-websocket",
+  "npm": "angular-websocket",
+  "file": "angular-websocket.min.js"
+ },
+ {
+  "name": "ua-sortable",
+  "npm": "@urbanstudio/ua-sortable",
+  "file": "ua-sortable.js"
+ },
+ {
+  "name": "speakingurl",
+  "npm": "speakingurl",
+  "file": "speakingurl.min.js"
+ },
+ {
+  "name": "typeis",
+  "npm": "typeis",
+  "file": "typeis.min.js"
+ },
+ {
+  "name": "jqvmap",
+  "npm": "jqvmap",
+  "file": "jquery.vmap.min.js"
+ },
+ {
+  "name": "collections",
+  "npm": "collections",
+  "file": "collections.js"
+ },
+ {
+  "name": "Glide.js",
+  "npm": "@glidejs/glide",
+  "file": "glide.min.js"
+ },
+ {
+  "name": "symfonyCollectionJs",
+  "npm": "symfony-collection-js",
+  "file": "symfonyCollectionJs.min.js"
+ },
+ {
+  "name": "photoswipe-deep-zoom-plugin",
+  "npm": "photoswipe-deep-zoom-plugin",
+  "file": "photoswipe-deep-zoom-plugin.esm.min.js"
+ },
+ {
+  "name": "editor-md",
+  "npm": "editor.md",
+  "file": "editormd.min.js"
+ },
+ {
+  "name": "Base64URL-ArrayBuffer",
+  "npm": "base64url-arraybuffer",
+  "file": "main.umd.js"
+ },
+ {
+  "name": "descope-user-management-widget",
+  "npm": "@descope/user-management-widget",
+  "file": "index.js"
+ },
+ {
+  "name": "bootstrap-treeview",
+  "npm": "bootstrap-treeview",
+  "file": "bootstrap-treeview.min.js"
+ },
+ {
+  "name": "blockly",
+  "npm": "blockly",
+  "file": "blockly.min.js"
+ },
+ {
+  "name": "vega-embed",
+  "npm": "vega-embed",
+  "file": "vega-embed.min.js"
+ },
+ {
+  "name": "mnist",
+  "npm": "mnist",
+  "file": "mnist.js"
+ },
+ {
+  "name": "floating-ui-core",
+  "npm": "@floating-ui/core",
+  "file": "floating-ui.core.umd.min.js"
+ },
+ {
+  "name": "please-wait",
+  "npm": "please-wait",
+  "file": "please-wait.min.js"
+ },
+ {
+  "name": "dom-to-image-more",
+  "npm": "dom-to-image-more",
+  "file": "dom-to-image-more.min.js"
+ },
+ {
+  "name": "audio5js",
+  "npm": "audio5",
+  "file": "audio5.min.js"
+ },
+ {
+  "name": "simple-module",
+  "npm": "simple-module",
+  "file": "simple-module.min.js"
+ },
+ {
+  "name": "marked-gfm-heading-id",
+  "npm": "marked-gfm-heading-id",
+  "file": "index.umd.min.js"
+ },
+ {
+  "name": "mathquill",
+  "npm": "mathquill",
+  "file": "mathquill.min.js"
+ },
+ {
+  "name": "hyperjump-json-schema",
+  "npm": "@hyperjump/json-schema",
+  "file": "stable/index.js"
+ },
+ {
+  "name": "videojs-record",
+  "npm": "videojs-record",
+  "file": "videojs.record.min.js"
+ },
+ {
+  "name": "dinero.js",
+  "npm": "dinero.js",
+  "file": "index.production.js"
+ },
+ {
+  "name": "air-datepicker",
+  "npm": "air-datepicker",
+  "file": "air-datepicker.js"
+ },
+ {
+  "name": "vant",
+  "npm": "vant",
+  "file": "vant.min.js"
+ },
+ {
+  "name": "gorillascript",
+  "npm": "gorillascript",
+  "file": "gorillascript.min.js"
+ },
+ {
+  "name": "framework7",
+  "npm": "framework7",
+  "file": "framework7-bundle.min.js"
+ },
+ {
+  "name": "pegasus",
+  "npm": "@typicode/pegasus",
+  "file": "pegasus.min.js"
+ },
+ {
+  "name": "ui-cropper",
+  "npm": "ui-cropper",
+  "file": "ui-cropper.js"
+ },
+ {
+  "name": "angular-hotkeys",
+  "npm": "angular-hotkeys",
+  "file": "hotkeys.min.js"
+ },
+ {
+  "name": "angular-resizable",
+  "npm": "angular-resizable",
+  "file": "angular-resizable.min.js"
+ },
+ {
+  "name": "facebook-nodejs-business-sdk",
+  "npm": "facebook-nodejs-business-sdk",
+  "file": "umd.js"
+ },
+ {
+  "name": "tonic",
+  "npm": "@optoolco/tonic",
+  "file": "index.js"
+ },
+ {
+  "name": "react-cookie",
+  "npm": "react-cookie",
+  "file": "reactCookie.min.js"
+ },
+ {
+  "name": "morpheus",
+  "npm": "morpheus",
+  "file": "morpheus.min.js"
+ },
+ {
+  "name": "datatables.net-scroller-bs4",
+  "npm": "datatables.net-scroller-bs4",
+  "file": "scroller.bootstrap4.min.js"
+ },
+ {
+  "name": "tether",
+  "npm": "tether",
+  "file": "js/tether.min.js"
+ },
+ {
+  "name": "string-fn",
+  "npm": "string-fn",
+  "file": "string-fn.umd.js"
+ },
+ {
+  "name": "cheerio",
+  "npm": "cheerio",
+  "file": "index.js"
+ },
+ {
+  "name": "typogr",
+  "npm": "typogr",
+  "file": "typogr.min.js"
+ },
+ {
+  "name": "rambda",
+  "npm": "rambda",
+  "file": "rambda.umd.js"
+ },
+ {
+  "name": "chenglou-pretext",
+  "npm": "@chenglou/pretext",
+  "file": "layout.js"
+ },
+ {
+  "name": "pjax",
+  "npm": "pjax",
+  "file": "pjax.min.js"
+ },
+ {
+  "name": "jquery-ui-multidatespicker",
+  "npm": "jquery-ui-multidatespicker",
+  "file": "jquery-ui.multidatespicker.js"
+ },
+ {
+  "name": "bootpag",
+  "npm": "bootpag",
+  "file": "jquery.bootpag.min.js"
+ },
+ {
+  "name": "emoji-js",
+  "npm": "emoji-js",
+  "file": "emoji.min.js"
+ },
+ {
+  "name": "react-trend",
+  "npm": "react-trend",
+  "file": "react-trend.min.js"
+ },
+ {
+  "name": "d3-hexbin",
+  "npm": "d3-hexbin",
+  "file": "d3-hexbin.min.js"
+ },
+ {
+  "name": "jquery.terminal",
+  "npm": "jquery.terminal",
+  "file": "js/jquery.terminal.min.js"
+ },
+ {
+  "name": "nile-elements",
+  "npm": "@aquera/nile-elements",
+  "file": "index.js"
+ },
+ {
+  "name": "js-sha512",
+  "npm": "js-sha512",
+  "file": "sha512.min.js"
+ },
+ {
+  "name": "jplayer",
+  "npm": "jplayer",
+  "file": "jplayer/jquery.jplayer.min.js"
+ },
+ {
+  "name": "firebase",
+  "npm": "firebase",
+  "file": "firebase.js"
+ },
+ {
+  "name": "dplayer",
+  "npm": "dplayer",
+  "file": "DPlayer.min.js"
+ },
+ {
+  "name": "datatables.net-columncontrol-jqui",
+  "npm": "datatables.net-columncontrol-jqui",
+  "file": "js/columnControl.jqueryui.min.js"
+ },
+ {
+  "name": "soga",
+  "npm": "soga",
+  "file": "soga.min.js"
+ },
+ {
+  "name": "datatables.net-editor-bs4",
+  "npm": "datatables.net-editor-bs4",
+  "file": "editor.bootstrap4.min.js"
+ },
+ {
+  "name": "lightningchart-lcjs-themes",
+  "npm": "@lightningchart/lcjs-themes",
+  "file": "lcjs-themes.iife.js"
+ },
+ {
+  "name": "d3-voronoi",
+  "npm": "d3-voronoi",
+  "file": "d3-voronoi.min.js"
+ },
+ {
+  "name": "pusher-angular",
+  "npm": "pusher-angular",
+  "file": "pusher-angular.min.js"
+ },
+ {
+  "name": "antv-x6-react-shape",
+  "npm": "@antv/x6-react-shape",
+  "file": "x6-react-shape.js"
+ },
+ {
+  "name": "deepstream.io-client-js",
+  "npm": "deepstream.io-client-js",
+  "file": "deepstream.min.js"
+ },
+ {
+  "name": "liquidjs",
+  "npm": "liquidjs",
+  "file": "liquid.browser.min.js"
+ },
+ {
+  "name": "free-jqgrid",
+  "npm": "free-jqgrid",
+  "file": "jquery.jqgrid.min.js"
+ },
+ {
+  "name": "angular-message-format",
+  "npm": "angular-message-format",
+  "file": "angular-message-format.min.js"
+ },
+ {
+  "name": "angular-resource",
+  "npm": "angular-resource",
+  "file": "angular-resource.min.js"
+ },
+ {
+  "name": "chartjs-plugin-streaming",
+  "npm": "chartjs-plugin-streaming",
+  "file": "chartjs-plugin-streaming.min.js"
+ },
+ {
+  "name": "resize-observer-polyfill",
+  "npm": "resize-observer-polyfill",
+  "file": "ResizeObserver.global.js"
+ },
+ {
+  "name": "datatables.net-rowreorder-bs",
+  "npm": "datatables.net-rowreorder-bs",
+  "file": "rowReorder.bootstrap.min.js"
+ },
+ {
+  "name": "h3-js",
+  "npm": "h3-js",
+  "file": "h3-js.js"
+ },
+ {
+  "name": "jqueryui-touch-punch",
+  "npm": "jquery-ui-touch-punch",
+  "file": "jquery.ui.touch-punch.min.js"
+ },
+ {
+  "name": "http-client",
+  "npm": "http-client",
+  "file": "http-client.min.js"
+ },
+ {
+  "name": "distpicker",
+  "npm": "distpicker",
+  "file": "distpicker.min.js"
+ },
+ {
+  "name": "pnp-odata",
+  "npm": "@pnp/odata",
+  "file": "index.js"
+ },
+ {
+  "name": "anabolicset",
+  "npm": "anabolicset",
+  "file": "anabolicset.js"
+ },
+ {
+  "name": "floating.js",
+  "npm": "floating.js",
+  "file": "floating.js"
+ },
+ {
+  "name": "gemini-testing-sql-js",
+  "npm": "@gemini-testing/sql.js",
+  "file": "sql-wasm.js"
+ },
+ {
+  "name": "muicss",
+  "npm": "muicss",
+  "file": "js/mui.min.js"
+ },
+ {
+  "name": "angular-formly-material",
+  "npm": "angular-formly-material",
+  "file": "formly-material.min.js"
+ },
+ {
+  "name": "vuejs-paginate",
+  "npm": "vuejs-paginate",
+  "file": "index.js"
+ },
+ {
+  "name": "datatables.net-responsive-dt",
+  "npm": "datatables.net-responsive-dt",
+  "file": "responsive.dataTables.min.js"
+ },
+ {
+  "name": "animateplus",
+  "npm": "animateplus",
+  "file": "animateplus.min.js"
+ },
+ {
+  "name": "icepick",
+  "npm": "icepick",
+  "file": "icepick.min.js"
+ },
+ {
+  "name": "js-data-http",
+  "npm": "js-data-http",
+  "file": "js-data-http.min.js"
+ },
+ {
+  "name": "react-foundation-apps",
+  "npm": "react-foundation-apps",
+  "file": "react-foundation-apps.min.js"
+ },
+ {
+  "name": "jstreemap",
+  "npm": "jstreemap",
+  "file": "index.js"
+ },
+ {
+  "name": "angular-auto-validate",
+  "npm": "angular-auto-validate",
+  "file": "jcs-auto-validate.min.js"
+ },
+ {
+  "name": "wangeditor5",
+  "npm": "@wangeditor/editor",
+  "file": "index.js"
+ },
+ {
+  "name": "tg-ads-mediation__ads-cdn",
+  "npm": "@tg-ads-mediation/ads-cdn",
+  "file": "ads.min.js"
+ },
+ {
+  "name": "bootstrap-dropdown-hover",
+  "npm": "bootstrap-dropdown-hover",
+  "file": "jquery.bootstrap-dropdown-hover.min.js"
+ },
+ {
+  "name": "jquery-ajax-unobtrusive",
+  "npm": "jquery-ajax-unobtrusive",
+  "file": "jquery.unobtrusive-ajax.min.js"
+ },
+ {
+  "name": "tsparticles-engine",
+  "npm": "@tsparticles/engine",
+  "file": "tsparticles.engine.min.js"
+ },
+ {
+  "name": "cardkit",
+  "npm": "cardkit",
+  "file": "cardkit.js"
+ },
+ {
+  "name": "angular-file-saver",
+  "npm": "angular-file-saver",
+  "file": "angular-file-saver.bundle.min.js"
+ },
+ {
+  "name": "material-design-lite",
+  "npm": "material-design-lite",
+  "file": "material.min.js"
+ },
+ {
+  "name": "redux-little-router",
+  "npm": "redux-little-router",
+  "file": "redux-little-router.min.js"
+ },
+ {
+  "name": "mapbox-gl-directions",
+  "npm": "@mapbox/mapbox-gl-directions",
+  "file": "mapbox-gl-directions.js"
+ },
+ {
+  "name": "angularjs-slider",
+  "npm": "angularjs-slider",
+  "file": "rzslider.min.js"
+ },
+ {
+  "name": "rough-notation",
+  "npm": "rough-notation",
+  "file": "rough-notation.cjs.js"
+ },
+ {
+  "name": "svg.js",
+  "npm": "@svgdotjs/svg.js",
+  "file": "svg.min.js"
+ },
+ {
+  "name": "cookie.js",
+  "npm": "cookie_js",
+  "file": "cookie.umd.min.js"
+ },
+ {
+  "name": "datamaps",
+  "npm": "datamaps",
+  "file": "datamaps.all.min.js"
+ },
+ {
+  "name": "jinplace",
+  "npm": "jinplace",
+  "file": "jinplace.min.js"
+ },
+ {
+  "name": "awesome-qr",
+  "npm": "awesome-qr",
+  "file": "awesome-qr.js"
+ },
+ {
+  "name": "cash",
+  "npm": "cash-dom",
+  "file": "cash.min.js"
+ },
+ {
+  "name": "videojs-contrib-dash",
+  "npm": "videojs-contrib-dash",
+  "file": "videojs-dash.min.js"
+ },
+ {
+  "name": "angular-bootstrap-datetimepicker",
+  "npm": "angular-bootstrap-datetimepicker",
+  "file": "angular-bootstrap-datetimepicker.umd.min.js"
+ },
+ {
+  "name": "griddle-react",
+  "npm": "griddle-react",
+  "file": "griddle.js"
+ },
+ {
+  "name": "node-polyglot",
+  "npm": "node-polyglot",
+  "file": "index.js"
+ },
+ {
+  "name": "bootstrap-select",
+  "npm": "bootstrap-select",
+  "file": "js/bootstrap-select.min.js"
+ },
+ {
+  "name": "lamejs",
+  "npm": "lamejs",
+  "file": "lame.min.js"
+ },
+ {
+  "name": "isomorphic-git",
+  "npm": "isomorphic-git",
+  "file": "index.umd.min.js"
+ },
+ {
+  "name": "validator",
+  "npm": "validator",
+  "file": "validator.min.js"
+ },
+ {
+  "name": "cuid",
+  "npm": "cuid",
+  "file": "cuid.min.js"
+ },
+ {
+  "name": "vue-strap",
+  "npm": "vue-strap",
+  "file": "vue-strap.min.js"
+ },
+ {
+  "name": "angular-morris",
+  "npm": "angular-morris",
+  "file": "angular-morris.min.js"
+ },
+ {
+  "name": "jquery.simpleWeather",
+  "npm": "simpleweather",
+  "file": "jquery.simpleWeather.min.js"
+ },
+ {
+  "name": "jquery-countto",
+  "npm": "jquery-countto",
+  "file": "jquery.countTo.min.js"
+ },
+ {
+  "name": "react-three-renderer",
+  "npm": "react-three-renderer",
+  "file": "React3Renderer.js"
+ },
+ {
+  "name": "sinon.js",
+  "npm": "sinon",
+  "file": "sinon.min.js"
+ },
+ {
+  "name": "ajax-bootstrap-select",
+  "npm": "ajax-bootstrap-select",
+  "file": "js/ajax-bootstrap-select.min.js"
+ },
+ {
+  "name": "jxon",
+  "npm": "jxon",
+  "file": "index.min.js"
+ },
+ {
+  "name": "shopify-buy",
+  "npm": "shopify-buy",
+  "file": "index.umd.min.js"
+ },
+ {
+  "name": "nviewjs",
+  "npm": "nviewjs",
+  "file": "nview.min.js"
+ },
+ {
+  "name": "heatmap.js",
+  "npm": "heatmap.js",
+  "file": "heatmap.min.js"
+ },
+ {
+  "name": "react-dnd",
+  "npm": "react-dnd",
+  "file": "index.min.js"
+ },
+ {
+  "name": "leaflet.markercluster",
+  "npm": "leaflet.markercluster",
+  "file": "leaflet.markercluster.js"
+ },
+ {
+  "name": "tsparticles-interaction-particles-links",
+  "npm": "@tsparticles/interaction-particles-links",
+  "file": "tsparticles.interaction.particles.links.min.js"
+ },
+ {
+  "name": "venn.js",
+  "npm": "venn.js",
+  "file": "venn.min.js"
+ },
+ {
+  "name": "fetch-jsonp",
+  "npm": "fetch-jsonp",
+  "file": "fetch-jsonp.min.js"
+ },
+ {
+  "name": "hamsterjs",
+  "npm": "hamsterjs",
+  "file": "hamster.min.js"
+ },
+ {
+  "name": "benchmark",
+  "npm": "benchmark",
+  "file": "benchmark.min.js"
+ },
+ {
+  "name": "tsparticles-shape-heart",
+  "npm": "@tsparticles/shape-heart",
+  "file": "tsparticles.shape.heart.min.js"
+ },
+ {
+  "name": "generate-ip",
+  "npm": "generate-ip",
+  "file": "generate-ip.min.js"
+ },
+ {
+  "name": "jquery.avgrund",
+  "npm": "jquery.avgrund",
+  "file": "jquery.avgrund.min.js"
+ },
+ {
+  "name": "visualdx",
+  "npm": "visualdx",
+  "file": "vdx.js"
+ },
+ {
+  "name": "country-region-selector",
+  "npm": "country-region-selector",
+  "file": "crs.min.js"
+ },
+ {
+  "name": "angular2-materialize",
+  "npm": "angular2-materialize",
+  "file": "index.js"
+ },
+ {
+  "name": "jquery-chained",
+  "npm": "jquery-chained",
+  "file": "jquery.chained.min.js"
+ },
+ {
+  "name": "shaka-player",
+  "npm": "shaka-player",
+  "file": "shaka-player.compiled.js"
+ },
+ {
+  "name": "onecolor",
+  "npm": "onecolor",
+  "file": "one-color-all.js"
+ },
+ {
+  "name": "glamor",
+  "npm": "glamor",
+  "file": "index.min.js"
+ },
+ {
+  "name": "page-accelerator",
+  "npm": "page-accelerator",
+  "file": "page-accelerator.min.js"
+ },
+ {
+  "name": "file2arraybuffer",
+  "npm": "file2arraybuffer",
+  "file": "file-to-arraybuffer.min.js"
+ },
+ {
+  "name": "mapbox-gl-export",
+  "npm": "@watergis/mapbox-gl-export",
+  "file": "mapbox-gl-export.umd.js"
+ },
+ {
+  "name": "datatables.net-zf",
+  "npm": "datatables.net-zf",
+  "file": "js/dataTables.foundation.min.js"
+ },
+ {
+  "name": "d3-color",
+  "npm": "d3-color",
+  "file": "d3-color.min.js"
+ },
+ {
+  "name": "lottie-player",
+  "npm": "@lottiefiles/lottie-player",
+  "file": "lottie-player.js"
+ },
+ {
+  "name": "react-leaflet",
+  "npm": "react-leaflet",
+  "file": "index.js"
+ },
+ {
+  "name": "jquery.lazyloadxt",
+  "npm": "lazyloadxt",
+  "file": "jquery.lazyloadxt.min.js"
+ },
+ {
+  "name": "rivescript",
+  "npm": "rivescript",
+  "file": "rivescript.min.js"
+ },
+ {
+  "name": "cleave.js",
+  "npm": "cleave.js",
+  "file": "cleave.min.js"
+ },
+ {
+  "name": "bcryptjs",
+  "npm": "bcryptjs",
+  "file": "index.js"
+ },
+ {
+  "name": "danialfarid-angular-file-upload",
+  "npm": "ng-file-upload",
+  "file": "ng-file-upload-shim.min.js"
+ },
+ {
+  "name": "admin-lte",
+  "npm": "admin-lte",
+  "file": "js/adminlte.min.js"
+ },
+ {
+  "name": "datatables.net-buttons-bs",
+  "npm": "datatables.net-buttons-bs",
+  "file": "buttons.bootstrap.min.js"
+ },
+ {
+  "name": "pdf-lib",
+  "npm": "pdf-lib",
+  "file": "pdf-lib.min.js"
+ },
+ {
+  "name": "datatables.net-keytable-bs5",
+  "npm": "datatables.net-keytable-bs5",
+  "file": "keyTable.bootstrap5.min.js"
+ },
+ {
+  "name": "spotify-web-api-js",
+  "npm": "spotify-web-api-js",
+  "file": "spotify-web-api.js"
+ },
+ {
+  "name": "plyr",
+  "npm": "plyr",
+  "file": "plyr.min.js"
+ },
+ {
+  "name": "github-calendar",
+  "npm": "github-calendar",
+  "file": "github-calendar.min.js"
+ },
+ {
+  "name": "lowdb",
+  "npm": "lowdb",
+  "file": "browser.js"
+ },
+ {
+  "name": "jsqr",
+  "npm": "jsqr",
+  "file": "jsQR.js"
+ },
+ {
+  "name": "vee-validate",
+  "npm": "vee-validate",
+  "file": "vee-validate.min.js"
+ },
+ {
+  "name": "sentinel-js",
+  "npm": "sentinel-js",
+  "file": "sentinel.min.js"
+ },
+ {
+  "name": "pnp-config-store",
+  "npm": "@pnp/config-store",
+  "file": "config-store.es5.umd.min.js"
+ },
+ {
+  "name": "mapbox-gl-leaflet",
+  "npm": "mapbox-gl-leaflet",
+  "file": "leaflet-mapbox-gl.js"
+ },
+ {
+  "name": "mapbox-gl-legend",
+  "npm": "@watergis/mapbox-gl-legend",
+  "file": "mapbox-gl-legend.es.js"
+ },
+ {
+  "name": "angular-linkify",
+  "npm": "angular-linkify",
+  "file": "angular-linkify.min.js"
+ },
+ {
+  "name": "hexo-generator-searchdb",
+  "npm": "hexo-generator-searchdb",
+  "file": "search.js"
+ },
+ {
+  "name": "humanize-plus",
+  "npm": "humanize-plus",
+  "file": "humanize.min.js"
+ },
+ {
+  "name": "boosted",
+  "npm": "boosted",
+  "file": "boosted.bundle.min.js"
+ },
+ {
+  "name": "mermaid",
+  "npm": "mermaid",
+  "file": "mermaid.min.js"
+ },
+ {
+  "name": "react-markdown-editor-lite",
+  "npm": "react-markdown-editor-lite",
+  "file": "index.js"
+ },
+ {
+  "name": "create-react-class",
+  "npm": "create-react-class",
+  "file": "create-react-class.min.js"
+ },
+ {
+  "name": "datatables.net-responsive-bs5",
+  "npm": "datatables.net-responsive-bs5",
+  "file": "responsive.bootstrap5.min.js"
+ },
+ {
+  "name": "react-jsonschema-form",
+  "npm": "react-jsonschema-form",
+  "file": "react-jsonschema-form.js"
+ },
+ {
+  "name": "leaflet-plugins",
+  "npm": "leaflet-plugins",
+  "file": "control/Permalink.min.js"
+ },
+ {
+  "name": "ag-charts-community",
+  "npm": "ag-charts-community",
+  "file": "ag-charts-community.js"
+ },
+ {
+  "name": "autocomplete.js",
+  "npm": "autocomplete.js",
+  "file": "autocomplete.jquery.min.js"
+ },
+ {
+  "name": "macy",
+  "npm": "macy",
+  "file": "macy.js"
+ },
+ {
+  "name": "schedulejs",
+  "npm": "schedulejs",
+  "file": "schedule.min.js"
+ },
+ {
+  "name": "vue3-touch-events",
+  "npm": "vue3-touch-events",
+  "file": "index.js"
+ },
+ {
+  "name": "weather",
+  "npm": "weather.js",
+  "file": "weather.min.js"
+ },
+ {
+  "name": "shred",
+  "npm": "shred",
+  "file": "shred.min.js"
+ },
+ {
+  "name": "github-org-members.js",
+  "npm": "github-org-members.js",
+  "file": "github-org-members.min.js"
+ },
+ {
+  "name": "devtools-detector",
+  "npm": "devtools-detector",
+  "file": "devtools-detector.js"
+ },
+ {
+  "name": "paroller.js",
+  "npm": "paroller.js",
+  "file": "jquery.paroller.min.js"
+ },
+ {
+  "name": "systemjs",
+  "npm": "systemjs",
+  "file": "system.min.js"
+ },
+ {
+  "name": "custom-elements-builder",
+  "npm": "ceb",
+  "file": "ceb.min.js"
+ },
+ {
+  "name": "video-animation-player",
+  "npm": "video-animation-player",
+  "file": "vap.min.js"
+ },
+ {
+  "name": "selecto",
+  "npm": "selecto",
+  "file": "selecto.min.js"
+ },
+ {
+  "name": "responsive-carousel",
+  "npm": "responsive-carousel",
+  "file": "responsive-carousel.js"
+ },
+ {
+  "name": "optimal-select",
+  "npm": "optimal-select",
+  "file": "optimal-select.min.js"
+ },
+ {
+  "name": "flv.js",
+  "npm": "flv.js",
+  "file": "flv.min.js"
+ },
+ {
+  "name": "oimo",
+  "npm": "oimo",
+  "file": "oimo.min.js"
+ },
+ {
+  "name": "algoliasearch-helper-js",
+  "npm": "algoliasearch-helper",
+  "file": "algoliasearch.helper.min.js"
+ },
+ {
+  "name": "jQuery.Marquee",
+  "npm": "jquery.marquee",
+  "file": "jquery.marquee.min.js"
+ },
+ {
+  "name": "filepond",
+  "npm": "filepond",
+  "file": "filepond.min.js"
+ },
+ {
+  "name": "json2csv",
+  "npm": "json2csv",
+  "file": "json2csv.umd.min.js"
+ },
+ {
+  "name": "react-geosuggest",
+  "npm": "react-geosuggest",
+  "file": "react-geosuggest.min.js"
+ },
+ {
+  "name": "chai",
+  "npm": "chai",
+  "file": "index.js"
+ },
+ {
+  "name": "jquery-sidebar",
+  "npm": "jquery-sidebar",
+  "file": "jquery.sidebar.min.js"
+ },
+ {
+  "name": "placeholder.js",
+  "npm": "placeholder.js",
+  "file": "placeholder.min.js"
+ },
+ {
+  "name": "jquery.rateit",
+  "npm": "jquery.rateit",
+  "file": "jquery.rateit.min.js"
+ },
+ {
+  "name": "imgix.js",
+  "npm": "imgix.js",
+  "file": "imgix.js"
+ },
+ {
+  "name": "maple.js",
+  "npm": "maple.js",
+  "file": "maple.min.js"
+ },
+ {
+  "name": "d3-sankey",
+  "npm": "d3-sankey",
+  "file": "d3-sankey.min.js"
+ },
+ {
+  "name": "xterm",
+  "npm": "@xterm/xterm",
+  "file": "xterm.js"
+ },
+ {
+  "name": "angular-cookies",
+  "npm": "angular-cookies",
+  "file": "angular-cookies.min.js"
+ },
+ {
+  "name": "fontfaceobserver",
+  "npm": "fontfaceobserver",
+  "file": "fontfaceobserver.standalone.js"
+ },
+ {
+  "name": "tsparticles-updater-gradient",
+  "npm": "@tsparticles/updater-gradient",
+  "file": "tsparticles.updater.gradient.min.js"
+ },
+ {
+  "name": "bootstrap-checkbox",
+  "npm": "bootstrap-checkbox",
+  "file": "js/bootstrap-checkbox.min.js"
+ },
+ {
+  "name": "scrypt-js",
+  "npm": "scrypt-js",
+  "file": "scrypt.js"
+ },
+ {
+  "name": "fuzzyset.js",
+  "npm": "fuzzyset.js",
+  "file": "fuzzyset.js"
+ },
+ {
+  "name": "baffle.js",
+  "npm": "baffle",
+  "file": "baffle.min.js"
+ },
+ {
+  "name": "tez.js",
+  "npm": "tez.js",
+  "file": "Tez.min.js"
+ },
+ {
+  "name": "chrono",
+  "npm": "chrono",
+  "file": "chrono.min.js"
+ },
+ {
+  "name": "highcharts-ng",
+  "npm": "highcharts-ng",
+  "file": "highcharts-ng.min.js"
+ },
+ {
+  "name": "snabbdom",
+  "npm": "snabbdom",
+  "file": "index.min.js"
+ },
+ {
+  "name": "reactstrap",
+  "npm": "reactstrap",
+  "file": "reactstrap.min.js"
+ },
+ {
+  "name": "vue-focus",
+  "npm": "vue-focus",
+  "file": "vue-focus.min.js"
+ },
+ {
+  "name": "litegraph.js",
+  "npm": "litegraph.js",
+  "file": "build/litegraph.min.js"
+ },
+ {
+  "name": "uppy",
+  "npm": "uppy",
+  "file": "uppy.min.js"
+ },
+ {
+  "name": "etp",
+  "npm": "etp",
+  "file": "etp.min.js"
+ },
+ {
+  "name": "parse",
+  "npm": "parse",
+  "file": "parse.min.js"
+ },
+ {
+  "name": "viz.js",
+  "npm": "@viz-js/viz",
+  "file": "viz-global.js"
+ },
+ {
+  "name": "jsonform",
+  "npm": "jsonform",
+  "file": "jsonform.js"
+ },
+ {
+  "name": "jquery-weui",
+  "npm": "jquery-weui",
+  "file": "js/jquery-weui.min.js"
+ },
+ {
+  "name": "js-marker-clusterer",
+  "npm": "js-marker-clusterer",
+  "file": "markerclusterer_compiled.js"
+ },
+ {
+  "name": "hls.js",
+  "npm": "hls.js",
+  "file": "hls.min.js"
+ },
+ {
+  "name": "webcomponentsjs",
+  "npm": "@webcomponents/webcomponentsjs",
+  "file": "webcomponents-loader.js"
+ },
+ {
+  "name": "heic2any",
+  "npm": "heic2any",
+  "file": "heic2any.min.js"
+ },
+ {
+  "name": "searchinghost",
+  "npm": "searchinghost",
+  "file": "searchinghost.min.js"
+ },
+ {
+  "name": "jed",
+  "npm": "jed",
+  "file": "jed.min.js"
+ },
+ {
+  "name": "cronstrue",
+  "npm": "cronstrue",
+  "file": "cronstrue.min.js"
+ },
+ {
+  "name": "knockout-validation",
+  "npm": "knockout.validation",
+  "file": "knockout.validation.min.js"
+ },
+ {
+  "name": "oojs",
+  "npm": "oojs",
+  "file": "oojs.min.js"
+ },
+ {
+  "name": "responsive-tabs",
+  "npm": "responsive-tabs",
+  "file": "js/jquery.responsiveTabs.min.js"
+ },
+ {
+  "name": "jquery-mobile",
+  "npm": "jquery-mobile",
+  "file": "jquery.mobile.min.js"
+ },
+ {
+  "name": "md-data-table",
+  "npm": "md-data-table",
+  "file": "md-data-table.min.js"
+ },
+ {
+  "name": "graphdracula",
+  "npm": "graphdracula",
+  "file": "dracula.min.js"
+ },
+ {
+  "name": "quasar-framework",
+  "npm": "quasar-framework",
+  "file": "quasar.mat.umd.min.js"
+ },
+ {
+  "name": "es6-shim",
+  "npm": "es6-shim",
+  "file": "es6-shim.min.js"
+ },
+ {
+  "name": "vuex",
+  "npm": "vuex",
+  "file": "vuex.min.js"
+ },
+ {
+  "name": "yox",
+  "npm": "yox",
+  "file": "standard/dev/yox.min.js"
+ },
+ {
+  "name": "currencyformatter.js",
+  "npm": "currencyformatter.js",
+  "file": "currencyFormatter.min.js"
+ },
+ {
+  "name": "textarea-autosize",
+  "npm": "textarea-autosize",
+  "file": "jquery.textarea_autosize.min.js"
+ },
+ {
+  "name": "tsparticles-plugin-easing-quart",
+  "npm": "@tsparticles/plugin-easing-quart",
+  "file": "tsparticles.plugin.easing.quart.min.js"
+ },
+ {
+  "name": "wavedrom",
+  "npm": "wavedrom",
+  "file": "wavedrom.min.js"
+ },
+ {
+  "name": "ag-grid",
+  "npm": "ag-grid-community",
+  "file": "ag-grid-community.min.js"
+ },
+ {
+  "name": "dashjs",
+  "npm": "dashjs",
+  "file": "dash.all.min.js"
+ },
+ {
+  "name": "fastify",
+  "npm": "fastify",
+  "file": "fastify.js"
+ },
+ {
+  "name": "multi-select",
+  "npm": "multiselect",
+  "file": "js/jquery.multi-select.min.js"
+ },
+ {
+  "name": "cachep2p",
+  "npm": "cachep2p",
+  "file": "cachep2p.min.js"
+ },
+ {
+  "name": "monkberry-standalone",
+  "npm": "monkberry-standalone",
+  "file": "monkberry.min.js"
+ },
+ {
+  "name": "esri-leaflet-related",
+  "npm": "esri-leaflet-related",
+  "file": "esri-leaflet-related.js"
+ },
+ {
+  "name": "ag-grid-enterprise",
+  "npm": "ag-grid-enterprise",
+  "file": "ag-grid-enterprise.min.js"
+ },
+ {
+  "name": "plastiq",
+  "npm": "plastiq",
+  "file": "plastiq.min.js"
+ },
+ {
+  "name": "meting",
+  "npm": "meting",
+  "file": "Meting.min.js"
+ },
+ {
+  "name": "chess.js",
+  "npm": "chess.js",
+  "file": "chess.js"
+ },
+ {
+  "name": "magic-grid",
+  "npm": "magic-grid",
+  "file": "magic-grid.min.js"
+ },
+ {
+  "name": "moment-business-days",
+  "npm": "moment-business-days",
+  "file": "index.js"
+ },
+ {
+  "name": "venobox",
+  "npm": "venobox",
+  "file": "venobox.min.js"
+ },
+ {
+  "name": "infieldLabel",
+  "npm": "infieldLabel",
+  "file": "jquery.infieldLabel.min.js"
+ },
+ {
+  "name": "chartist-plugin-legend",
+  "npm": "chartist-plugin-legend",
+  "file": "chartist-plugin-legend.min.js"
+ },
+ {
+  "name": "vue-filter",
+  "npm": "vue-filter",
+  "file": "vue-filter.min.js"
+ },
+ {
+  "name": "kute.js",
+  "npm": "kute.js",
+  "file": "kute.min.js"
+ },
+ {
+  "name": "alpinejs-sort",
+  "npm": "@alpinejs/sort",
+  "file": "cdn.js"
+ },
+ {
+  "name": "angular-br-filters",
+  "npm": "angular-br-filters",
+  "file": "angular-br-filters.min.js"
+ },
+ {
+  "name": "ipfs",
+  "npm": "ipfs",
+  "file": "index.min.js"
+ },
+ {
+  "name": "datatables.net-scroller-bs",
+  "npm": "datatables.net-scroller-bs",
+  "file": "scroller.bootstrap.min.js"
+ },
+ {
+  "name": "elevator.js",
+  "npm": "elevator.js",
+  "file": "elevator.min.js"
+ },
+ {
+  "name": "ng-tags-input",
+  "npm": "ng-tags-input",
+  "file": "ng-tags-input.min.js"
+ },
+ {
+  "name": "jos-animation",
+  "npm": "jos-animation",
+  "file": "jos.js"
+ },
+ {
+  "name": "leaflet-geocoder-mapzen",
+  "npm": "leaflet-geocoder-mapzen",
+  "file": "leaflet-geocoder-mapzen.min.js"
+ },
+ {
+  "name": "react-minimal-datetime-range",
+  "npm": "react-minimal-datetime-range",
+  "file": "react-minimal-datetime-range.min.js"
+ },
+ {
+  "name": "videojs-panorama",
+  "npm": "videojs-panorama",
+  "file": "videojs-panorama.v5.min.js"
+ },
+ {
+  "name": "backbone.radio",
+  "npm": "backbone.radio",
+  "file": "backbone.radio.min.js"
+ },
+ {
+  "name": "embed-js",
+  "npm": "embed-js",
+  "file": "embed.min.js"
+ },
+ {
+  "name": "primeng",
+  "npm": "primeng",
+  "file": "esm2015/primeng.js"
+ },
+ {
+  "name": "angular-data-table",
+  "npm": "angular-data-table",
+  "file": "dataTable.min.js"
+ },
+ {
+  "name": "bootstrap-confirmation2",
+  "npm": "bootstrap-confirmation2",
+  "file": "bootstrap-confirmation.min.js"
+ },
+ {
+  "name": "tsparticles-preset-bubbles",
+  "npm": "@tsparticles/preset-bubbles",
+  "file": "tsparticles.preset.bubbles.min.js"
+ },
+ {
+  "name": "gliojs",
+  "npm": "gliojs",
+  "file": "glio.min.js"
+ },
+ {
+  "name": "incremental-dom",
+  "npm": "incremental-dom",
+  "file": "incremental-dom-min.js"
+ },
+ {
+  "name": "doofinder",
+  "npm": "doofinder",
+  "file": "doofinder.min.js"
+ },
+ {
+  "name": "nanoid",
+  "npm": "nanoid",
+  "file": "index.browser.js"
+ },
+ {
+  "name": "mergely",
+  "npm": "mergely",
+  "file": "mergely.js"
+ },
+ {
+  "name": "strman",
+  "npm": "strman",
+  "file": "strman.js"
+ },
+ {
+  "name": "jquery-bar-rating",
+  "npm": "jquery-bar-rating",
+  "file": "jquery.barrating.min.js"
+ },
+ {
+  "name": "tarekraafat-autocomplete.js",
+  "npm": "@tarekraafat/autocomplete.js",
+  "file": "js/autoComplete.min.js"
+ },
+ {
+  "name": "tsparticles-path-polygon",
+  "npm": "@tsparticles/path-polygon",
+  "file": "tsparticles.path.polygon.min.js"
+ },
+ {
+  "name": "ryejs",
+  "npm": "ryejs",
+  "file": "rye.min.js"
+ },
+ {
+  "name": "simple-scrollspy",
+  "npm": "simple-scrollspy",
+  "file": "simple-scrollspy.min.js"
+ },
+ {
+  "name": "react-extras",
+  "npm": "react-extras",
+  "file": "index.js"
+ },
+ {
+  "name": "tsparticles-shape-circle",
+  "npm": "@tsparticles/shape-circle",
+  "file": "tsparticles.shape.circle.min.js"
+ },
+ {
+  "name": "angular-sortable-view",
+  "npm": "angular-sortable-view",
+  "file": "angular-sortable-view.min.js"
+ },
+ {
+  "name": "tsparticles-interaction-external-attract",
+  "npm": "@tsparticles/interaction-external-attract",
+  "file": "tsparticles.interaction.external.attract.min.js"
+ },
+ {
+  "name": "lite-youtube-embed",
+  "npm": "lite-youtube-embed",
+  "file": "lite-yt-embed.js"
+ },
+ {
+  "name": "hotkeys-js",
+  "npm": "hotkeys-js",
+  "file": "hotkeys-js.min.js"
+ },
+ {
+  "name": "rater-js",
+  "npm": "rater-js",
+  "file": "rater-js.iife.min.js"
+ },
+ {
+  "name": "vue-imgix",
+  "npm": "vue-imgix",
+  "file": "vue-imgix.min.js"
+ },
+ {
+  "name": "patternfly",
+  "npm": "patternfly",
+  "file": "js/patternfly.min.js"
+ },
+ {
+  "name": "leaflet.toolbar.js",
+  "npm": "leaflet-toolbar",
+  "file": "leaflet.toolbar.js"
+ },
+ {
+  "name": "protobufjs",
+  "npm": "protobufjs",
+  "file": "protobuf.js"
+ },
+ {
+  "name": "tsparticles-particles.js",
+  "npm": "tsparticles-particles.js",
+  "file": "tsparticles.pjs.min.js"
+ },
+ {
+  "name": "tha-hashnode-widget",
+  "npm": "tha-hashnode-widget",
+  "file": "widget.min.js"
+ },
+ {
+  "name": "datatables.net-columncontrol-bs",
+  "npm": "datatables.net-columncontrol-bs",
+  "file": "js/columnControl.bootstrap.min.js"
+ },
+ {
+  "name": "exif-js",
+  "npm": "exif-js",
+  "file": "exif.min.js"
+ },
+ {
+  "name": "reflux",
+  "npm": "reflux",
+  "file": "reflux.min.js"
+ },
+ {
+  "name": "clerk-js",
+  "npm": "@clerk/clerk-js",
+  "file": "clerk.min.js"
+ },
+ {
+  "name": "stellar-freighter-api",
+  "npm": "@stellar/freighter-api",
+  "file": "index.min.js"
+ },
+ {
+  "name": "swiftclick",
+  "npm": "swiftclick",
+  "file": "swiftclick.min.js"
+ },
+ {
+  "name": "mobile-angular-ui",
+  "npm": "mobile-angular-ui",
+  "file": "js/mobile-angular-ui.min.js"
+ },
+ {
+  "name": "angular-input-masks",
+  "npm": "angular-input-masks",
+  "file": "angular-input-masks.min.js"
+ },
+ {
+  "name": "instafeed.js",
+  "npm": "instafeed.js",
+  "file": "instafeed.min.js"
+ },
+ {
+  "name": "timelinejs",
+  "npm": "@knight-lab/timelinejs",
+  "file": "js/timeline.min.js"
+ },
+ {
+  "name": "ofilterjs",
+  "npm": "ofilterjs",
+  "file": "ofilterjs.global.min.js"
+ },
+ {
+  "name": "microsoft-signalr",
+  "npm": "@microsoft/signalr",
+  "file": "signalr.min.js"
+ },
+ {
+  "name": "fullcalendar",
+  "npm": "fullcalendar",
+  "file": "main.min.js"
+ },
+ {
+  "name": "botui",
+  "npm": "botui",
+  "file": "botui.js"
+ },
+ {
+  "name": "imageviewer",
+  "npm": "imageviewer",
+  "file": "viewer.min.js"
+ },
+ {
+  "name": "ideal-image-slider",
+  "npm": "ideal-image-slider",
+  "file": "ideal-image-slider.min.js"
+ },
+ {
+  "name": "lie",
+  "npm": "lie",
+  "file": "lie.min.js"
+ },
+ {
+  "name": "zoid",
+  "npm": "zoid",
+  "file": "zoid.min.js"
+ },
+ {
+  "name": "v-mask",
+  "npm": "v-mask",
+  "file": "v-mask.min.js"
+ },
+ {
+  "name": "angular-local-storage",
+  "npm": "angular-local-storage",
+  "file": "angular-local-storage.min.js"
+ },
+ {
+  "name": "bs-custom-file-input",
+  "npm": "bs-custom-file-input",
+  "file": "bs-custom-file-input.min.js"
+ },
+ {
+  "name": "qrious",
+  "npm": "qrious",
+  "file": "qrious.min.js"
+ },
+ {
+  "name": "simplewebauthn-browser",
+  "npm": "@simplewebauthn/browser",
+  "file": "index.umd.min.js"
+ },
+ {
+  "name": "qiniu-js",
+  "npm": "qiniu-js",
+  "file": "qiniu.min.js"
+ },
+ {
+  "name": "d3-zoom",
+  "npm": "d3-zoom",
+  "file": "d3-zoom.min.js"
+ },
+ {
+  "name": "docsearch-js",
+  "npm": "@docsearch/js",
+  "file": "umd/index.js"
+ },
+ {
+  "name": "spellbook",
+  "npm": "spellbook",
+  "file": "spellbook.js"
+ },
+ {
+  "name": "heti",
+  "npm": "heti",
+  "file": "heti-addon.min.js"
+ },
+ {
+  "name": "boardgame-io",
+  "npm": "boardgame.io",
+  "file": "boardgameio.min.js"
+ },
+ {
+  "name": "postgrest-client",
+  "npm": "postgrest-client",
+  "file": "postgrest-client.min.js"
+ },
+ {
+  "name": "floating-ui-dom",
+  "npm": "@floating-ui/dom",
+  "file": "floating-ui.dom.umd.min.js"
+ },
+ {
+  "name": "swiped-events",
+  "npm": "swiped-events",
+  "file": "swiped-events.min.js"
+ },
+ {
+  "name": "stellar-base",
+  "npm": "stellar-base",
+  "file": "stellar-base.min.js"
+ },
+ {
+  "name": "pell",
+  "npm": "pell",
+  "file": "pell.min.js"
+ },
+ {
+  "name": "pinia",
+  "npm": "pinia",
+  "file": "pinia.iife.js"
+ },
+ {
+  "name": "tippy.js",
+  "npm": "tippy.js",
+  "file": "tippy.umd.min.js"
+ },
+ {
+  "name": "tsparticles-preset-triangles",
+  "npm": "@tsparticles/preset-triangles",
+  "file": "tsparticles.preset.triangles.min.js"
+ },
+ {
+  "name": "domtastic",
+  "npm": "domtastic",
+  "file": "domtastic.min.js"
+ },
+ {
+  "name": "jquery-jsonview",
+  "npm": "jquery-jsonview",
+  "file": "jquery.jsonview.min.js"
+ },
+ {
+  "name": "videojs-vast-vpaid",
+  "npm": "videojs-vast-vpaid",
+  "file": "videojs_5.vast.vpaid.min.js"
+ },
+ {
+  "name": "jquery-easing",
+  "npm": "jquery.easing",
+  "file": "jquery.easing.min.js"
+ },
+ {
+  "name": "rssi",
+  "npm": "rssi",
+  "file": "rssi.min.js"
+ },
+ {
+  "name": "backbone.marionette",
+  "npm": "backbone.marionette",
+  "file": "backbone.marionette.min.js"
+ },
+ {
+  "name": "simple-keyboard",
+  "npm": "simple-keyboard",
+  "file": "index.js"
+ },
+ {
+  "name": "zebra_dialog",
+  "npm": "zebra_dialog",
+  "file": "zebra_dialog.min.js"
+ },
+ {
+  "name": "libp2p-bootstrap",
+  "npm": "@libp2p/bootstrap",
+  "file": "index.min.js"
+ },
+ {
+  "name": "opentype.js",
+  "npm": "opentype.js",
+  "file": "opentype.min.js"
+ },
+ {
+  "name": "identicon.js",
+  "npm": "identicon.js",
+  "file": "identicon.min.js"
+ },
+ {
+  "name": "minicart",
+  "npm": "minicart",
+  "file": "minicart.min.js"
+ },
+ {
+  "name": "filterizr",
+  "npm": "filterizr",
+  "file": "jquery.filterizr.min.js"
+ },
+ {
+  "name": "data.js",
+  "npm": "data_js",
+  "file": "data.min.js"
+ },
+ {
+  "name": "memoizejs",
+  "npm": "memoizejs",
+  "file": "memoize.min.js"
+ },
+ {
+  "name": "sticky-kit",
+  "npm": "sticky-kit",
+  "file": "sticky-kit.min.js"
+ },
+ {
+  "name": "intween",
+  "npm": "intween",
+  "file": "intween.min.js"
+ },
+ {
+  "name": "jquery-noty",
+  "npm": "noty",
+  "file": "noty.min.js"
+ },
+ {
+  "name": "yorkie-js-sdk",
+  "npm": "yorkie-js-sdk",
+  "file": "yorkie-js-sdk.js"
+ },
+ {
+  "name": "tsparticles-plugin-absorbers",
+  "npm": "@tsparticles/plugin-absorbers",
+  "file": "tsparticles.plugin.absorbers.min.js"
+ },
+ {
+  "name": "leaflet-realtime",
+  "npm": "leaflet-realtime",
+  "file": "leaflet-realtime.min.js"
+ },
+ {
+  "name": "datatables.net-columncontrol-se",
+  "npm": "datatables.net-columncontrol-se",
+  "file": "js/columnControl.semanticui.min.js"
+ },
+ {
+  "name": "simple-parallax-js",
+  "npm": "simple-parallax-js",
+  "file": "vanilla/simpleParallaxVanilla.umd.js"
+ },
+ {
+  "name": "justgage",
+  "npm": "justgage",
+  "file": "justgage.umd.min.js"
+ },
+ {
+  "name": "webextension-polyfill",
+  "npm": "webextension-polyfill",
+  "file": "browser-polyfill.min.js"
+ },
+ {
+  "name": "descope-applications-portal-widget",
+  "npm": "@descope/applications-portal-widget",
+  "file": "index.js"
+ },
+ {
+  "name": "dash-table",
+  "npm": "dash-table",
+  "file": "bundle.js"
+ },
+ {
+  "name": "fastdom",
+  "npm": "fastdom",
+  "file": "fastdom.min.js"
+ },
+ {
+  "name": "marked-base-url",
+  "npm": "marked-base-url",
+  "file": "index.umd.min.js"
+ },
+ {
+  "name": "lazyloadjs",
+  "npm": "lazyloadjs",
+  "file": "lazyload.min.js"
+ },
+ {
+  "name": "native-promise-only",
+  "npm": "native-promise-only",
+  "file": "npo.js"
+ },
+ {
+  "name": "reacthttp",
+  "npm": "reacthttp",
+  "file": "react-http.min.js"
+ },
+ {
+  "name": "bodymovin",
+  "npm": "lottie-web",
+  "file": "lottie.min.js"
+ },
+ {
+  "name": "leaflet-hash",
+  "npm": "leaflet-hash",
+  "file": "leaflet-hash.min.js"
+ },
+ {
+  "name": "react-transition-group",
+  "npm": "react-transition-group",
+  "file": "react-transition-group.min.js"
+ },
+ {
+  "name": "tv4",
+  "npm": "tv4",
+  "file": "tv4.min.js"
+ },
+ {
+  "name": "vivagraphjs",
+  "npm": "vivagraphjs",
+  "file": "vivagraph.min.js"
+ },
+ {
+  "name": "intl",
+  "npm": "intl",
+  "file": "Intl.min.js"
+ },
+ {
+  "name": "jquery.fancytree",
+  "npm": "jquery.fancytree",
+  "file": "jquery.fancytree-all.min.js"
+ },
+ {
+  "name": "leaflet-search",
+  "npm": "leaflet-search",
+  "file": "leaflet-search.src.js"
+ },
+ {
+  "name": "cignium-hypermedia-client",
+  "npm": "cignium-hypermedia-client",
+  "file": "client.min.js"
+ },
+ {
+  "name": "redux-thunk",
+  "npm": "redux-thunk",
+  "file": "redux-thunk.min.js"
+ },
+ {
+  "name": "barba.js",
+  "npm": "barba.js",
+  "file": "barba.min.js"
+ },
+ {
+  "name": "tarteaucitronjs",
+  "npm": "tarteaucitronjs",
+  "file": "tarteaucitron.js"
+ },
+ {
+  "name": "luminous-lightbox",
+  "npm": "luminous-lightbox",
+  "file": "luminous.min.js"
+ },
+ {
+  "name": "atmosphere",
+  "npm": "atmosphere.js",
+  "file": "atmosphere.global.js"
+ },
+ {
+  "name": "angular-flatpickr",
+  "npm": "angular-flatpickr",
+  "file": "ng-flatpickr.min.js"
+ },
+ {
+  "name": "react-flip-move",
+  "npm": "react-flip-move",
+  "file": "react-flip-move.min.js"
+ },
+ {
+  "name": "libp2p",
+  "npm": "libp2p",
+  "file": "index.min.js"
+ },
+ {
+  "name": "Uniform.js",
+  "npm": "jquery.uniform",
+  "file": "js/jquery.uniform.bundled.js"
+ },
+ {
+  "name": "better-scroll",
+  "npm": "better-scroll",
+  "file": "bscroll.min.js"
+ },
+ {
+  "name": "mapbox.js",
+  "npm": "mapbox.js",
+  "file": "mapbox.js"
+ },
+ {
+  "name": "vide",
+  "npm": "vide",
+  "file": "jquery.vide.min.js"
+ },
+ {
+  "name": "simple-datatables",
+  "npm": "simple-datatables",
+  "file": "simple-datatables.js"
+ },
+ {
+  "name": "esri-leaflet-renderers",
+  "npm": "esri-leaflet-renderers",
+  "file": "esri-leaflet-renderers.js"
+ },
+ {
+  "name": "flipclock",
+  "npm": "flipclock",
+  "file": "FlipClock.umd.min.js"
+ },
+ {
+  "name": "laravel-echo",
+  "npm": "laravel-echo",
+  "file": "echo.js"
+ },
+ {
+  "name": "mapbox-gl-draw",
+  "npm": "@mapbox/mapbox-gl-draw",
+  "file": "mapbox-gl-draw.js"
+ },
+ {
+  "name": "maskdial",
+  "npm": "maskdial",
+  "file": "maskdial.umd.global.min.js"
+ },
+ {
+  "name": "kissui.scrollanim",
+  "npm": "kissui.scrollanim",
+  "file": "scrollanim.min.js"
+ },
+ {
+  "name": "angular-loading-bar",
+  "npm": "angular-loading-bar",
+  "file": "loading-bar.min.js"
+ },
+ {
+  "name": "fotorama",
+  "npm": "fotorama",
+  "file": "fotorama.min.js"
+ },
+ {
+  "name": "leaflet.fullscreen",
+  "npm": "leaflet.fullscreen",
+  "file": "Control.FullScreen.umd.js"
+ },
+ {
+  "name": "artitalk",
+  "npm": "artitalk",
+  "file": "js/artitalk.min.js"
+ },
+ {
+  "name": "flickity",
+  "npm": "flickity",
+  "file": "flickity.pkgd.min.js"
+ },
+ {
+  "name": "devextreme",
+  "npm": "devextreme",
+  "file": "js/dx.all.js"
+ },
+ {
+  "name": "marked-smartypants",
+  "npm": "marked-smartypants",
+  "file": "index.umd.min.js"
+ },
+ {
+  "name": "obelisk.js",
+  "npm": "obelisk.js",
+  "file": "obelisk.min.js"
+ },
+ {
+  "name": "knockback",
+  "npm": "knockback",
+  "file": "knockback.min.js"
+ },
+ {
+  "name": "es6-promise",
+  "npm": "es6-promise",
+  "file": "es6-promise.min.js"
+ },
+ {
+  "name": "yox-touch",
+  "npm": "yox-touch",
+  "file": "yox-touch.min.js"
+ },
+ {
+  "name": "ractive",
+  "npm": "ractive",
+  "file": "ractive.min.js"
+ },
+ {
+  "name": "yadcf",
+  "npm": "yadcf",
+  "file": "jquery.dataTables.yadcf.min.js"
+ },
+ {
+  "name": "posthog-js",
+  "npm": "posthog-js",
+  "file": "array.js"
+ },
+ {
+  "name": "datatables.net-bs4",
+  "npm": "datatables.net-bs4",
+  "file": "dataTables.bootstrap4.min.js"
+ },
+ {
+  "name": "d3kit-timeline",
+  "npm": "d3kit-timeline",
+  "file": "d3kit-timeline.min.js"
+ },
+ {
+  "name": "ng-csv",
+  "npm": "ng-csv",
+  "file": "ng-csv.min.js"
+ },
+ {
+  "name": "mailgun.js",
+  "npm": "mailgun.js",
+  "file": "mailgun.browser.js"
+ },
+ {
+  "name": "d3-tip",
+  "npm": "d3-tip",
+  "file": "d3-tip.min.js"
+ },
+ {
+  "name": "pyodide",
+  "npm": "pyodide",
+  "file": "pyodide.js"
+ },
+ {
+  "name": "jsonwebtoken",
+  "npm": "jsonwebtoken",
+  "file": "index.js"
+ },
+ {
+  "name": "konva",
+  "npm": "konva",
+  "file": "konva.min.js"
+ },
+ {
+  "name": "minitranslate",
+  "npm": "minitranslate",
+  "file": "minitranslate.min.js"
+ },
+ {
+  "name": "inferno-devtools",
+  "npm": "inferno-devtools",
+  "file": "inferno-devtools.min.js"
+ },
+ {
+  "name": "undraw-ui",
+  "npm": "undraw-ui",
+  "file": "index.umd.js"
+ },
+ {
+  "name": "engine.io-client",
+  "npm": "engine.io-client",
+  "file": "engine.io.min.js"
+ },
+ {
+  "name": "lave",
+  "npm": "lave",
+  "file": "lave.js"
+ },
+ {
+  "name": "vivus",
+  "npm": "vivus",
+  "file": "vivus.min.js"
+ },
+ {
+  "name": "diff-match-patch",
+  "npm": "diff-match-patch",
+  "file": "index.js"
+ },
+ {
+  "name": "ally.js",
+  "npm": "ally.js",
+  "file": "ally.min.js"
+ },
+ {
+  "name": "tsparticles-interaction-external-pause",
+  "npm": "@tsparticles/interaction-external-pause",
+  "file": "tsparticles.interaction.external.pause.min.js"
+ },
+ {
+  "name": "datatables.net-fixedcolumns-bs5",
+  "npm": "datatables.net-fixedcolumns-bs5",
+  "file": "fixedColumns.bootstrap5.min.js"
+ },
+ {
+  "name": "crossfilter",
+  "npm": "crossfilter",
+  "file": "crossfilter.min.js"
+ },
+ {
+  "name": "d3-time",
+  "npm": "d3-time",
+  "file": "d3-time.min.js"
+ },
+ {
+  "name": "tagify",
+  "npm": "@yaireo/tagify",
+  "file": "tagify.min.js"
+ },
+ {
+  "name": "inferno",
+  "npm": "inferno",
+  "file": "inferno.min.js"
+ },
+ {
+  "name": "js-data-localstorage",
+  "npm": "js-data-localstorage",
+  "file": "js-data-localstorage.min.js"
+ },
+ {
+  "name": "numbers.js",
+  "npm": "numbers",
+  "file": "numbers.min.js"
+ },
+ {
+  "name": "embla-carousel",
+  "npm": "embla-carousel",
+  "file": "embla-carousel.umd.js"
+ },
+ {
+  "name": "ngl",
+  "npm": "ngl",
+  "file": "ngl.js"
+ },
+ {
+  "name": "backbone.stickit",
+  "npm": "backbone.stickit",
+  "file": "backbone.stickit.min.js"
+ },
+ {
+  "name": "logdown",
+  "npm": "logdown",
+  "file": "logdown.min.js"
+ },
+ {
+  "name": "survey-knockout",
+  "npm": "survey-knockout",
+  "file": "survey.ko.min.js"
+ },
+ {
+  "name": "tweenjs",
+  "npm": "tweenjs",
+  "file": "tweenjs.min.js"
+ },
+ {
+  "name": "react-motion",
+  "npm": "react-motion",
+  "file": "react-motion.js"
+ },
+ {
+  "name": "shifty",
+  "npm": "shifty",
+  "file": "shifty.js"
+ },
+ {
+  "name": "pickout",
+  "npm": "pickout",
+  "file": "pickout.min.js"
+ },
+ {
+  "name": "ClientJS",
+  "npm": "clientjs",
+  "file": "client.min.js"
+ },
+ {
+  "name": "angular-morris",
+  "npm": "angular-morris",
+  "file": "angular-morris.min.js"
+ },
+ {
+  "name": "template_js",
+  "npm": "template_js",
+  "file": "index.aio.min.js"
+ },
+ {
+  "name": "acorn",
+  "npm": "acorn",
+  "file": "acorn.min.js"
+ },
+ {
+  "name": "chartjs-plugin-datalabels",
+  "npm": "chartjs-plugin-datalabels",
+  "file": "chartjs-plugin-datalabels.min.js"
+ },
+ {
+  "name": "jquery-maskmoney",
+  "npm": "jquery-maskmoney",
+  "file": "jquery.maskMoney.min.js"
+ },
+ {
+  "name": "sticky-js",
+  "npm": "sticky-js",
+  "file": "sticky.min.js"
+ },
+ {
+  "name": "bootstrap-markdown",
+  "npm": "bootstrap-markdown",
+  "file": "js/bootstrap-markdown.min.js"
+ },
+ {
+  "name": "postscribe",
+  "npm": "postscribe",
+  "file": "postscribe.min.js"
+ },
+ {
+  "name": "oojs-ui",
+  "npm": "oojs-ui",
+  "file": "oojs-ui.min.js"
+ },
+ {
+  "name": "vanilla-calendar-pro",
+  "npm": "vanilla-calendar-pro",
+  "file": "index.js"
+ },
+ {
+  "name": "petite-vue",
+  "npm": "petite-vue",
+  "file": "petite-vue.umd.js"
+ },
+ {
+  "name": "cookieconsent",
+  "npm": "cookieconsent",
+  "file": "cookieconsent.min.js"
+ },
+ {
+  "name": "reactive-elements",
+  "npm": "reactive-elements",
+  "file": "reactive-elements.min.js"
+ },
+ {
+  "name": "bs5-lightbox",
+  "npm": "bs5-lightbox",
+  "file": "index.bundle.min.js"
+ },
+ {
+  "name": "shepherd.js",
+  "npm": "shepherd.js",
+  "file": "js/shepherd.min.js"
+ },
+ {
+  "name": "leaflet-routing-machine",
+  "npm": "leaflet-routing-machine",
+  "file": "leaflet-routing-machine.min.js"
+ },
+ {
+  "name": "jquery",
+  "npm": "jquery",
+  "file": "jquery.min.js"
+ },
+ {
+  "name": "angular-formly-templates-bootstrap",
+  "npm": "angular-formly-templates-bootstrap",
+  "file": "angular-formly-templates-bootstrap.min.js"
+ },
+ {
+  "name": "konamimojisplosion",
+  "npm": "konamimojisplosion",
+  "file": "global.js"
+ },
+ {
+  "name": "blob-util",
+  "npm": "blob-util",
+  "file": "blob-util.min.js"
+ },
+ {
+  "name": "datatables.net-colreorder",
+  "npm": "datatables.net-colreorder",
+  "file": "dataTables.colReorder.min.js"
+ },
+ {
+  "name": "datatables.net-select",
+  "npm": "datatables.net-select",
+  "file": "dataTables.select.min.js"
+ },
+ {
+  "name": "ionic-framework",
+  "npm": "ionic-framework",
+  "file": "ionic.min.js"
+ },
+ {
+  "name": "vue-ls",
+  "npm": "vue-ls",
+  "file": "vue-ls.min.js"
+ },
+ {
+  "name": "adapterjs",
+  "npm": "adapterjs",
+  "file": "adapter.min.js"
+ },
+ {
+  "name": "datatables.net-bs5",
+  "npm": "datatables.net-bs5",
+  "file": "dataTables.bootstrap5.min.js"
+ },
+ {
+  "name": "d3-scale",
+  "npm": "d3-scale",
+  "file": "d3-scale.min.js"
+ },
+ {
+  "name": "react-toolbox",
+  "npm": "react-toolbox",
+  "file": "index.js"
+ },
+ {
+  "name": "ifvisible",
+  "npm": "ifvisible.js",
+  "file": "ifvisible.global.js"
+ },
+ {
+  "name": "datatables.net-scroller",
+  "npm": "datatables.net-scroller",
+  "file": "dataTables.scroller.min.js"
+ },
+ {
+  "name": "wicked-good-xpath",
+  "npm": "wicked-good-xpath",
+  "file": "wgxpath.install.js"
+ },
+ {
+  "name": "canvg",
+  "npm": "canvg",
+  "file": "index.js"
+ },
+ {
+  "name": "function-plot",
+  "npm": "function-plot",
+  "file": "function-plot.js"
+ },
+ {
+  "name": "parallax",
+  "npm": "parallax-js",
+  "file": "parallax.min.js"
+ },
+ {
+  "name": "angular-signalr-hub",
+  "npm": "angular-signalr-hub",
+  "file": "signalr-hub.min.js"
+ },
+ {
+  "name": "tsparticles-shape-star",
+  "npm": "@tsparticles/shape-star",
+  "file": "tsparticles.shape.star.min.js"
+ },
+ {
+  "name": "string_score",
+  "npm": "string_score",
+  "file": "string_score.min.js"
+ },
+ {
+  "name": "valine",
+  "npm": "valine",
+  "file": "Valine.min.js"
+ },
+ {
+  "name": "ffmpeg",
+  "npm": "@ffmpeg/ffmpeg",
+  "file": "ffmpeg.min.js"
+ },
+ {
+  "name": "bootstrap.native",
+  "npm": "bootstrap.native",
+  "file": "bootstrap-native.min.js"
+ },
+ {
+  "name": "libphonenumber-js",
+  "npm": "libphonenumber-js",
+  "file": "libphonenumber-js.min.js"
+ },
+ {
+  "name": "jsonpath",
+  "npm": "jsonpath",
+  "file": "jsonpath.min.js"
+ },
+ {
+  "name": "angular-ui-router",
+  "npm": "@uirouter/angularjs",
+  "file": "angular-ui-router.min.js"
+ },
+ {
+  "name": "better-dateinput-polyfill",
+  "npm": "better-dateinput-polyfill",
+  "file": "better-dateinput-polyfill.min.js"
+ },
+ {
+  "name": "ng-meta",
+  "npm": "ng-meta",
+  "file": "ngMeta.min.js"
+ },
+ {
+  "name": "twitter-bootstrap",
+  "npm": "bootstrap",
+  "file": "js/bootstrap.min.js"
+ },
+ {
+  "name": "arkane-connect",
+  "npm": "@arkane-network/arkane-connect",
+  "file": "connect.js"
+ },
+ {
+  "name": "oauth4webapi",
+  "npm": "oauth4webapi",
+  "file": "index.js"
+ },
+ {
+  "name": "wdt-loading",
+  "npm": "wdt-loading",
+  "file": "wdtLoading.min.js"
+ },
+ {
+  "name": "dropbox.js",
+  "npm": "dropbox",
+  "file": "Dropbox-sdk.min.js"
+ },
+ {
+  "name": "forge",
+  "npm": "node-forge",
+  "file": "forge.min.js"
+ },
+ {
+  "name": "canvasjs-stockcharts",
+  "npm": "@canvasjs/stockcharts",
+  "file": "canvasjs.stock.min.js"
+ },
+ {
+  "name": "js-quantities",
+  "npm": "js-quantities",
+  "file": "quantities.min.js"
+ },
+ {
+  "name": "wired-elements",
+  "npm": "wired-elements",
+  "file": "wired-elements-bundled-full.js"
+ },
+ {
+  "name": "babelfish",
+  "npm": "babelfish",
+  "file": "babelfish.min.js"
+ },
+ {
+  "name": "react-date-picker",
+  "npm": "react-date-picker",
+  "file": "react-date-picker.min.js"
+ },
+ {
+  "name": "ssi-modal",
+  "npm": "ssi-modal",
+  "file": "js/ssi-modal.min.js"
+ },
+ {
+  "name": "chimee",
+  "npm": "chimee",
+  "file": "index.min.js"
+ },
+ {
+  "name": "yasgui",
+  "npm": "yasgui",
+  "file": "yasgui.min.js"
+ },
+ {
+  "name": "bootstrap4-duallistbox",
+  "npm": "bootstrap4-duallistbox",
+  "file": "jquery.bootstrap-duallistbox.min.js"
+ },
+ {
+  "name": "javascript-detect-element-resize",
+  "npm": "javascript-detect-element-resize",
+  "file": "detect-element-resize.min.js"
+ },
+ {
+  "name": "rickshaw",
+  "npm": "rickshaw",
+  "file": "rickshaw.min.js"
+ },
+ {
+  "name": "luxon",
+  "npm": "luxon",
+  "file": "luxon.min.js"
+ },
+ {
+  "name": "packery",
+  "npm": "packery",
+  "file": "packery.pkgd.min.js"
+ },
+ {
+  "name": "js-yaml",
+  "npm": "js-yaml",
+  "file": "js-yaml.umd.min.js"
+ },
+ {
+  "name": "algoliasearch.zendesk-hc",
+  "npm": "algoliasearch.zendesk-hc",
+  "file": "algoliasearch.zendesk-hc.min.js"
+ },
+ {
+  "name": "simple-ajax-uploader",
+  "npm": "simple-ajax-uploader",
+  "file": "SimpleAjaxUploader.min.js"
+ },
+ {
+  "name": "cookiesjs",
+  "npm": "cookiesjs",
+  "file": "index.min.js"
+ },
+ {
+  "name": "dio",
+  "npm": "dio.js",
+  "file": "umd.min.js"
+ },
+ {
+  "name": "peaks.js",
+  "npm": "peaks.js",
+  "file": "peaks.min.js"
+ },
+ {
+  "name": "datatables.net-searchpanes-bs5",
+  "npm": "datatables.net-searchpanes-bs5",
+  "file": "searchPanes.bootstrap5.min.js"
+ },
+ {
+  "name": "icon-tree-animate",
+  "npm": "icon-tree-animate",
+  "file": "icon-tree-animate.min.js"
+ },
+ {
+  "name": "railroad-diagrams",
+  "npm": "railroad-diagrams",
+  "file": "railroad-diagrams.js"
+ },
+ {
+  "name": "angular-wizard",
+  "npm": "angular-wizard",
+  "file": "angular-wizard.min.js"
+ },
+ {
+  "name": "observekit",
+  "npm": "observekit",
+  "file": "observekit.min.js"
+ },
+ {
+  "name": "draft-js",
+  "npm": "draft-js",
+  "file": "Draft.min.js"
+ },
+ {
+  "name": "pixi-particles",
+  "npm": "pixi-particles",
+  "file": "pixi-particles.min.js"
+ },
+ {
+  "name": "chillout",
+  "npm": "chillout",
+  "file": "chillout.min.js"
+ },
+ {
+  "name": "jquery-mosaic",
+  "npm": "jquery-mosaic",
+  "file": "jquery.mosaic.min.js"
+ },
+ {
+  "name": "vega-lite",
+  "npm": "vega-lite",
+  "file": "vega-lite.min.js"
+ },
+ {
+  "name": "tsparticles-updater-out-modes",
+  "npm": "@tsparticles/updater-out-modes",
+  "file": "tsparticles.updater.out-modes.min.js"
+ },
+ {
+  "name": "datatables.net-fixedheader-dt",
+  "npm": "datatables.net-fixedheader-dt",
+  "file": "fixedHeader.dataTables.min.js"
+ },
+ {
+  "name": "angular-data",
+  "npm": "angular-data",
+  "file": "angular-data.min.js"
+ },
+ {
+  "name": "scenejs",
+  "npm": "scenejs",
+  "file": "scene.min.js"
+ },
+ {
+  "name": "xsound",
+  "npm": "xsound",
+  "file": "xsound.js"
+ },
+ {
+  "name": "infusion",
+  "npm": "infusion",
+  "file": "infusion-all.min.js"
+ },
+ {
+  "name": "timbre",
+  "npm": "timbre",
+  "file": "timbre.dev.js"
+ },
+ {
+  "name": "datatables.net-scroller-jqui",
+  "npm": "datatables.net-scroller-jqui",
+  "file": "scroller.jqueryui.min.js"
+ },
+ {
+  "name": "card",
+  "npm": "card",
+  "file": "card.min.js"
+ },
+ {
+  "name": "datatables.net-buttons-bs4",
+  "npm": "datatables.net-buttons-bs4",
+  "file": "buttons.bootstrap4.min.js"
+ },
+ {
+  "name": "console-polyfill",
+  "npm": "console-polyfill",
+  "file": "index.min.js"
+ },
+ {
+  "name": "rsuite",
+  "npm": "rsuite",
+  "file": "rsuite.min.js"
+ },
+ {
+  "name": "js-skeleton",
+  "npm": "js-skeleton",
+  "file": "skeleton.min.js"
+ },
+ {
+  "name": "redux-search",
+  "npm": "redux-search",
+  "file": "redux-search.min.js"
+ },
+ {
+  "name": "KaTeX",
+  "npm": "katex",
+  "file": "katex.min.js"
+ },
+ {
+  "name": "outdated-browser-rework",
+  "npm": "outdated-browser-rework",
+  "file": "outdated-browser-rework.min.js"
+ },
+ {
+  "name": "jquery.finger",
+  "npm": "jquery.finger",
+  "file": "jquery.finger.min.js"
+ },
+ {
+  "name": "mdui",
+  "npm": "mdui",
+  "file": "mdui.global.js"
+ },
+ {
+  "name": "datatables.net-buttons",
+  "npm": "datatables.net-buttons",
+  "file": "js/dataTables.buttons.min.js"
+ },
+ {
+  "name": "chessground",
+  "npm": "chessground",
+  "file": "chessground.min.js"
+ },
+ {
+  "name": "ngclipboard",
+  "npm": "ngclipboard",
+  "file": "ngclipboard.min.js"
+ },
+ {
+  "name": "videojs-vimeo",
+  "npm": "videojs-vimeo",
+  "file": "video.js"
+ },
+ {
+  "name": "vault.js",
+  "npm": "vault.js",
+  "file": "vault.min.js"
+ },
+ {
+  "name": "vonic",
+  "npm": "vonic",
+  "file": "vonic.min.js"
+ },
+ {
+  "name": "slot-machine-gen",
+  "npm": "slot-machine-gen",
+  "file": "slot-machine.min.js"
+ },
+ {
+  "name": "emergence.js",
+  "npm": "emergence.js",
+  "file": "emergence.min.js"
+ },
+ {
+  "name": "d3-dsv",
+  "npm": "d3-dsv",
+  "file": "d3-dsv.min.js"
+ },
+ {
+  "name": "microdiff",
+  "npm": "microdiff",
+  "file": "index.js"
+ },
+ {
+  "name": "kwargsjs",
+  "npm": "kwargsjs",
+  "file": "kwargs.min.js"
+ },
+ {
+  "name": "maptalks",
+  "npm": "maptalks",
+  "file": "maptalks.min.js"
+ },
+ {
+  "name": "pikaz-location",
+  "npm": "@pikaz/location",
+  "file": "pikazLocation.js"
+ },
+ {
+  "name": "muuri",
+  "npm": "muuri",
+  "file": "muuri.min.js"
+ },
+ {
+  "name": "angular-patternfly",
+  "npm": "angular-patternfly",
+  "file": "angular-patternfly.min.js"
+ },
+ {
+  "name": "jquery-scrollto",
+  "npm": "jquery-scrollto",
+  "file": "jquery-scrollto.min.js"
+ },
+ {
+  "name": "react-diagrams",
+  "npm": "@projectstorm/react-diagrams",
+  "file": "index.umd.js"
+ },
+ {
+  "name": "plottable.js",
+  "npm": "plottable",
+  "file": "plottable.min.js"
+ },
+ {
+  "name": "data-layer-helper",
+  "npm": "data-layer-helper",
+  "file": "data-layer-helper.js"
+ },
+ {
+  "name": "draggable",
+  "npm": "@shopify/draggable",
+  "file": "index.min.js"
+ },
+ {
+  "name": "pristinejs",
+  "npm": "pristinejs",
+  "file": "pristine.min.js"
+ },
+ {
+  "name": "rsvp",
+  "npm": "rsvp",
+  "file": "rsvp.min.js"
+ },
+ {
+  "name": "analytics.js",
+  "npm": "analytics.js",
+  "file": "analytics.min.js"
+ },
+ {
+  "name": "vssue",
+  "npm": "vssue",
+  "file": "vssue.min.js"
+ },
+ {
+  "name": "bottlejs",
+  "npm": "bottlejs",
+  "file": "bottle.min.js"
+ },
+ {
+  "name": "superplaceholder",
+  "npm": "superplaceholder",
+  "file": "superplaceholder.min.js"
+ },
+ {
+  "name": "jQuery-linkify",
+  "npm": "linkifyjs",
+  "file": "linkify.min.js"
+ },
+ {
+  "name": "json-schema-faker",
+  "npm": "json-schema-faker",
+  "file": "bundle.min.js"
+ },
+ {
+  "name": "responsive-video-background",
+  "npm": "@cleverage/responsive-video-background",
+  "file": "responsive-video-background.js"
+ },
+ {
+  "name": "diff2html",
+  "npm": "diff2html",
+  "file": "diff2html.min.js"
+ },
+ {
+  "name": "smartcrop",
+  "npm": "smartcrop",
+  "file": "smartcrop.min.js"
+ },
+ {
+  "name": "accesslint-core",
+  "npm": "@accesslint/core",
+  "file": "index.iife.js"
+ },
+ {
+  "name": "angular-vertxbus",
+  "npm": "angular-vertxbus",
+  "file": "angular-vertxbus.min.js"
+ },
+ {
+  "name": "marzipano",
+  "npm": "marzipano",
+  "file": "marzipano.js"
+ },
+ {
+  "name": "route-recognizer",
+  "npm": "route-recognizer",
+  "file": "route-recognizer.js"
+ },
+ {
+  "name": "lunr.js",
+  "npm": "lunr",
+  "file": "lunr.min.js"
+ },
+ {
+  "name": "jsnes",
+  "npm": "jsnes",
+  "file": "jsnes.min.js"
+ },
+ {
+  "name": "mdb-ui-kit",
+  "npm": "mdb-ui-kit",
+  "file": "mdb.min.js"
+ },
+ {
+  "name": "FileSaver.js",
+  "npm": "file-saver",
+  "file": "FileSaver.min.js"
+ },
+ {
+  "name": "blendui",
+  "npm": "blendui",
+  "file": "BlendHybridUI.min.js"
+ },
+ {
+  "name": "knockout-kendo",
+  "npm": "knockout-kendo",
+  "file": "knockout-kendo.min.js"
+ },
+ {
+  "name": "cellx",
+  "npm": "cellx",
+  "file": "cellx.min.js"
+ },
+ {
+  "name": "conditional-field",
+  "npm": "conditional-field",
+  "file": "conditional-field.min.js"
+ },
+ {
+  "name": "jblocks",
+  "npm": "jblocks",
+  "file": "index.min.js"
+ },
+ {
+  "name": "floatthead",
+  "npm": "floatthead",
+  "file": "jquery.floatThead.min.js"
+ },
+ {
+  "name": "tabcomplete",
+  "npm": "tabcomplete",
+  "file": "tabcomplete.min.js"
+ },
+ {
+  "name": "datatables.net-colreorder-dt",
+  "npm": "datatables.net-colreorder-dt",
+  "file": "colReorder.dataTables.min.js"
+ },
+ {
+  "name": "pnp-common",
+  "npm": "@pnp/common",
+  "file": "index.js"
+ },
+ {
+  "name": "aos",
+  "npm": "aos",
+  "file": "aos.js"
+ },
+ {
+  "name": "string-saw",
+  "npm": "string-saw",
+  "file": "saw.js"
+ },
+ {
+  "name": "jmpress",
+  "npm": "jmpress",
+  "file": "jmpress.min.js"
+ },
+ {
+  "name": "color-name-list",
+  "npm": "color-name-list",
+  "file": "colornames.umd.js"
+ },
+ {
+  "name": "babylonjs-loaders",
+  "npm": "babylonjs-loaders",
+  "file": "babylonjs.loaders.min.js"
+ },
+ {
+  "name": "react-ios-switch",
+  "npm": "react-ios-switch",
+  "file": "bundle.js"
+ },
+ {
+  "name": "descope-user-profile-widget",
+  "npm": "@descope/user-profile-widget",
+  "file": "index.js"
+ },
+ {
+  "name": "simple-mind-map",
+  "npm": "simple-mind-map",
+  "file": "simpleMindMap.esm.min.js"
+ },
+ {
+  "name": "should.js",
+  "npm": "should",
+  "file": "should.min.js"
+ },
+ {
+  "name": "preact-compat",
+  "npm": "preact-compat",
+  "file": "preact-compat.min.js"
+ },
+ {
+  "name": "jquery-json-editor",
+  "npm": "jquery-json-editor",
+  "file": "jquery-json-editor.min.js"
+ },
+ {
+  "name": "angular-aria",
+  "npm": "angular-aria",
+  "file": "angular-aria.min.js"
+ },
+ {
+  "name": "psl",
+  "npm": "psl",
+  "file": "psl.min.js"
+ },
+ {
+  "name": "ckan",
+  "npm": "ckan",
+  "file": "ckan.min.js"
+ },
+ {
+  "name": "parsimmon",
+  "npm": "parsimmon",
+  "file": "parsimmon.umd.min.js"
+ },
+ {
+  "name": "maidr",
+  "npm": "maidr",
+  "file": "maidr.min.js"
+ },
+ {
+  "name": "jsfx",
+  "npm": "loov-jsfx",
+  "file": "jsfx.min.js"
+ },
+ {
+  "name": "labella",
+  "npm": "labella",
+  "file": "labella.min.js"
+ },
+ {
+  "name": "instafetch.js",
+  "npm": "instafetch.js",
+  "file": "instafetch.min.js"
+ },
+ {
+  "name": "chartjs-plugin-doughnutlabel",
+  "npm": "chartjs-plugin-doughnutlabel",
+  "file": "chartjs-plugin-doughnutlabel.js"
+ },
+ {
+  "name": "material-components-web",
+  "npm": "material-components-web",
+  "file": "material-components-web.min.js"
+ },
+ {
+  "name": "basket.js",
+  "npm": "basket.js",
+  "file": "basket.full.min.js"
+ },
+ {
+  "name": "spa.js",
+  "npm": "spa.js",
+  "file": "spa.min.js"
+ },
+ {
+  "name": "strophe.js",
+  "npm": "strophe.js",
+  "file": "strophe.umd.min.js"
+ },
+ {
+  "name": "sticky-table-headers",
+  "npm": "sticky-table-headers",
+  "file": "js/jquery.stickytableheaders.min.js"
+ },
+ {
+  "name": "wicket",
+  "npm": "wicket",
+  "file": "wicket.min.js"
+ },
+ {
+  "name": "react-router-redux",
+  "npm": "react-router-redux",
+  "file": "ReactRouterRedux.min.js"
+ },
+ {
+  "name": "golden-layout",
+  "npm": "golden-layout",
+  "file": "goldenlayout.min.js"
+ },
+ {
+  "name": "qoopido.nucleus",
+  "npm": "qoopido.nucleus",
+  "file": "base.js"
+ },
+ {
+  "name": "datatables.net-rowreorder-bs4",
+  "npm": "datatables.net-rowreorder-bs4",
+  "file": "rowReorder.bootstrap4.min.js"
+ },
+ {
+  "name": "sql.js",
+  "npm": "sql.js",
+  "file": "sql-wasm.js"
+ },
+ {
+  "name": "frontpress",
+  "npm": "frontpress",
+  "file": "frontpress.min.js"
+ },
+ {
+  "name": "britecharts",
+  "npm": "britecharts",
+  "file": "bundled/britecharts.min.js"
+ },
+ {
+  "name": "lucide",
+  "npm": "lucide",
+  "file": "lucide.min.js"
+ },
+ {
+  "name": "blueimp-md5",
+  "npm": "blueimp-md5",
+  "file": "js/md5.min.js"
+ },
+ {
+  "name": "scroll-timeline-polyfill",
+  "npm": "scroll-timeline-polyfill",
+  "file": "scroll-timeline.js"
+ },
+ {
+  "name": "dayjs",
+  "npm": "dayjs",
+  "file": "dayjs.min.js"
+ },
+ {
+  "name": "bubbly-bg",
+  "npm": "bubbly-bg",
+  "file": "bubbly-bg.js"
+ },
+ {
+  "name": "baguettebox.js",
+  "npm": "baguettebox.js",
+  "file": "baguetteBox.min.js"
+ },
+ {
+  "name": "geojs",
+  "npm": "geojs",
+  "file": "geo.min.js"
+ },
+ {
+  "name": "zenscroll",
+  "npm": "zenscroll",
+  "file": "zenscroll-min.js"
+ },
+ {
+  "name": "codemirror",
+  "npm": "codemirror",
+  "file": "codemirror.min.js"
+ },
+ {
+  "name": "angular-moment-picker",
+  "npm": "angular-moment-picker",
+  "file": "angular-moment-picker.min.js"
+ },
+ {
+  "name": "q.js",
+  "npm": "q",
+  "file": "q.min.js"
+ },
+ {
+  "name": "canvaskit-wasm",
+  "npm": "canvaskit-wasm",
+  "file": "canvaskit.js"
+ },
+ {
+  "name": "intro.js",
+  "npm": "intro.js",
+  "file": "intro.min.js"
+ },
+ {
+  "name": "node-uuid",
+  "npm": "node-uuid",
+  "file": "uuid.min.js"
+ },
+ {
+  "name": "attrchange",
+  "npm": "attrchange",
+  "file": "attrchange.js"
+ },
+ {
+  "name": "moment.js",
+  "npm": "moment",
+  "file": "moment.min.js"
+ },
+ {
+  "name": "datatables.net-dt",
+  "npm": "datatables.net-dt",
+  "file": "js/dataTables.dataTables.min.js"
+ },
+ {
+  "name": "jmespath",
+  "npm": "jmespath",
+  "file": "jmespath.min.js"
+ },
+ {
+  "name": "sendbird-calls",
+  "npm": "sendbird-calls",
+  "file": "SendBirdCall.min.js"
+ },
+ {
+  "name": "js-data-firebase",
+  "npm": "js-data-firebase",
+  "file": "js-data-firebase.min.js"
+ },
+ {
+  "name": "proj4leaflet",
+  "npm": "proj4leaflet",
+  "file": "proj4leaflet.min.js"
+ },
+ {
+  "name": "leaflet.draw",
+  "npm": "leaflet-draw",
+  "file": "leaflet.draw.js"
+ },
+ {
+  "name": "angular-simple-logger",
+  "npm": "angular-simple-logger",
+  "file": "angular-simple-logger.min.js"
+ },
+ {
+  "name": "bootstrap-sweetalert",
+  "npm": "bootstrap-sweetalert",
+  "file": "sweetalert.min.js"
+ },
+ {
+  "name": "tsparticles-updater-destroy",
+  "npm": "@tsparticles/updater-destroy",
+  "file": "tsparticles.updater.destroy.min.js"
+ },
+ {
+  "name": "lazysizes",
+  "npm": "lazysizes",
+  "file": "lazysizes.min.js"
+ },
+ {
+  "name": "sip.js",
+  "npm": "sip.js",
+  "file": "index.js"
+ },
+ {
+  "name": "hotwired-turbo",
+  "npm": "@hotwired/turbo",
+  "file": "turbo.es2017-umd.js"
+ },
+ {
+  "name": "iconify",
+  "npm": "@iconify/iconify",
+  "file": "iconify.min.js"
+ },
+ {
+  "name": "shower-core",
+  "npm": "shower-core",
+  "file": "shower.min.js"
+ },
+ {
+  "name": "feature.js",
+  "npm": "feature.js",
+  "file": "feature.min.js"
+ },
+ {
+  "name": "owo",
+  "npm": "owo",
+  "file": "OwO.min.js"
+ },
+ {
+  "name": "jump.js",
+  "npm": "jump.js",
+  "file": "jump.min.js"
+ },
+ {
+  "name": "mini-tokyo-3d",
+  "npm": "mini-tokyo-3d",
+  "file": "mini-tokyo-3d.min.js"
+ },
+ {
+  "name": "readability",
+  "npm": "@mozilla/readability",
+  "file": "Readability.js"
+ },
+ {
+  "name": "prostyle",
+  "npm": "prostyle",
+  "file": "prostyle.min.js"
+ },
+ {
+  "name": "angular-materialize",
+  "npm": "angular-materialize",
+  "file": "angular-materialize.min.js"
+ },
+ {
+  "name": "leaflet.heat",
+  "npm": "leaflet.heat",
+  "file": "leaflet-heat.js"
+ },
+ {
+  "name": "react-virtualized",
+  "npm": "react-virtualized",
+  "file": "react-virtualized.min.js"
+ },
+ {
+  "name": "animejs",
+  "npm": "animejs",
+  "file": "anime.umd.min.js"
+ },
+ {
+  "name": "ua-device-detector",
+  "npm": "ua-device-detector",
+  "file": "ua-device-detector.min.js"
+ },
+ {
+  "name": "tsparticles-interaction-external-slow",
+  "npm": "@tsparticles/interaction-external-slow",
+  "file": "tsparticles.interaction.external.slow.min.js"
+ },
+ {
+  "name": "qrcodejs",
+  "npm": "qrcodejs",
+  "file": "qrcode.min.js"
+ },
+ {
+  "name": "jsts",
+  "npm": "jsts",
+  "file": "jsts.min.js"
+ },
+ {
+  "name": "mapbox-gl",
+  "npm": "mapbox-gl",
+  "file": "mapbox-gl.js"
+ },
+ {
+  "name": "tsparticles-confetti",
+  "npm": "@tsparticles/confetti",
+  "file": "tsparticles.confetti.bundle.min.js"
+ },
+ {
+  "name": "color-hash",
+  "npm": "color-hash",
+  "file": "color-hash.js"
+ },
+ {
+  "name": "leaflet-dvf",
+  "npm": "leaflet-dvf",
+  "file": "leaflet-dvf.min.js"
+ }
+]
