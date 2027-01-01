@@ -75,3 +75,7 @@ test('a file name is not a use', async () => {
   const jq = await of({ 'a.html': page(tag(JQUERY)), 'part.html': '<script>$("a").hide()</script>' }, 'jquery');
   expect(jq.verdict).toBe('review');
 });
+
+test('a property of elements is not a use of a library', async () => {
+  expect((await of({ 'a.html': page(tag(BOOTSTRAP), 'document.body.scrollTop = 0; var a = document.body.scrollTop') }, 'bootstrap')).verdict).toBe('unused');
+});

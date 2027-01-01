@@ -89,3 +89,19 @@ describe('what runs while a library loads', () => {
     expect(acts(lib('moment/min/moment.min.js'))).toBeNull();
   });
 });
+
+describe('what extends another library', () => {
+  const adds = (code: string) => analyzeScript(code, { builtins })!.facts.filter((f) => f.kind === 'extend').map((f) => [f.name, f.members]);
+  test('copying objects with $.extend adds nothing to jQuery', () => {
+    expect(adds('var o = jQuery.extend({}, a, { expires: 1 })')).toEqual([]);
+    expect(adds('jQuery.extend(true, {}, { expires: 1 })')).toEqual([]);
+  });
+  test('the three ways of adding to it', () => {
+    expect(adds('jQuery.extend({ a: 1 })')).toEqual([['a', ['a']]]);
+    expect(adds('jQuery.extend(jQuery.fn, { a: 1 })')).toEqual([['a', ['a']]]);
+    expect(adds('jQuery.fn.extend({ a: 1 })')).toEqual([['a', ['a']]]);
+  });
+  test('settings of a plugin belong to the plugin, also through a variable', () => {
+    expect(adds('(function ($) { var c = $.cookie = function () {}; c.defaults = {} })(jQuery)')).toEqual([['cookie', ['cookie']], ['defaults', ['cookie']]]);
+  });
+});

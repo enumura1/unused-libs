@@ -16,6 +16,8 @@ interface Binding {
   names: Set<string>;
   /** Globals this may be exactly equal to. */
   exact: Set<string>;
+  /** For members of a global: the first step, `pick` in `$.fn.pick.defaults`. */
+  via: Set<string>;
   strings: Set<string>;
   fns: Set<Node>;
 }
@@ -43,8 +45,8 @@ export interface Fact {
   name: string;
   /** For `extend` and `host-call`: the other global. */
   target?: string;
-  /** For `extend`: the member that is set, or the one it belongs to: `pick` in `$.fn.pick.defaults`. */
-  member?: string;
+  /** For `extend`: the member that is set, or the one it belongs to: `pick` in `$.fn.pick.defaults`. Empty if unknown. */
+  members?: string[];
   /** For `read`: the code checks first whether it exists. */
   guarded?: boolean;
   /** For `prop`: it is called. */
@@ -124,7 +126,7 @@ export function analyzeScript(
   const root = newScope(null, true);
   const declare = (scope: Scope, name: string): Binding => {
     let b = scope.vars.get(name);
-    if (!b) scope.vars.set(name, (b = { global: false, names: new Set(), exact: new Set(), strings: new Set(), fns: new Set() }));
+    if (!b) scope.vars.set(name, (b = { global: false, names: new Set(), exact: new Set(), via: new Set(), strings: new Set(), fns: new Set() }));
     return b;
   };
   const fnScope = (s: Scope): Scope => { while (!s.fn) s = s.parent!; return s; };
@@ -275,6 +277,20 @@ export function analyzeScript(
     return new Set();
   };
 
+  const viaOf = (n: Node): Set<string> => {
+    switch (n?.type) {
+      case 'Identifier': return lookup(n)?.via ?? new Set();
+      case 'MemberExpression':
+        if (!n.computed && n.property.name === 'fn' && exactOf(n.object).size) return new Set();
+        return exactOf(n.object).size ? new Set(propName(n)) : viaOf(n.object);
+      case 'AssignmentExpression': return new Set([...viaOf(n.right), ...(n.left.type === 'MemberExpression' ? viaOf(n.left) : [])]);
+      case 'LogicalExpression': return new Set([...viaOf(n.left), ...viaOf(n.right)]);
+      case 'ConditionalExpression': return new Set([...viaOf(n.consequent), ...viaOf(n.alternate)]);
+      case 'SequenceExpression': return viaOf(n.expressions.at(-1));
+    }
+    return new Set();
+  };
+
   const fnsOf = (n: Node): Set<Node> => {
     if (isFn(n)) return new Set([n]);
     switch (n?.type) {
@@ -299,6 +315,7 @@ export function analyzeScript(
     if (!b.global && isGlobal(value)) { b.global = true; changed = true; }
     add(b.names, namesOf(value));
     add(b.exact, exactOf(value));
+    add(b.via, viaOf(value));
     add(b.strings, stringsOf(value));
     add(b.fns, fnsOf(value));
   };
@@ -388,12 +405,7 @@ export function analyzeScript(
   const facts: Fact[] = [];
   const emit = (kind: FactKind, name: string, n: Node) => facts.push({ kind, name, offset: n.start, ...(runsAtLoad(n) ? { atLoad: true } : {}) });
   const extend = (name: string, n: Node, target: string, base: Node) =>
-    facts.push({ kind: 'extend', name, target, direct: exactOf(base).has(target), member: exactOf(base).has(target) ? name : firstMember(base), offset: n.start });
-  /** `pick` in `$.fn.pick.defaults`, if the path can be read in full. */
-  const firstMember = (base: Node): string | undefined => {
-    for (let b = base; b?.type === 'MemberExpression'; b = b.object) if (exactOf(b.object).size) return propName(b)[0];
-    return undefined;
-  };
+    facts.push({ kind: 'extend', name, target, direct: exactOf(base).has(target), members: exactOf(base).has(target) ? [name] : [...viaOf(base)], offset: n.start });
   /** `if (window.X) X.go()`, `typeof X`, `window.X && ...`: works without X. */
   const isGuarded = (n: Node, name: string): boolean => {
     const says = (t: Node): boolean => {
@@ -505,8 +517,11 @@ export function analyzeScript(
         }
         if (method === 'extend' || method === 'assign') {
           // $.fn.extend({ plugin() {} }), Object.assign(L, {...})
-          const base = method === 'assign' ? a0 : c.object;
-          const obj = method === 'assign' ? n.arguments.slice(1) : n.arguments;
+          // `$.extend(a)` adds to $ itself, `$.extend(a, b)` adds to a.
+          const list = a0?.type === 'Literal' && a0.value === true ? n.arguments.slice(1) : n.arguments;
+          const onto = method === 'assign' || list.length > 1;
+          const base = onto ? list[0] : c.object;
+          const obj = onto ? list.slice(1) : list;
           if (method === 'assign' && a0 && isGlobal(a0)) emit('dynamic-write', '', n);
           for (const g of base ? namesOf(base) : []) if (opts.builtins.has(g)) {
             if (method === 'assign' && /(^|\.)prototype$/.test(memberPath(base))) emit('patch', g, n);

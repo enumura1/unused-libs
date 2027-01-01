@@ -60,6 +60,8 @@ const BUILTINS: ReadonlySet<string> = new Set([
   ...Object.keys(globals.builtin), ...Object.keys(globals.browser), ...Object.keys(globals.worker),
   'undefined', 'arguments', 'define', 'require', 'module', 'exports', 'process', 'global',
 ]);
+/** Set on elements all the time, so they say nothing about globals or plugins. */
+const DOM_PROPERTIES = new Set(['scrollTop', 'scrollLeft', 'innerHTML', 'outerHTML', 'innerText', 'textContent', 'className', 'style', 'tabIndex', 'nodeValue', 'cookie', 'checked', 'disabled', 'selected', 'href', 'src', 'dataset']);
 const PAGE_EXT = /\.(html?|gohtml|tmpl|tpl|djhtml|jinja2?|html\.j2)$/i;
 const SKIP_DIRS = new Set(['node_modules', '.git']);
 const IGNORED_MEMBERS = new Set(['default', 'version', 'VERSION', 'prototype', 'noConflict', 'constructor']);
@@ -376,7 +378,7 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
         }
       }
       if (lib.problem) doubts.add(`${short(url)} ${lib.problem}`);
-      for (const x of lib.facts?.facts ?? []) if (x.kind === 'write' && !BUILTINS.has(x.name)) lib.exports.add(x.name);
+      for (const x of lib.facts?.facts ?? []) if (x.kind === 'write' && !BUILTINS.has(x.name) && !DOM_PROPERTIES.has(x.name)) lib.exports.add(x.name);
       libs.push(lib);
     }
     for (const h of f.page.handlers) for (const w of words(h)) live.push({ kind: 'prop', name: w, offset: 0 });
@@ -420,11 +422,11 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
   /** A library that only fills in features which old browsers lack. */
   const fills = (l: Lib): string[] => {
     const facts = l.facts?.facts ?? [];
-    if (l.exports.size || !facts.length || facts.some((x) => x.kind === 'patch' || x.kind === 'dynamic-write' || x.kind === 'extend')) return [];
+    if ([...l.exports].some((n) => /^[\w$]+$/.test(n)) || !facts.length || facts.some((x) => x.kind === 'patch' || x.kind === 'dynamic-write' || (x.kind === 'extend' && !BUILTINS.has(x.target!)))) return [];
     const names = [...new Set(facts.filter((x) => x.kind === 'write' && x.offset > 0).map((x) => x.name))];
     return names.some((n) => /^on/.test(n) || n === 'window') ? [] : names;
   };
-  const provides = new Map(libs.map((l) => [l, l.exports.size ? l.exports : new Set(fills(l))]));
+  const provides = new Map(libs.map((l) => [l, new Set([...l.exports, ...fills(l)])]));
   /** Does library a read a global of library b, and can it do without? */
   const reads = (a: Lib, b: Lib): 'needs' | 'optional' | null => {
     if (a === b) return null;
@@ -442,7 +444,7 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
     const facts = l.facts!.facts;
     return own.size > 0 && !l.facts!.incomplete &&
       !facts.some((x) => x.kind === 'patch' || x.kind === 'dynamic-write' || (x.kind === 'host-call' && host.exports.has(x.target!))) &&
-      extendsOf(l, host).every((x) => x.member !== undefined && own.has(x.member)) && !actsAtLoad(facts);
+      extendsOf(l, host).every((x) => x.members!.length > 0 && x.members!.every((m) => own.has(m))) && !actsAtLoad(facts);
   };
 
   const strings = [...new Set(group.flatMap((f) => [f.server.go, f.server.python]))].flatMap((c) => c?.strings ?? []);
@@ -457,7 +459,7 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
   for (const l of libs) {
     if (l.service) { verdicts.set(l, { verdict: 'service', reasons: ['hosted service, not checked'] }); continue; }
     if (l.problem) { verdicts.set(l, { verdict: 'review', reasons: [l.problem] }); continue; }
-    const hit = [...l.exports].find((n) => calls.has(n)) ?? [...members(l)].find((n) => called.has(n)) ??
+    const hit = [...l.exports].find((n) => calls.has(n)) ?? [...members(l)].find((n) => methods.has(n) || (called.has(n) && !DOM_PROPERTIES.has(n))) ??
       l.markup?.methods.find((n) => methods.has(n)) ?? fills(l).find((n) => calls.has(n));
     if (hit) { verdicts.set(l, { verdict: 'used', reasons: [`page code uses \`${hit}\``] }); continue; }
     if (l.markup) for (const f of group) {
