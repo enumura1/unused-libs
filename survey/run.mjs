@@ -43,7 +43,7 @@ const EXTRA = [
   { way: 'used: jQuery through a plugin', avoid: /\bcookie\s*\(|removeCookie|jquery\.cookie/, look: JQUERY, html: () => `${script(JQUERY)}${script(COOKIE)}<script>const zzC = window['jQuery']; zzC.cookie('zz');</script>` },
 ];
 
-const git = (dir, ...a) => execFileSync('git', ['-C', dir, ...a], { stdio: ['ignore', 'pipe', 'ignore'], env: { ...process.env, GIT_LFS_SKIP_SMUDGE: '1', GIT_TERMINAL_PROMPT: '0' } }).toString();
+const git = (dir, ...a) => execFileSync('git', ['-C', dir, ...a], { maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'], env: { ...process.env, GIT_LFS_SKIP_SMUDGE: '1', GIT_TERMINAL_PROMPT: '0' } }).toString();
 const script = (u) => `<script src="${u}"></script>`;
 const rows = [];
 

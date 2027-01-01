@@ -272,3 +272,36 @@ describe('what the fifth set showed', () => {
     expect((await of({ 'a.html': page(tag(CHART), big) }, 'chart.js')).verdict).toBe('used');
   }, 30_000);
 });
+
+describe('what the sixth set showed', () => {
+  Object.assign(custom, {
+    'https://unpkg.com/app/editor.js': 'import { x } from "./x.js"; const Chart = 1; x(Chart)',
+    'https://unpkg.com/app/single.js': 'const lib = 1; document.body.append(new window.Chart())',
+    'https://unpkg.com/selfstart': '(function () { document.addEventListener("DOMContentLoaded", function () { document.body.className = "x" }) })()',
+    'https://unpkg.com/vscroll': '(function (V) { V.use({ install: function (v) { v.directive("scroll-to", {}) } }) })(window.Vue)',
+    'https://unpkg.com/prismjs@1/components/prism-sql.min.js': 'Prism.languages.sql = {}',
+  });
+  const module = (u: string) => `<script type="module" src="${u}"></script>`;
+  test('a program that imports files we do not read', async () => {
+    const files = { 'a.html': page(tag(CHART) + module('https://unpkg.com/app/editor.js')) };
+    expect((await of(files, 'editor.js')).verdict).toBe('used');
+    const l = await of(files, 'chart.js');
+    expect([l.verdict, l.reasons[0]]).toEqual(['review', expect.stringContaining('imports more files')]);
+  });
+  test('a program in one file shows what it uses', async () => {
+    expect((await of({ 'a.html': page(tag(CHART) + module('https://unpkg.com/app/single.js')) }, 'chart.js')).verdict).toBe('used');
+  });
+  test('a script that offers nothing to call', async () => {
+    expect((await of({ 'a.html': page(tag('https://unpkg.com/selfstart')) }, 'selfstart')).reasons[0]).toContain('runs by itself');
+  });
+  test('a Vue directive', async () => {
+    const files = (body: string) => ({ 'a.html': page(tag('https://unpkg.com/vue@2/dist/vue.js', 'https://unpkg.com/vscroll'), 'new Vue({})', body) });
+    expect((await of(files('<a v-scroll-to="x">a</a>'), 'vscroll')).verdict).toBe('used');
+    expect((await of(files('<a v-if="x">a</a>'), 'vscroll')).verdict).not.toBe('used');
+  });
+  test('a class name that a script puts together', async () => {
+    const files = (script: string) => ({ 'a.html': page(tag('https://unpkg.com/prismjs@1/components/prism-sql.min.js'), script) });
+    expect((await of(files('x = `<code class="language-${lang}">`'), 'prism-sql')).verdict).toBe('used');
+    expect((await of(files('go()'), 'prism-sql')).verdict).not.toBe('used');
+  });
+});

@@ -9,10 +9,10 @@ const SELF_ACTIVATING =
 
 /** Do nothing visible until called, even though their code looks active. */
 const PASSIVE =
-  /(^|[/@])(jquery(-\d[\d.]*)?|jquery-ui|jqueryui|sortable|dat\.gui|dat-gui|jshint|highlight(\.js)?|jszip|lightweight-charts|lodash|underscore|moment|dayjs|luxon|axios|d3|chart\.js|leaflet|three|sortablejs|handlebars|mustache|hammerjs|choices(\.js)?|tippy(\.js)?|dompurify|purify|echarts|apexcharts|cytoscape|vue|gsap|quill|sweetalert2?|swal|raphael|highcharts|vue-router|vuex)(@|\/|(\.slim)?(\.min)?\.js|$)/i;
+  /(^|[/@])(jquery(-\d[\d.]*)?|jquery-ui|jqueryui|sortable|dat\.gui|dat-gui|jshint|highlight(\.js)?|jszip|lightweight-charts|lodash|underscore|moment|dayjs|luxon|axios|d3|chart\.js|leaflet|three|sortablejs|handlebars|mustache|hammerjs|choices(\.js)?|tippy(\.js)?|dompurify|purify|echarts|apexcharts|cytoscape|vue|gsap|quill|sweetalert2?|swal|raphael|jspdf|pdf(\.js)?|highcharts|vue-router|vuex)(@|\/|(\.slim)?(\.min)?\.js|$)/i;
 
 /** Fixes for Internet Explorer 8 and older. Newer browsers ignore them. */
-const LEGACY = /(^|[/@])(html5shiv|html5shiv-printshiv|respond(\.js)?|selectivizr|excanvas|ie8-responsive[\w-]*|css3-mediaqueries)(@|\/|(\.min)?\.js|$)/i;
+const LEGACY = /(^|[/@])(html5shiv|html5shiv-printshiv|respond(\.js)?|selectivizr|excanvas|json3|json2|es5-shim|es5-sham|ie10-viewport-bug-workaround|ie-emulation-modes-warning|ie8-responsive[\w-]*|css3-mediaqueries)(@|\/|(\.min)?\.js|$)/i;
 
 /** Hosted services that keep to themselves and are not libraries. */
 const SERVICES =

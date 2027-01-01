@@ -37,6 +37,8 @@ export function markupFor(url: string, code: string): Markup | null {
   if (/^_hyperscript(\.min)?\.js$/.test(file) || pkg === 'hyperscript.org') return { attribute: /\s(_|script|data-script)\s*=\s*["']|type=["'](text\/hyperscript)/, methods: [] };
   const addon = /@alpinejs\/([a-z]+)/.exec(url)?.[1];
   if (addon && ALPINE[addon]) return { attribute: ALPINE[addon]!, methods: [] };
+  const fire = /\/firebase-([a-z]+)(?:-compat)?(?:\.min)?\.js/.exec(url)?.[1];
+  if (fire) return { attribute: fire === 'app' ? /\b(firebase)\s*\./ : new RegExp(`\\bfirebase\\s*\\.\\s*(${fire}|${fire === 'remote' ? 'remoteConfig' : fire}[A-Z]\\w*)\\b|\\.(${fire})\\(\\)`), methods: [] };
   const simple = SIMPLE.find((s) => s.file.test(url.split(/[?#]/)[0]!));
   return simple ? { attribute: simple.sign, methods: simple.methods ?? [], ...(simple.inText ? { inText: true } : {}) } : null;
 }
@@ -54,7 +56,7 @@ const SIMPLE: { file: RegExp; sign: RegExp; methods?: string[]; inText?: boolean
   { file: /cdn\.tailwindcss\.com|@tailwindcss\/browser/, sign: /\s(class)\s*=/ },
   { file: /\/mathjax[@/]|\/MathJax\.js$/i, sign: /(\$\$|\\\(|\\\[|<math\b|\\begin\{)/, inText: true },
   // Also code in Markdown that a script turns into HTML.
-  { file: /\/prism(js)?[@/][^?]*\.js$/, sign: /(\$docsify|\blang(?:uage)?-[\w#+-]+|\bmarked\s*[(.]|\bmarkdownit\s*\(|data-markdown)/ },
+  { file: /\/prism(js)?[@/][^?]*\.js$/, sign: /(\$docsify|\blang(?:uage)?-(?:[\w#+-]+|\$\{|["'`]\s*\+)|\bmarked\s*[(.]|\bmarkdownit\s*\(|data-markdown)/ },
   { file: /\/babel-standalone[@/]|@babel\/standalone/, sign: /type\s*=\s*["'](text\/(?:babel|jsx))/ },
   { file: /\/require(\.min)?\.js$/, sign: /\b(data-main|require\s*\(|requirejs|define\s*\()/ },
   { file: /buttons\.github\.io\/buttons\.js$/, sign: /\b(github-button)\b/ },
@@ -63,6 +65,9 @@ const SIMPLE: { file: RegExp; sign: RegExp; methods?: string[]; inText?: boolean
   { file: /\/htmx[^?]*\/ext\/[\w-]+(\.min)?\.js$|\/htmx-ext-/, sign: /\b(hx-ext)\b/ },
   { file: /\/masonry(\.pkgd)?(\.min)?\.js$/, sign: /\b(data-masonry)\b/, methods: ['masonry'] },
   { file: /\/adminlte(\.min)?\.js$/, sign: /\b(data-widget|data-lte-toggle|data-card-widget|data-controlsidebar)\b/ },
+  { file: /\/angular(\.min)?\.js$/, sign: /(?<![\w-])((?:data-|x-)?ng-app)\b/ },
+  { file: /\/paper(-full)?(\.min)?\.js$/, sign: /type\s*=\s*["'](text\/(?:x-)?paperscript)/ },
+  { file: /\/(run_)?prettify(\.min)?\.js$/, sign: /\b(prettyprint)\b/ },
   { file: /\/parsley(js)?(\.min)?\.js$/, sign: /\b(data-parsley-[\w-]+)/, methods: ['parsley'] },
   { file: /\/swiffy-slider(\.min)?\.js$/, sign: /\b(swiffy-slider)\b(?!@|\/|[^"']*\.(?:css|js))/ },
   { file: /\/theme-change[@/]/, sign: /\b(data-(?:toggle-theme|set-theme|choose-theme|act-class))\b/ },

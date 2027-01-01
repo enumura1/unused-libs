@@ -117,6 +117,8 @@ interface Lib {
   service?: boolean;
   /** `facts` come from another version, so they can show a use but not that there is none. */
   standIn?: boolean;
+  /** Loaded with `type="module"`. */
+  module?: boolean;
 }
 
 export async function analyze(targets: string[], options: Options): Promise<Report> {
@@ -359,9 +361,11 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
     }
   };
 
-  const load = (key: string, get: () => Promise<string>) => {
+  // The top level of a module is private, so a name there is not a global.
+  const load = (url: string, get: () => Promise<string>, module = false) => {
+    const key = module ? `module ${url}` : url;
     let p = ctx.cache.get(key);
-    if (!p) ctx.cache.set(key, (p = get().then((code) => ({ code, facts: scriptFacts(code) ?? scriptFacts(code, true) }))));
+    if (!p) ctx.cache.set(key, (p = get().then((code) => ({ code, facts: (module ? null : scriptFacts(code)) ?? scriptFacts(code, true) }))));
     return p;
   };
 
@@ -419,11 +423,11 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
       } else {
         try {
           let got;
-          if (!local) got = await load(url, () => ctx.fetchScript(url));
+          if (!local) got = await load(url, () => ctx.fetchScript(url), s.module);
           else {
             const p = resolveLocal(url, f.path, ctx.localScripts);
             if (!p) throw new Error('file not found (try --assets <folder>)');
-            got = await load(p, () => readFile(p, 'utf8'));
+            got = await load(p, () => readFile(p, 'utf8'), s.module);
             if (!looksVendored(p, got.code)) {
               const code = got.code;
               addPageCode(code, path.relative(ctx.cwd, p), (o) => lineAt(code, o), s.module, path.relative(ctx.cwd, p));
@@ -431,6 +435,7 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
             }
           }
           lib.code = got.code;
+          lib.module = s.module;
           lib.markup = markupFor(url, got.code);
           lib.size = gzipSync(got.code).length;
           lib.sha256 = createHash('sha256').update(got.code).digest('hex');
@@ -574,6 +579,12 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
     if (verdicts.has(l)) continue;
     if (isLegacy(l.url)) { verdicts.set(l, { verdict: 'unused', reasons: ['only helps Internet Explorer 8 and older, and nothing calls it'] }); continue; }
     const facts = l.facts!.facts;
+    if (!l.exports.size && !members(l).size && !l.markup && !facts.some((x) => x.kind === 'dynamic-write' || x.kind === 'element' || x.kind === 'extend' || x.kind === 'patch')) {
+      // Nothing can call it, so what it does is what it is there for.
+      if (l.module) { use(l, 'it is a module that runs by itself'); continue; }
+      const act = facts.some((x) => x.kind === 'host-call') ? null : actsAtLoad(facts.filter((x) => x.kind !== 'query' && x.name !== 'MutationObserver'));
+      if (act) { use(l, `it ${act}, and offers nothing to call`); continue; }
+    }
     // `for (k in x) window[k] = x[k]`: the page asks for a name that this library spells as a property.
     if (!l.exports.size || facts.some((x) => x.kind === 'dynamic-write')) {
       const name = [...liveUnknown].find((n) => n.length > 2 && new RegExp(`["'.]${n.replace(/\$/g, '\\$')}\\b|\\b${n.replace(/\$/g, '\\$')}\\s*:`).test(l.code!));
@@ -608,6 +619,7 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
     }
   };
   const ownTags = new Set(group.flatMap((f) => [...withoutComments(f.source).matchAll(/<([a-z][\w]*(?:-[\w-]+)*)(?=[\s>/])/g)].map((m) => m[1]!)).filter((t) => !HTML_TAGS.has(t)));
+  const directives = new Set(group.flatMap((f) => [...withoutComments(f.source).matchAll(/\sv-([a-z][\w-]*)(?=[\s=:.>])/g)].map((m) => m[1]!)).filter((d) => !/^(if|else|else-if|for|show|bind|on|model|slot|text|html|pre|cloak|once|memo)$/.test(d)));
   const tagFor = (l: Lib, inUse: Lib[]): string | undefined => {
     const component = inUse.some((o) => o.exports.has('Vue')) && l.facts!.facts.some((x) => (x.kind === 'host-call' && x.target === 'Vue') || (x.kind === 'read' && x.name === 'Vue') || x.kind === 'write');
     return [...ownTags].find((t) => {
@@ -634,6 +646,8 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
     // `<v-app>` and `<trend>` are Vue components.
     const tag = tagFor(l, inUse);
     if (tag) return `it provides \`<${tag}>\`, which the page uses`;
+    const directive = inUse.some((o) => o.exports.has('Vue')) && [...directives].find((d) => new RegExp(`["'\`]${d}["'\`]`).test(l.code!));
+    if (directive) return `it provides \`v-${directive}\`, which the page uses`;
     // `select2/js/i18n/pt-BR.js`
     const words_ = /\/(i18n|locales?|langs?|languages?|l10n)\//i.test(l.url) && inUse.find((o) => packageFolder(o.url) !== '' && packageFolder(o.url) === packageFolder(l.url));
     if (words_) return `it is a translation or a language for ${short(words_.url)}`;
@@ -724,8 +738,14 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
     const other = await mentionedIn(provided, own, ctx);
     return other && { sure: other.call, reason: `${other.name} ${other.call ? 'uses' : 'mentions'} it, and this page loads scripts that cannot be followed` };
   };
+  // A program whose other files we do not read.
+  const program = libs.find((l) => l.module && /(?:^|[;}\s])import\s*(?:[\w$*{][^;'"]*from\s*)?["'](?:\.{0,2}\/|https?:)/.test(l.code ?? ''));
   for (const l of libs) {
     if (verdicts.has(l)) continue;
+    if (program && l !== program) {
+      verdicts.set(l, { verdict: 'review', reasons: [`${short(program.url)} imports more files, which may use it`] });
+      continue;
+    }
     const found = await elsewhere(l, doubts.size > 0);
     if (found) verdicts.set(l, { verdict: found.sure ? 'used' : 'review', reasons: [found.reason] });
     // The page relies on a script that we could not read, and that script may rely on this library.
@@ -749,7 +769,7 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
     if (mention) why.push(`\`${mention}\` appears inside a string or attribute`);
     const foreign = facts.find((x) => x.kind === 'extend' && !BUILTINS.has(x.target!) && !l.exports.has(x.target!) && !HOSTS.has(x.target!) && !libs.some((o) => o.exports.has(x.target!)) &&
       // If nobody else mentions it, adding to it changes nothing here.
-      (!l.exports.size || facts.some((y) => y.kind === 'read' && y.name === x.target && y.atLoad && !y.guarded) || unknown.has(x.target!) || spoken.has(x.target!.toLowerCase()) || libs.some((o) => o !== l && (!o.facts || o.facts.facts.some((y) => y.kind === 'read' && y.name === x.target)))));
+      ((!l.exports.size && !members(l).size) || facts.some((y) => y.kind === 'read' && y.name === x.target && y.atLoad && !y.guarded) || unknown.has(x.target!) || spoken.has(x.target!.toLowerCase()) || libs.some((o) => o !== l && (!o.facts || o.facts.facts.some((y) => y.kind === 'read' && y.name === x.target)))));
     if (foreign) why.push(`adds to \`${foreign.target}\`, which is not its own`);
     for (const f of l.markup?.otherVersion ? group : []) {
       const old = l.markup!.otherVersion!.exec(withoutComments(f.source));
