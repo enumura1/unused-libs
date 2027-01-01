@@ -415,7 +415,7 @@ export function analyzeScript(
   // ---- pass 3: collect facts
   const facts: Fact[] = [];
   const emit = (kind: FactKind, name: string, n: Node, checked = name) => facts.push({ kind, name, offset: n.start, ...(runsAtLoad(n) ? { atLoad: true } : {}),
-    ...((kind === 'write' || kind === 'patch') && isGuarded(n, checked) ? { guarded: true } : {}) });
+    ...((kind === 'write' || kind === 'patch') && isGuarded(n, checked) ? { guarded: true } : {}), ...(kind === 'patch' ? { members: [checked] } : {}) });
   const extend = (name: string, n: Node, target: string, base: Node) =>
     facts.push({ kind: 'extend', name, target, direct: exactOf(base).has(target), members: exactOf(base).has(target) ? [name] : [...viaOf(base)], offset: n.start });
   /** `if (window.X) X.go()`, `typeof X`, `window.X && ...`: works without X. */

@@ -161,3 +161,39 @@ describe('things that are not evidence', () => {
     expect((await of({ 'a.html': page(tag(BOOTSTRAP), '', '<div class="carousel-item"><img></div>') }, 'bootstrap')).verdict).toBe('unused');
   });
 });
+
+describe('functions of the page that are called from elsewhere', () => {
+  const html = page(tag(CHART), 'function draw() { new Chart() }');
+  test.each([
+    ['a fragment with onclick', { 'part.html': '<a onclick="draw()">x</a>' }],
+    ['a fragment with hyperscript', { 'part.html': '<a _="on click call draw(#a.value)">x</a>' }],
+    ['a fragment with a script', { 'part.html': '<script>draw()</script>' }],
+    ['HTML in server code', { ...GO, 'x.go': 'package main\nconst a = `<a onclick="draw()">`' }],
+  ])('%s', async (_, files) => expect((await of({ 'a.html': html, ...files } as Record<string, string>, 'chart.js')).verdict).toBe('used'));
+  test('hyperscript in the page itself', async () => {
+    expect((await of({ 'a.html': page(tag(CHART), 'function draw() { new Chart() }', '<a _="on click call draw()">x</a>') }, 'chart.js')).verdict).toBe('used');
+  });
+});
+
+test('a call in a script that cannot be parsed is still a use', async () => {
+  expect((await of({ 'a.html': page(tag(CHART), 'var a = ; var c = new Chart(x)') }, 'chart.js')).verdict).toBe('used');
+});
+
+test('a plugin that the host library looks for', async () => {
+  custom['https://unpkg.com/host'] = 'window.$docs = window.$docs || {}; (window.$docs.plugins || []).forEach(function (p) { p() }); window.Docs = {}';
+  custom['https://unpkg.com/count'] = 'window.$docs.plugins = [].concat(function () {}, window.$docs.plugins)';
+  const l = await of({ 'a.html': page('<script>window.$docs = { name: "x" }</script>' + tag('https://unpkg.com/host', 'https://unpkg.com/count')) }, 'count');
+  expect(l.verdict).toBe('used');
+});
+
+test('a fill-in for a browser method asks for a check if the page calls it', async () => {
+  custom['https://unpkg.com/blob'] = 'if (!HTMLCanvasElement.prototype.toBlob) HTMLCanvasElement.prototype.toBlob = function () {}; window.toBlobNow = 1';
+  const l = await of({ 'a.html': page(tag('https://unpkg.com/blob'), 'c.toBlob(f)') }, 'blob');
+  expect([l.verdict, l.checks]).toEqual(['likely', ['it adds `toBlob` to browsers that lack it, and the page calls that']]);
+  expect((await of({ 'a.html': page(tag('https://unpkg.com/blob'), 'f()') }, 'blob')).verdict).toBe('unused');
+});
+
+test('a library next to a missing script that the page relies on', async () => {
+  const l = await of({ 'a.html': page(tag(CHART, '/js/gone.js'), 'new LDAvis("#a")') }, 'chart.js');
+  expect([l.verdict, l.reasons[0]]).toEqual(['review', 'the page uses `LDAvis`, probably from /js/gone.js, which could not be read and may need it']);
+});
