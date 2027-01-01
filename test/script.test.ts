@@ -91,7 +91,7 @@ describe('what runs while a library loads', () => {
 });
 
 describe('what extends another library', () => {
-  const adds = (code: string) => analyzeScript(code, { builtins })!.facts.filter((f) => f.kind === 'extend').map((f) => [f.name, f.members]);
+  const adds = (code: string) => analyzeScript(code, { builtins })!.facts.filter((f) => f.kind === 'extend').map((f) => [f.name, f.members]).sort();
   test('copying objects with $.extend adds nothing to jQuery', () => {
     expect(adds('var o = jQuery.extend({}, a, { expires: 1 })')).toEqual([]);
     expect(adds('jQuery.extend(true, {}, { expires: 1 })')).toEqual([]);

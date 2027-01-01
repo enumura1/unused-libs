@@ -79,3 +79,10 @@ test('a file name is not a use', async () => {
 test('a property of elements is not a use of a library', async () => {
   expect((await of({ 'a.html': page(tag(BOOTSTRAP), 'document.body.scrollTop = 0; var a = document.body.scrollTop') }, 'bootstrap')).verdict).toBe('unused');
 });
+
+test('document.cookie elsewhere in the project is not a use of a cookie plugin', async () => {
+  custom['https://unpkg.com/cook'] = '(function ($) { $.cookie = function () {} })(jQuery)';
+  const files = (app: string) => ({ 'a.html': page(tag(JQUERY, 'https://unpkg.com/cook', '/gone.js'), '$("a").hide()'), 'app.js': app });
+  expect((await of(files('var c = document.cookie.split(";")'), 'cook')).verdict).toBe('likely');
+  expect((await of(files('$.cookie("a")'), 'cook')).verdict).toBe('review');
+});

@@ -200,8 +200,14 @@ async function sourceWith(test: (text: string) => boolean, ctx: Context): Promis
   return (await ctx.sources).find((s) => test(s.text))?.name ?? null;
 }
 
-const mentionedIn = (names: Iterable<string>, ctx: Context): Promise<string | null> =>
-  sourceWith((t) => [...names].some((n) => (n.length > 1 ? t.includes(n) && words(t).includes(n) : usesName(t, n))), ctx);
+const mentionedIn = (names: Iterable<string>, members: Iterable<string>, ctx: Context): Promise<string | null> =>
+  sourceWith((t) => [...names].some((n) => (n.length > 1 ? t.includes(n) && words(t).includes(n) : usesName(t, n))) ||
+    // `$.cookie(`, `$.cookie.` or `'cookie'`, but not `document.cookie = `
+    [...members].some((n) => memberUse(n).test(t)), ctx);
+const memberUse = (name: string): RegExp => {
+  const n = name.replace(/[^\w]/g, '\\$&');
+  return new RegExp(`(?<!document)\\.${n}\\s*[(.]|["'\`]${n}["'\`]`);
+};
 
 /** Files that a template name can mean. */
 function named(name: string, from: SourceFile, files: SourceFile[]): SourceFile[] {
@@ -528,7 +534,7 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
     const checks = [...doubts, ...[...unknown].filter((n) => spelled.has(n)).map((n) => `page code uses \`${n}\`, and nothing found defines it`),
       ...libs.filter((o) => ['used', 'review'].includes(verdicts.get(o)?.verdict ?? '') && reads(o, l) === 'optional').map((o) => `${short(o.url)} uses it if it is there`)];
     // Something could not be followed, so look at the rest of the project's scripts too.
-    const other = checks.length ? await mentionedIn([...provides.get(l)!, ...members(l)], ctx) : null;
+    const other = checks.length ? await mentionedIn(provides.get(l)!, members(l), ctx) : null;
     if (other) { verdicts.set(l, { verdict: 'review', checks, reasons: [`no call found from the page, but ${other} mentions it`] }); continue; }
     if (checks.length) { verdicts.set(l, { verdict: 'likely', checks, reasons: ['no use found, but these could hide one:', ...checks.slice(0, 5), ...(checks.length > 5 ? [`and ${checks.length - 5} more, listed by --json`] : [])] }); continue; }
     const holder = dead.find((f) => f.facts.some((x) => l.exports.has(x.name) && (x.kind === 'read' || x.kind === 'prop')));
