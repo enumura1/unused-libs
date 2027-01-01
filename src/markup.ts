@@ -7,6 +7,8 @@ export interface Markup {
   attribute: RegExp;
   /** Methods they add to jQuery under computed names, which we cannot read from the code. */
   methods: string[];
+  /** The page's visible text matters too, and a template can print that from anywhere. */
+  inText?: boolean;
   /** Attributes of another version, which this one ignores. */
   otherVersion?: RegExp;
 }
@@ -33,8 +35,25 @@ export function markupFor(url: string, code: string): Markup | null {
   if (extension) return { attribute: new RegExp(`\\b(hx-ext)\\s*=\\s*["'][^"']*\\b${extension}\\b`), methods: [] };
   if (/^alpine(\.min)?\.js$/.test(file) || pkg === 'alpinejs' || /\/alpinejs@[^/]*\/dist\/cdn(\.min)?\.js/.test(url)) return { attribute: /(?<![\w-])(x-(?:data|init))\b/, methods: [] };
   if (/^_hyperscript(\.min)?\.js$/.test(file) || pkg === 'hyperscript.org') return { attribute: /\s(_|script|data-script)\s*=\s*["']|type=["'](text\/hyperscript)/, methods: [] };
-  return null;
+  const simple = SIMPLE.find((s) => s.file.test(url.split(/[?#]/)[0]!));
+  return simple ? { attribute: simple.sign, methods: simple.methods ?? [], ...(simple.inText ? { inText: true } : {}) } : null;
 }
+
+/**
+ * Libraries that work on certain markup and nothing else. `sign` is what they
+ * look for, from their documentation.
+ */
+const SIMPLE: { file: RegExp; sign: RegExp; methods?: string[]; inText?: boolean }[] = [
+  { file: /cdn\.tailwindcss\.com|@tailwindcss\/browser/, sign: /\s(class)\s*=/ },
+  { file: /\/mathjax[@/]|\/MathJax\.js$/i, sign: /(\$\$|\\\(|\\\[|<math\b|\\begin\{)/, inText: true },
+  { file: /\/prism(js)?[@/][^?]*\.js$/, sign: /\b(lang(?:uage)?-[\w#+-]+)/ },
+  { file: /\/babel-standalone[@/]|@babel\/standalone/, sign: /type\s*=\s*["'](text\/(?:babel|jsx))/ },
+  { file: /\/require(\.min)?\.js$/, sign: /\b(data-main|require\s*\(|requirejs|define\s*\()/ },
+  { file: /\/jscolor(\.min)?\.js$/, sign: /\b(jscolor|data-jscolor)\b/ },
+  { file: /\/twitter\.com\/widgets\.js$|platform\.twitter\.com/, sign: /\b(twitter-[\w-]+)/ },
+  { file: /\/becomePatronButton/, sign: /\b(data-patreon-widget-type)/ },
+  { file: /bootstrap\.material-design\/[^?]*\/(ripples|material)(\.min)?\.js$/, sign: /(\.(?:material\.init|ripples)\s*\()/ },
+];
 
 /** Drop comments, which browsers ignore, but keep offsets. */
 export function withoutComments(source: string): string {

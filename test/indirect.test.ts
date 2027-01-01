@@ -49,7 +49,7 @@ describe('libraries that other libraries need', () => {
   });
   test('only used if it is there', async () => {
     const l = await of({ 'a.html': page(tag(JQUERY, 'https://unpkg.com/optional'), 'new Opt()') }, 'jquery');
-    expect([l.verdict, l.reasons]).toEqual(['review', ['optional uses it if it is there']]);
+    expect([l.verdict, l.reasons]).toEqual(['used', ['optional uses it if it is there']]);
     // Bootstrap 5 works the same without jQuery.
     const b = await of({ 'a.html': page(tag(JQUERY, BOOTSTRAP), '', '<a data-bs-toggle="tab">x</a>') }, 'jquery');
     expect([b.verdict, b.checks]).toEqual(['likely', [expect.stringContaining('uses it if it is there')]]);
@@ -63,7 +63,8 @@ describe('plugins', () => {
     expect(await plugin('pick', '$("a").pick()')).toBe('used');
     expect(await plugin('pick', '$("a")["pi" + "ck"](); var n = "pick"')).toBe('review');
   });
-  test.each(['acts', 'changes', 'computed'])('one that does more is not: %s', async (name) => expect(await plugin(name)).toBe('review'));
+  test.each(['acts', 'computed'])('one that does more is not: %s', async (name) => expect(await plugin(name)).toBe('review'));
+  test('one that changes the library it extends is in use', async () => expect(await plugin('changes')).toBe('used'));
 });
 
 test('a fill-in for old browsers counts only if the page needs the feature', async () => {
@@ -76,7 +77,7 @@ test('a file name is not a use', async () => {
   const l = await of({ ...GO, 'x.go': 'package main\nconst a = "/static/Chart.min.js"', 'a.html': page(tag(CHART)), 'part.html': '<!-- Chart --><img src="/Chart/a.png">' }, 'chart.js');
   expect(l.verdict).toBe('unused');
   const jq = await of({ 'a.html': page(tag(JQUERY)), 'part.html': '<script>$("a").hide()</script>' }, 'jquery');
-  expect(jq.verdict).toBe('review');
+  expect(jq.verdict).toBe('used');
 });
 
 test('a property of elements is not a use of a library', async () => {
@@ -87,7 +88,7 @@ test('document.cookie elsewhere in the project is not a use of a cookie plugin',
   custom['https://unpkg.com/cook'] = '(function ($) { $.cookie = function () {} })(jQuery)';
   const files = (app: string) => ({ 'a.html': page(tag(JQUERY, 'https://unpkg.com/cook', '/gone.js'), '$("a").hide()'), 'app.js': app });
   expect((await of(files('var c = document.cookie.split(";")'), 'cook')).verdict).toBe('likely');
-  expect((await of(files('$.cookie("a")'), 'cook')).verdict).toBe('review');
+  expect((await of(files('$.cookie("a")'), 'cook')).verdict).toBe('used');
 });
 
 describe('libraries that meet the page through a shared global', () => {
@@ -95,14 +96,14 @@ describe('libraries that meet the page through a shared global', () => {
   custom['https://unpkg.com/config'] = 'var Conf = {}; var o = window.confOptions || {}';
   test('a plugin that adds itself to settings in the page', async () => {
     const l = await of({ 'a.html': page('<script>window.$site = { name: "x" }</script>' + tag('https://unpkg.com/register')) }, 'register');
-    expect(l.verdict).toBe('review');
+    expect(l.verdict).toBe('used');
     expect(l.reasons[0]).toContain('the page sets `$site`');
   });
   test('also when the settings are somewhere we cannot see', async () => {
     expect((await of({ 'a.html': page(tag('https://unpkg.com/register')) }, 'register')).verdict).toBe('review');
   });
   test('a library that the page configures', async () => {
-    expect((await of({ 'a.html': page('<script>var confOptions = { a: 1 }</script>' + tag('https://unpkg.com/config')) }, 'config')).verdict).toBe('review');
+    expect((await of({ 'a.html': page('<script>var confOptions = { a: 1 }</script>' + tag('https://unpkg.com/config')) }, 'config')).verdict).toBe('used');
     expect((await of({ 'a.html': page(tag('https://unpkg.com/config')) }, 'config')).verdict).toBe('unused');
   });
 });
@@ -116,4 +117,27 @@ test('attributes of another Bootstrap version are pointed out', async () => {
   const l = await of({ 'a.html': page(tag(BOOTSTRAP), '', '<button data-toggle="collapse">x</button>') }, 'bootstrap');
   expect(l.verdict).toBe('review');
   expect(l.reasons[0]).toContain('`data-toggle` at a.html:1, which this version ignores');
+});
+
+describe('evidence from the page', () => {
+  Object.assign(custom, {
+    'https://unpkg.com/tag': 'class V extends HTMLElement {} customElements.define("model-view", V)',
+    'https://unpkg.com/bundle': '!function (e, t) { var n = t(); for (var r in n) e[r] = n[r] }(window, function () { var o = {}; o.Terminal = function () {}; return o })',
+    'https://unpkg.com/widgets': '(function ($) { $.widget("ui.sortable", {}); $.widget("ui.dialog", {}) })(jQuery)',
+    'https://unpkg.com/ie': 'window.html5 = {}',
+  });
+  const v = async (name: string, script = '', body = '') => (await of({ 'a.html': page(tag(JQUERY, `https://unpkg.com/${name}`), `$("a").hide(); ${script}`, body) }, name)).verdict;
+  test('a custom element is used by its tag', async () => {
+    expect(await v('tag', '', '<model-view src="a"></model-view>')).toBe('used');
+    expect(await v('tag')).toBe('unused');
+  });
+  test('globals with computed names', async () => {
+    expect(await v('bundle', 'new Terminal()')).toBe('used');
+    expect(await v('bundle')).toBe('review');
+  });
+  test('widgets registered under a name', async () => expect(await v('widgets', '$("a").sortable()')).toBe('used'));
+  test('fixes for old Internet Explorer', async () => {
+    expect((await of({ 'a.html': page(tag('https://unpkg.com/html5shiv@3/dist/html5shiv.min.js')) }, 'html5shiv')).verdict).toBe('unused');
+  });
+  custom['https://unpkg.com/html5shiv@3/dist/html5shiv.min.js'] = 'window.html5 = {}';
 });
