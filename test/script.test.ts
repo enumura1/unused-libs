@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import globals from 'globals';
 import { describe, expect, test } from 'vitest';
+import { actsAtLoad } from '../src/analyze.js';
 import { analyzeScript } from '../src/script.js';
 
 const builtins = new Set([...Object.keys(globals.browser), ...Object.keys(globals.builtin)]);
@@ -57,4 +58,34 @@ test('says so when it stops before the facts settle', () => {
   expect(analyzeScript(code, { builtins, maxRounds: 1 })!.incomplete).toBe(true);
   expect(analyzeScript(code, { builtins })!.incomplete).toBe(false);
   expect(names(code, 'write')).toContain('Foo');
+});
+
+test('a function that calls itself does not stop the analysis', () => {
+  expect(names('const f = (n) => f(n - 1); const g = () => h(), h = () => g(); f(1).x; window.Foo = g()', 'write')).toContain('Foo');
+});
+
+describe('what runs while a library loads', () => {
+  const acts = (code: string) => actsAtLoad(analyzeScript(code, { builtins })!.facts);
+
+  test.each([
+    ['top-level code', 'document.querySelectorAll(".x")'],
+    ['an immediately called function', '(function () { document.querySelector("a") })()'],
+    ['a factory', '!function (t, e) { t.X = e() }(this, function () { document.querySelector("a") })'],
+    ['a function called by name', 'function a() { b() } function b() { document.querySelector("a") } a()'],
+    ['a method', 'var x = { init: function () { document.querySelector("a") } }; x.init()'],
+    ['a constructor', 'class A { constructor() { this.go() } go() { document.querySelector("a") } } new A()'],
+    ['a callback', 'setTimeout(function () { document.querySelector("a") })'],
+    ['a bundled module', '(function (m) { function r(i) { m[i].call({}, r) } r(0) })([function () { document.querySelector("a") }])'],
+    ['a ready handler', 'document.addEventListener("click", f)'],
+  ])('%s', (_, code) => expect(acts(code)).not.toBeNull());
+
+  test('code that waits to be called does not count', () => {
+    expect(acts('window.X = function (el) { this.el = document.querySelector(el) }')).toBeNull();
+    expect(acts('class X { constructor(el) { this.el = document.querySelector(el); el.addEventListener("click", f) } } window.X = X')).toBeNull();
+  });
+
+  test('real libraries', () => {
+    expect(acts(lib('bootstrap/dist/js/bootstrap.bundle.min.js'))).not.toBeNull();
+    expect(acts(lib('moment/min/moment.min.js'))).toBeNull();
+  });
 });

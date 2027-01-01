@@ -11,7 +11,7 @@ test('prints reasons and savings', () => {
   const text = formatReport(report(lib({}), used));
   expect(text).toContain('a.html:3  nothing uses `X`');
   expect(text).toContain('Removing 1 unused library saves 1 request and about 2.0 KB (gzip).');
-  expect(text).toContain('1 file(s) scanned: 1 unused, 0 to review.');
+  expect(text).toContain('1 file(s) scanned: 1 unused, 0 likely unused, 0 to review.');
   expect(text).not.toContain('\u001b');
 });
 

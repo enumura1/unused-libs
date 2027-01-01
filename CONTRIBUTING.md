@@ -23,11 +23,11 @@ npm run build && node dist/cli.js examples
 | `src/gocode.ts`, `src/pythoncode.ts` | What server code can insert into a page |
 | `src/insertions.ts` | Which printed values cannot be checked |
 | `src/known.ts` | Libraries that need special treatment |
-| `src/analyze.ts` | Decides used, UNUSED or REVIEW |
+| `src/analyze.ts` | Decides used, UNUSED, LIKELY or REVIEW |
 
 Three rules guide every change:
 
-1. **When in doubt, say REVIEW.** Missing an unused library is fine. Calling a needed one UNUSED is a bug.
+1. **When in doubt, do not say UNUSED.** Missing an unused library is fine. Calling a needed one UNUSED is a bug.
 2. **Never run library code.**
 3. **Same input, same result.** No AI, no randomness, no guessing. Every result needs a reason that a person can check.
 

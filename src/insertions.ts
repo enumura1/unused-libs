@@ -76,6 +76,16 @@ function pythonDoubts({ name, source, page, server: { python } }: File): string[
   return [...out];
 }
 
+/**
+ * The file name in a URL that is otherwise built by the template, such as
+ * `{{ .Assets }}/js/app.js` or `{{ asset('js/app.js') }}`.
+ */
+export function namedScript(src: string): string | null {
+  const fixed = /\}\}\/?([\w./-]+\.m?js)(?:\?.*)?$/s.exec(src)?.[1];
+  const quoted = [...src.matchAll(/["'`]([\w./-]+\.m?js)["'`]/g)];
+  return fixed ?? (quoted.length === 1 ? quoted[0]![1]! : null);
+}
+
 /** `{% static 'js/app.js' %}` and url_for('static', filename='js/app.js') name a local file. */
 export function staticPath(src: string): string {
   const m = /^\{%-?\s*static\s+(?:"([^"]+)"|'([^']+)')\s*-?%\}(.*)$/s.exec(src)

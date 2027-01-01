@@ -42,8 +42,10 @@ export interface Fact {
   name: string;
   /** For `extend`: the global being extended. */
   target?: string;
-  /** For `extend`: set on the global itself (or `$.fn`), not deeper inside it. */
+  /** For `extend`: set on the global itself (or `$.fn`), not deeper inside it. For `prop`: false on a built-in object. */
   direct?: boolean;
+  /** Can happen while the script loads, before anyone calls it. */
+  atLoad?: boolean;
   offset: number;
 }
 
@@ -108,6 +110,7 @@ export function analyzeScript(
   const parentOf = new Map<Node, Node>();
   const declared = new Set<Node>(); // identifiers that only declare
   const nodes: Node[] = [];
+  const ownerOf = new Map<Node, Node>(); // node -> innermost function around it
   const thisFn = new Map<Node, Node | null>(); // ThisExpression -> owning non-arrow function
 
   const newScope = (parent: Scope | null, fn: boolean): Scope => ({ parent, fn, vars: new Map() });
@@ -160,7 +163,9 @@ export function analyzeScript(
     }
     scopeOf.set(node, scope);
     if (node.type === 'ThisExpression') thisFn.set(node, own);
+    const around = isFn(node) ? node : ownerOf.get(node);
     for (const c of children(node)) {
+      if (around) ownerOf.set(c, around);
       parentOf.set(c, node);
       work.push([c, scope, own]);
     }
@@ -188,6 +193,7 @@ export function analyzeScript(
   // ---- pass 2: what can each variable hold?
   const globalThisFns = new Set<Node>(); // functions called with this === window
 
+  const entered = new Set<Node>();
   const isGlobal = (n: Node): boolean => {
     switch (n?.type) {
       case 'Identifier': { const b = lookup(n); return b ? b.global : GLOBAL_OBJECTS.has(n.name); }
@@ -202,7 +208,11 @@ export function analyzeScript(
         const c = n.callee;
         const inner = c?.type === 'CallExpression' || c?.type === 'NewExpression' ? c : null;
         if (inner && inner.callee.type === 'Identifier' && inner.callee.name === 'Function') return true;
-        return [...fnsOf(c)].some((f) => f.type === 'ArrowFunctionExpression' && f.body.type !== 'BlockStatement' && isGlobal(f.body));
+        return [...fnsOf(c)].some((f) => {
+          if (f.type !== 'ArrowFunctionExpression' || f.body.type === 'BlockStatement' || entered.has(f)) return false;
+          entered.add(f); // a function may call itself
+          try { return isGlobal(f.body); } finally { entered.delete(f); }
+        });
       }
     }
     return false;
@@ -319,9 +329,57 @@ export function analyzeScript(
 
   const incomplete = changed;
 
+  // ---- which functions can run while the script loads?
+  // Follows calls by variable where known and by method name otherwise, and
+  // assumes that every function handed to another one is called.
+  const atLoad = new Set<Node>();
+  {
+    const calls = new Map<Node | null, Node[]>();
+    const byName = new Map<string, Set<Node>>();
+    const unnamed = new Set<Node>();
+    const put = (name: string, fns: Iterable<Node>) => {
+      if (!byName.has(name)) byName.set(name, new Set());
+      for (const f of fns) byName.get(name)!.add(f);
+    };
+    for (const n of nodes) {
+      if (n.type === 'CallExpression' || n.type === 'NewExpression' || n.type === 'TaggedTemplateExpression') {
+        const o = ownerOf.get(n) ?? null;
+        if (!calls.has(o)) calls.set(o, []);
+        calls.get(o)!.push(n);
+      } else if (n.type === 'Property' || n.type === 'MethodDefinition' || n.type === 'PropertyDefinition') {
+        if (!n.computed && n.key.type === 'Identifier') put(n.key.name, fnsOf(n.value));
+        else for (const f of fnsOf(n.value)) unnamed.add(f);
+      } else if (n.type === 'AssignmentExpression' && n.left.type === 'MemberExpression') {
+        const names = propName(n.left);
+        for (const p of names) put(p, fnsOf(n.right));
+        if (!names.length) for (const f of fnsOf(n.right)) unnamed.add(f);
+      } else if (n.type === 'ArrayExpression') for (const e of n.elements) if (isFn(e)) unnamed.add(e);
+    }
+    const todo: (Node | null)[] = [null];
+    const run = (fns: Iterable<Node> | undefined) => { for (const f of fns ?? []) if (!atLoad.has(f)) { atLoad.add(f); todo.push(f); } };
+    while (todo.length) {
+      for (const n of calls.get(todo.pop()!) ?? []) {
+        const c = n.callee ?? n.tag;
+        run(fnsOf(c));
+        if (c.type === 'MemberExpression') {
+          const names = propName(c);
+          for (const p of names) run(byName.get(p));
+          if (!names.length) run(unnamed);
+          if (names.some((p) => p === 'call' || p === 'apply' || p === 'bind')) {
+            run(fnsOf(c.object));
+            if (c.object.type === 'MemberExpression') { const inner = propName(c.object); for (const p of inner) run(byName.get(p)); if (!inner.length) run(unnamed); }
+          }
+        }
+        if (n.type === 'NewExpression' && !(c.type === 'Identifier' && !lookup(c))) run(byName.get('constructor'));
+        for (const a of n.arguments ?? []) run(fnsOf(a.type === 'SpreadElement' ? a.argument : a));
+      }
+    }
+  }
+  const runsAtLoad = (n: Node): boolean => { const o = ownerOf.get(n); return !o || atLoad.has(o); };
+
   // ---- pass 3: collect facts
   const facts: Fact[] = [];
-  const emit = (kind: FactKind, name: string, n: Node) => facts.push({ kind, name, offset: n.start });
+  const emit = (kind: FactKind, name: string, n: Node) => facts.push({ kind, name, offset: n.start, ...(runsAtLoad(n) ? { atLoad: true } : {}) });
   const extend = (name: string, n: Node, target: string, base: Node) =>
     facts.push({ kind: 'extend', name, target, direct: exactOf(base).has(target), offset: n.start });
 
@@ -345,6 +403,9 @@ export function analyzeScript(
   const memberPath = (n: Node): string =>
     n.type === 'MemberExpression' && !n.computed ? `${memberPath(n.object)}.${n.property.name}` : n.type === 'Identifier' ? n.name : '?';
 
+  /** `JSON.parse`: a member of a built-in, so not something a plugin added. */
+  const ofBuiltin = (n: Node): boolean => n.type === 'Identifier' && !lookup(n) && opts.builtins.has(n.name);
+
   const writeOnly = new Set<Node>();
   for (const n of nodes) {
     if (n.type === 'AssignmentExpression') {
@@ -365,7 +426,7 @@ export function analyzeScript(
           if (writeOnly.has(n)) break;
           if (props.length) for (const p of props) emit('read', p, n);
           else emit('dynamic-read', '', n);
-        } else for (const p of props) emit('prop', p, n);
+        } else for (const p of props) facts.push({ kind: 'prop', name: p, offset: n.start, ...(runsAtLoad(n) ? { atLoad: true } : {}), ...(ofBuiltin(n.object) ? { direct: false } : {}) });
         break;
       }
       case 'VariableDeclarator':

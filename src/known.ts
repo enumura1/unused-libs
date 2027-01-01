@@ -5,11 +5,11 @@
 
 /** Work without being called: loading them is using them. */
 const SELF_ACTIVATING =
-  /(^|[/@])(bootstrap|alpinejs|alpine|htmx(\.org)?|prismjs|prism|turbo|turbolinks|stimulus|unpoly|foundation|uikit|materialize|flowbite|aos|lazysizes|instant\.page|instantpage|fontawesome|font-awesome|all\.min|modernizr|polyfills?|core-js|es5-shim|es6-shim|es6-promise|html5shiv|respond|webcomponentsjs|zone\.js|pace|mathjax|lightbox2?|fslightbox|swagger-ui|reveal|model-viewer|iconify|lucide)([@/.-]|$)/i;
+  /(^|[/@])(bootstrap|alpinejs|alpine|htmx(\.org)?|prismjs|prism|turbo|turbolinks|stimulus|unpoly|foundation|uikit|materialize|flowbite|aos|lazysizes|instant\.page|instantpage|fontawesome|font-awesome|all\.min|modernizr|polyfills?|core-js|es5-shim|es6-shim|es6-promise|html5shiv|respond|webcomponentsjs|zone\.js|pace|mathjax|lightbox2?|fslightbox|swagger-ui|reveal|model-viewer|iconify|lucide|tailwindcss)([@/.-]|$)/i;
 
 /** Do nothing visible until called, even though their code looks active. */
 const PASSIVE =
-  /(^|[/@])(jquery|lodash|underscore|moment|dayjs|luxon|axios|d3|chart\.js|leaflet|three|sortablejs|handlebars|mustache|hammerjs)(@|\/|(\.slim)?(\.min)?\.js|$)/i;
+  /(^|[/@])(jquery|lodash|underscore|moment|dayjs|luxon|axios|d3|chart\.js|leaflet|three|sortablejs|handlebars|mustache|hammerjs|choices(\.js)?|tippy(\.js)?|dompurify|purify|echarts|apexcharts|cytoscape|vue|gsap|quill)(@|\/|(\.slim)?(\.min)?\.js|$)/i;
 
 /** Hosted services that keep to themselves and are not libraries. */
 const SERVICES =

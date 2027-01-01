@@ -1,0 +1,22 @@
+// Usage: node survey/summary.mjs survey-*.json
+import fs from 'node:fs';
+
+const rows = process.argv.slice(2).flatMap((f) => JSON.parse(fs.readFileSync(f, 'utf8')));
+const count = (list) => list.reduce((m, x) => ({ ...m, [x]: (m[x] ?? 0) + 1 }), {});
+const show = (o) => ['unused', 'likely', 'review', 'used', 'service', 'missing'].filter((v) => o[v]).map((v) => `${v} ${o[v]}`).join(', ') || '-';
+const out = [`## ${rows.length} projects`, ''];
+out.push(`- Stopped with an error: ${rows.filter((r) => r.error).length}`);
+const ms = rows.filter((r) => r.ms).map((r) => r.ms).sort((a, b) => a - b);
+out.push(`- Time per project: median ${ms[ms.length >> 1]} ms, slowest ${ms.at(-1)} ms`, '');
+out.push('| | Go | Python |', '|---|---|---|');
+const line = (name, get) => out.push(`| ${name} | ${['Go', 'Python'].map((l) => show(count(rows.filter((r) => r.language === l).flatMap(get)))).join(' | ')} |`);
+line('Libraries found as they are', (r) => (r.real ?? []).map((l) => l.verdict));
+line('Added, **not used**', (r) => (r.added?.unused ? [r.added.unused.verdict] : []));
+for (const way of ['direct call', 'onclick', 'event listener', 'window alias', 'template branch', 'own script file'])
+  line(`Added, used: ${way}`, (r) => (r.added?.[way] ? [r.added[way].verdict] : []));
+out.push('', '### Called UNUSED in the projects as they are', '');
+for (const r of rows) for (const l of r.real ?? []) if (l.verdict === 'unused') out.push(`- ${r.repo} ${l.file}:${l.line} ${l.url} (${l.reasons[0]})`);
+out.push('', '### Used, but called UNUSED (must be empty)', '');
+for (const r of rows) for (const [way, a] of Object.entries(r.added ?? {})) if (way !== 'unused' && ['unused', 'missing'].includes(a.verdict)) out.push(`- ${r.repo}: ${way}, ${a.lib} ${a.verdict}`);
+out.push('', '### Errors', '', ...rows.filter((r) => r.error || r.skipped).map((r) => `- ${r.repo}: ${(r.error ?? r.skipped).split('\n')[0]}`));
+console.log(out.join('\n'));
