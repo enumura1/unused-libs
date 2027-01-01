@@ -34,14 +34,21 @@ export type FactKind =
   | 'extend' // property added to a named global: `L.foo = ...`
   | 'dynamic-read' // `window[expr]`, eval
   | 'dynamic-write'
+  | 'host-call' // runs something of another library at load: `$(document)`, `L.Marker.include()`
   | 'patch' // changes a built-in: `Array.prototype.x = ...`
   | 'loads-script';
 
 export interface Fact {
   kind: FactKind;
   name: string;
-  /** For `extend`: the global being extended. */
+  /** For `extend` and `host-call`: the other global. */
   target?: string;
+  /** For `extend`: the member that is set, or the one it belongs to: `pick` in `$.fn.pick.defaults`. */
+  member?: string;
+  /** For `read`: the code checks first whether it exists. */
+  guarded?: boolean;
+  /** For `prop`: it is called. */
+  call?: boolean;
   /** For `extend`: set on the global itself (or `$.fn`), not deeper inside it. For `prop`: false on a built-in object. */
   direct?: boolean;
   /** Can happen while the script loads, before anyone calls it. */
@@ -381,7 +388,32 @@ export function analyzeScript(
   const facts: Fact[] = [];
   const emit = (kind: FactKind, name: string, n: Node) => facts.push({ kind, name, offset: n.start, ...(runsAtLoad(n) ? { atLoad: true } : {}) });
   const extend = (name: string, n: Node, target: string, base: Node) =>
-    facts.push({ kind: 'extend', name, target, direct: exactOf(base).has(target), offset: n.start });
+    facts.push({ kind: 'extend', name, target, direct: exactOf(base).has(target), member: exactOf(base).has(target) ? name : firstMember(base), offset: n.start });
+  /** `pick` in `$.fn.pick.defaults`, if the path can be read in full. */
+  const firstMember = (base: Node): string | undefined => {
+    for (let b = base; b?.type === 'MemberExpression'; b = b.object) if (exactOf(b.object).size) return propName(b)[0];
+    return undefined;
+  };
+  /** `if (window.X) X.go()`, `typeof X`, `window.X && ...`: works without X. */
+  const isGuarded = (n: Node, name: string): boolean => {
+    const says = (t: Node): boolean => {
+      const todo = [t];
+      for (let i = 0; todo.length && i < 200; i++) {
+        const x = todo.pop();
+        if ((x.type === 'Identifier' && x.name === name) || (x.type === 'MemberExpression' && propName(x).includes(name))) return true;
+        todo.push(...children(x));
+      }
+      return false;
+    };
+    for (let c = n, p = parentOf.get(n); p && !isFn(p); c = p, p = parentOf.get(p)) {
+      if (p.type === 'UnaryExpression' && p.operator === 'typeof') return true;
+      if (p.type === 'LogicalExpression' && (c === p.left || says(p.left))) return true;
+      if ((p.type === 'ConditionalExpression' || p.type === 'IfStatement') && (c === p.test || says(p.test))) return true;
+    }
+    return false;
+  };
+  const read = (name: string, n: Node) =>
+    facts.push({ kind: 'read', name, offset: n.start, ...(runsAtLoad(n) ? { atLoad: true } : {}), ...(isGuarded(n, name) ? { guarded: true } : {}) });
 
   if (!opts.module) for (const name of root.vars.keys()) facts.push({ kind: 'write', name, offset: 0 });
 
@@ -397,7 +429,10 @@ export function analyzeScript(
       if (opts.builtins.has(g)) {
         // `document.title = x` is normal; replacing methods on prototypes is not.
         if (/(^|\.)prototype$/.test(memberPath(left.object))) emit('patch', g, at);
-      } else for (const p of props) extend(p, at, g, left.object);
+      } else {
+        for (const p of props) extend(p, at, g, left.object);
+        if (!props.length) facts.push({ kind: 'host-call', name: '[computed]', target: g, offset: at.start });
+      }
     }
   };
   const memberPath = (n: Node): string =>
@@ -418,15 +453,15 @@ export function analyzeScript(
       case 'Identifier':
         if (declared.has(n) || isName(n)) break;
         // Top-level names are shared between scripts, so using one counts as a global read.
-        if (!writeOnly.has(n)) { const b = lookup(n); if (!b || b === root.vars.get(n.name)) emit('read', n.name, n); }
+        if (!writeOnly.has(n)) { const b = lookup(n); if (!b || b === root.vars.get(n.name)) read(n.name, n); }
         break;
       case 'MemberExpression': {
         const props = propName(n);
         if (isGlobal(n.object)) {
           if (writeOnly.has(n)) break;
-          if (props.length) for (const p of props) emit('read', p, n);
+          if (props.length) for (const p of props) read(p, n);
           else emit('dynamic-read', '', n);
-        } else for (const p of props) facts.push({ kind: 'prop', name: p, offset: n.start, ...(runsAtLoad(n) ? { atLoad: true } : {}), ...(ofBuiltin(n.object) ? { direct: false } : {}) });
+        } else for (const p of props) facts.push({ kind: 'prop', name: p, offset: n.start, ...(runsAtLoad(n) ? { atLoad: true } : {}), ...(ofBuiltin(n.object) ? { direct: false } : {}), ...(parentOf.get(n)?.callee === n ? { call: true } : {}) });
         break;
       }
       case 'VariableDeclarator':
@@ -444,6 +479,11 @@ export function analyzeScript(
       case 'NewExpression':
       case 'CallExpression': {
         const c = n.callee;
+        if (runsAtLoad(n)) {
+          const method = c.type === 'MemberExpression' ? propName(c)[0] ?? '' : '';
+          const hosts = c.type === 'MemberExpression' ? (isGlobal(c.object) ? exactOf(c) : namesOf(c.object)) : exactOf(c);
+          if (method !== 'extend') for (const g of hosts) if (!opts.builtins.has(g)) facts.push({ kind: 'host-call', name: method, target: g, offset: n.start });
+        }
         if (c.type === 'Identifier' && !lookup(c)) {
           if (c.name === 'eval' || c.name === 'Function') emit('dynamic-read', c.name, n);
           if (c.name === 'importScripts') emit('loads-script', c.name, n);
