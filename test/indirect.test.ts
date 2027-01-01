@@ -21,13 +21,13 @@ describe('libraries used from HTML attributes', () => {
     expect(l.reasons[0]).toMatch(/`data-bs-toggle` at a\.html:2/);
     expect((await of({ 'a.html': page(tag('https://unpkg.com/htmx.org@1/dist/htmx.min.js'), '', '<a hx-get="/x">x</a>') }, 'htmx')).verdict).toBe('used');
   });
-  test('without any attribute it is unused', async () => {
-    expect((await of({ 'a.html': page(tag(BOOTSTRAP), '', '<div class="modal" data-bs-theme="dark">') }, 'bootstrap')).verdict).toBe('unused');
-    expect((await of({ 'a.html': page(tag('https://unpkg.com/htmx.org@1/dist/htmx.min.js'), '', '<!-- hx-get="/x" -->') }, 'htmx')).verdict).toBe('unused');
+  test('without any attribute, startup events still require review', async () => {
+    expect((await of({ 'a.html': page(tag(BOOTSTRAP), '', '<div class="modal" data-bs-theme="dark">') }, 'bootstrap')).verdict).toBe('review');
+    expect((await of({ 'a.html': page(tag('https://unpkg.com/htmx.org@1/dist/htmx.min.js'), '', '<!-- hx-get="/x" -->') }, 'htmx')).verdict).toBe('review');
   });
   test('a method it adds to jQuery is a use', async () => {
     expect((await of({ 'a.html': page(tag(JQUERY, BOOTSTRAP), '$("#a").modal("show")') }, 'bootstrap')).verdict).toBe('used');
-    expect((await of({ 'a.html': page(tag(JQUERY, BOOTSTRAP), 'addEventListener("click", function (e) { e.button })') }, 'bootstrap')).verdict).toBe('unused');
+    expect((await of({ 'a.html': page(tag(JQUERY, BOOTSTRAP), 'addEventListener("click", function (e) { e.button })') }, 'bootstrap')).verdict).toBe('review');
   });
   test.each([
     ['an inline script', { 'a.html': page(tag(BOOTSTRAP), 'document.body.innerHTML = \'<a data-bs-toggle="tab">\'') }],
@@ -45,14 +45,22 @@ describe('libraries that other libraries need', () => {
     expect([l.verdict, l.reasons[0]]).toEqual(['used', 'needs needs it']);
   });
   test('needed by an unused library only', async () => {
-    expect((await of({ 'a.html': page(tag(JQUERY, 'https://unpkg.com/needs')) }, 'jquery')).verdict).toBe('unused');
+    // Isolate dependency propagation from the real jQuery startup handlers.
+    const host = 'https://unpkg.com/plain-host';
+    custom[host] = 'window.jQuery = function () {}';
+    expect((await of({ 'a.html': page(tag(host, 'https://unpkg.com/needs')) }, 'plain-host')).verdict).toBe('unused');
+    expect((await of({ 'a.html': page(tag(JQUERY, 'https://unpkg.com/needs')) }, 'jquery')).verdict).toBe('review');
   });
   test('only used if it is there', async () => {
     const l = await of({ 'a.html': page(tag(JQUERY, 'https://unpkg.com/optional'), 'new Opt()') }, 'jquery');
     expect([l.verdict, l.reasons]).toEqual(['used', ['optional uses it if it is there']]);
     // Bootstrap 5 works the same without jQuery.
     const b = await of({ 'a.html': page(tag(JQUERY, BOOTSTRAP), '', '<a data-bs-toggle="tab">x</a>') }, 'jquery');
-    expect([b.verdict, b.checks]).toEqual(['likely', [expect.stringContaining('uses it if it is there')]]);
+    expect(b.verdict).toBe('review'); // jQuery has its own load-time operations.
+    const host = 'https://unpkg.com/plain-host';
+    custom[host] = 'window.jQuery = function () {}';
+    const noEffects = await of({ 'a.html': page(tag(host, BOOTSTRAP), '', '<a data-bs-toggle="tab">x</a>') }, 'plain-host');
+    expect([noEffects.verdict, noEffects.checks]).toEqual(['likely', [expect.stringContaining('uses it if it is there')]]);
   });
 });
 
@@ -81,7 +89,7 @@ test('a file name is not a use', async () => {
 });
 
 test('a property of elements is not a use of a library', async () => {
-  expect((await of({ 'a.html': page(tag(BOOTSTRAP), 'document.body.scrollTop = 0; var a = document.body.scrollTop') }, 'bootstrap')).verdict).toBe('unused');
+  expect((await of({ 'a.html': page(tag(BOOTSTRAP), 'document.body.scrollTop = 0; var a = document.body.scrollTop') }, 'bootstrap')).verdict).toBe('review');
 });
 
 test('document.cookie elsewhere in the project is not a use of a cookie plugin', async () => {
@@ -156,9 +164,9 @@ describe('things that are not evidence', () => {
     const l = await of({ 'a.html': page(tag(JQUERY, BOOTSTRAP, 'https://unpkg.com/pick'), '$("a").hide()', '<a data-bs-toggle="tab">x</a>') }, 'pick');
     expect(l.verdict).toBe('unused');
   });
-  test('selectors inside libraries that wait to be called', async () => {
-    expect((await of({ 'a.html': page(tag(JQUERY), '', '<input name="d">') }, 'jquery')).verdict).toBe('unused');
-    expect((await of({ 'a.html': page(tag(BOOTSTRAP), '', '<div class="carousel-item"><img></div>') }, 'bootstrap')).verdict).toBe('unused');
+  test('unrelated selectors do not turn a library with startup operations into used', async () => {
+    expect((await of({ 'a.html': page(tag(JQUERY), '', '<input name="d">') }, 'jquery')).verdict).toBe('review');
+    expect((await of({ 'a.html': page(tag(BOOTSTRAP), '', '<div class="carousel-item"><img></div>') }, 'bootstrap')).verdict).toBe('review');
   });
 });
 
@@ -292,7 +300,9 @@ describe('what the sixth set showed', () => {
     expect((await of({ 'a.html': page(tag(CHART) + module('https://unpkg.com/app/single.js')) }, 'chart.js')).verdict).toBe('used');
   });
   test('a script that offers nothing to call', async () => {
-    expect((await of({ 'a.html': page(tag('https://unpkg.com/selfstart')) }, 'selfstart')).reasons[0]).toContain('runs by itself');
+    const l = await of({ 'a.html': page(tag('https://unpkg.com/selfstart')) }, 'selfstart');
+    expect(l.verdict).toBe('used');
+    expect(l.reasons[0]).toContain('changes or dispatches browser events');
   });
   test('a Vue directive', async () => {
     const files = (body: string) => ({ 'a.html': page(tag('https://unpkg.com/vue@2/dist/vue.js', 'https://unpkg.com/vscroll'), 'new Vue({})', body) });

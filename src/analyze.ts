@@ -6,7 +6,7 @@ import globals from 'globals';
 import { findGo } from './gocode.js';
 import { parsePage } from './html.js';
 import { insertionDoubts, namedScript, staticPath, type Server } from './insertions.js';
-import { COMMON_FILL_INS, HOSTS, isLegacy, isPassive, isSelfActivating, isService, SERVICE_GLOBALS, STANDALONE } from './known.js';
+import { COMMON_FILL_INS, HOSTS, isPassive, isSelfActivating, isService, SERVICE_GLOBALS, STANDALONE } from './known.js';
 import type { FetchScript } from './loader.js';
 import { analyzeScript, words, type Fact, type ScriptFacts } from './script.js';
 import { findPython } from './pythoncode.js';
@@ -202,6 +202,7 @@ const HARMLESS_QUERY = /^(head|body|html|script|style|link|base|\*|script\[[^\]]
 export function actsAtLoad(facts: Fact[]): string | null {
   for (const x of facts) {
     if (!x.atLoad) continue;
+    if (x.kind === 'effect') return `${x.name} as soon as it loads`;
     if (x.kind === 'loads-script') return 'loads more scripts by itself';
     if (x.kind === 'text' && x.name === 'DOMContentLoaded') return 'runs by itself when the page loads';
     if ((x.kind === 'query' && !HARMLESS_QUERY.test(x.name)) || (x.kind === 'prop' && x.name === 'MutationObserver')) return 'searches the page for elements as soon as it loads';
@@ -577,7 +578,6 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
   // Uses that do not go through a global we already know.
   for (const l of libs) {
     if (verdicts.has(l)) continue;
-    if (isLegacy(l.url)) { verdicts.set(l, { verdict: 'unused', reasons: ['only helps Internet Explorer 8 and older, and nothing calls it'] }); continue; }
     const facts = l.facts!.facts;
     if (!l.exports.size && !members(l).size && !l.markup && !facts.some((x) => x.kind === 'dynamic-write' || x.kind === 'element' || x.kind === 'extend' || x.kind === 'patch')) {
       // Nothing can call it, so what it does is what it is there for.
@@ -779,6 +779,9 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
       if (old) { why.push(`the page uses \`${old[1]}\` at ${f.name}:${lineAt(f.source, old.index)}, which this version ignores: a version mix-up?`); break; }
     }
     if (l.markup?.inText && group.some((f) => tokenize(f.source, f.dialect).some((t) => t.kind === 'value'))) why.push('what it looks for may be in text that the template prints');
+    // A concrete startup effect is never suppressed by a package name or markup adapter.
+    const effect = facts.find((x) => x.kind === 'effect' && x.atLoad);
+    if (effect) why.push(`${effect.name} as soon as it loads`);
     if (!l.markup) {
       if (isSelfActivating(l.url)) why.push('this library works without being called');
       const patched = facts.find((x) => x.atLoad && !x.guarded && (x.kind === 'patch' || (x.kind === 'write' && BUILTINS.has(x.name) && !/^onmessage$|^(window|self|global|console|document)$/.test(x.name) && !(l.exports.size && COMMON_FILL_INS.has(x.name)) && x.offset > 0 && !fills(l).includes(x.name))));
@@ -788,7 +791,7 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
         // Selectors that we can read and that match nothing here are not a reason for doubt.
         const silent = !sources.some(({ text }) => /\b(class|id)\s*=\s*("[^"]*|'[^']*)\{[{%]/.test(text)) &&
           facts.every((x) => x.kind !== 'query' || HARMLESS_QUERY.test(x.name) || (readSelector(x.name)?.any.every((all) => all.some((p) => !inPages(p))) && !(x.name.match(/[\w-]+/g) ?? []).some((w) => allText.has(w))));
-        const act = actsAtLoad(silent ? facts.filter((x) => x.kind !== 'query') : facts);
+        const act = actsAtLoad(facts.filter((x) => x.kind !== 'effect' && (!silent || x.kind !== 'query')));
         if (act) why.push(act);
       }
     }
