@@ -44,11 +44,11 @@ These were not added by us. Every one was checked by hand.
 
 In the third set, two of the five are Bootstrap 5 on pages written for Bootstrap 4, so the menu cannot work. The tool now reports that as a version mix-up under REVIEW instead.
 
-12 of the 186 projects have at least one unused library.
+16 of the 186 projects have at least one library called UNUSED or LIKELY.
 
 ### What is left
 
-265 of 1,065 libraries get REVIEW. Most work by themselves, come from hosts the tool does not contact, or are named somewhere else in the project.
+267 of 965 libraries get REVIEW. Most work by themselves, come from hosts the tool does not contact, or are named somewhere else in the project.
 
 ### What this does not show
 
