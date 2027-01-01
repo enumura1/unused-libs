@@ -764,7 +764,8 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
     if (verdicts.has(l)) continue;
     const why: string[] = [];
     const facts = l.facts!.facts;
-    const registers = libs.some((o) => o.exports.size && verdicts.get(o)?.verdict !== 'review' && onlyRegisters(l, o));
+    // This is a property of the code, independent of which host has been judged yet.
+    const registers = libs.some((o) => o.exports.size && onlyRegisters(l, o));
     if (!l.exports.size && !members(l).size && !l.markup && !fills(l).length && !registers) why.push('found no global name that it creates');
     // `$(x)[action]()` can call any method by its name.
     const mention = [...l.exports].find((n) => n.length > 2 && textFor(l).has(n)) ?? (l.markup ? undefined : [...members(l)].find((n) => n.length > 2 && wholeText.has(n)));
@@ -802,7 +803,7 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
     for (const l of libs) {
       if (verdicts.has(l)) continue;
       const user = libs.find((o) => verdicts.has(o) && reads(o, l) === 'needs');
-      const host = libs.find((o) => verdicts.has(o) && (reads(l, o) || extendsOf(l, o).length) && !onlyAdds(l, o) && !l.markup && !onlyRegisters(l, o));
+      const host = libs.find((o) => verdicts.has(o) && (reads(l, o) || extendsOf(l, o).length) && !onlyAdds(l, o) && !l.markup && (!onlyRegisters(l, o) || verdicts.get(o)?.verdict === 'review'));
       // Bootstrap 5 only offers jQuery methods if jQuery is there. Others may lose a feature.
       const maybe = libs.find((o) => verdicts.has(o) && reads(o, l) === 'optional' && !(o.markup && l.exports.has('jQuery')));
       if (host && !user && !maybe && members(l).size && !l.facts!.facts.some((x) => x.kind === 'dynamic-write' || (x.kind === 'host-call' && x.name === '[computed]') || (x.kind === 'extend' && (!x.name || (!x.direct && !x.members?.length))))) { hooks.set(l, host); continue; }
