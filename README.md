@@ -95,12 +95,14 @@ Large Django sites often print HTML from a database with `mark_safe`. No tool ca
 
 ## Does it work?
 
-Measured on [100 real Go and Python projects](survey/README.md), with libraries added whose answer is known:
+Measured on [186 real Go and Python projects](survey/README.md), with libraries added whose answer is known. 86 of them were never used while improving the tool:
 
-| | Result |
+| | On those 86 new projects |
 |---|---|
-| Unused libraries found | 96 of 97 (37 UNUSED, 59 LIKELY) |
-| Used libraries wrongly called UNUSED | **0 of 582** |
+| Unused libraries found | 184 of 186 |
+| Used libraries wrongly called UNUSED | 0 of 677 |
+
+It also found unused libraries that were already there. Checked by hand on the new projects, 9 of 10 UNUSED results were right. The wrong one led to a fix. So test the page before you remove a tag.
 
 ## Which tool should I use?
 

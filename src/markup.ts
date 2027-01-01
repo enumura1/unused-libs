@@ -1,0 +1,47 @@
+/**
+ * Libraries that are used from HTML instead of from JavaScript: they react to
+ * certain attributes and do nothing on a page that has none of them.
+ */
+export interface Markup {
+  /** Finds such an attribute in a page. The first group is its name. */
+  attribute: RegExp;
+  /** Methods they add to jQuery under computed names, which we cannot read from the code. */
+  methods: string[];
+  /** Attributes of another version, which this one ignores. */
+  otherVersion?: RegExp;
+}
+
+const fileOf = (url: string): string => url.split(/[?#]/)[0]!.split('/').at(-1)!;
+
+export function markupFor(url: string, code: string): Markup | null {
+  const file = fileOf(url);
+  const pkg = /(?:\/npm\/|unpkg\.com\/)((?:@[^/@]+\/)?[^/@]+)(?:@[^/]*)?$/.exec(url.split(/[?#]/)[0]!)?.[1];
+
+  if (/^bootstrap(\.bundle)?(\.min)?\.js$/.test(file) || pkg === 'bootstrap') {
+    // Every data attribute that this version of Bootstrap knows, read from its code.
+    const names = new Set([...code.matchAll(/\bdata-[a-z]+(?:-[a-z]+)*/g)].map((m) => m[0]));
+    if (![...names].some((n) => /^data-(bs-)?(toggle|dismiss)$/.test(n))) return null;
+    const five = [...names].some((n) => n.startsWith('data-bs-'));
+    return {
+      otherVersion: five ? /\b(data-(?:toggle|dismiss|slide|ride|spy))(?![\w-])/ : /\b(data-bs-(?:toggle|dismiss|slide|ride|spy))(?![\w-])/,
+      attribute: new RegExp(`\\b(data-bs-(?!theme\\b)[a-z-]+|${[...names].sort((a, b) => b.length - a.length).join('|')})(?![\\w-])`),
+      methods: ['modal', 'tooltip', 'popover', 'dropdown', 'collapse', 'carousel', 'scrollspy', 'tab', 'toast', 'alert', 'button', 'affix', 'offcanvas', 'typeahead'],
+    };
+  }
+  if (/^htmx(\.min)?\.js$/.test(file) || pkg === 'htmx.org') return { attribute: /(?<![\w-])((?:data-)?hx-[a-z][a-z:-]*)/, methods: [] };
+  const extension = /htmx(?:\.org\/dist\/ext\/|-ext-)([a-z-]+)/.exec(url)?.[1];
+  if (extension) return { attribute: new RegExp(`\\b(hx-ext)\\s*=\\s*["'][^"']*\\b${extension}\\b`), methods: [] };
+  if (/^alpine(\.min)?\.js$/.test(file) || pkg === 'alpinejs' || /\/alpinejs@[^/]*\/dist\/cdn(\.min)?\.js/.test(url)) return { attribute: /(?<![\w-])(x-(?:data|init))\b/, methods: [] };
+  if (/^_hyperscript(\.min)?\.js$/.test(file) || pkg === 'hyperscript.org') return { attribute: /\s(_|script|data-script)\s*=\s*["']|type=["'](text\/hyperscript)/, methods: [] };
+  return null;
+}
+
+/** Drop comments, which browsers ignore, but keep offsets. */
+export function withoutComments(source: string): string {
+  return source.replace(/<!--(?!\[if)[\s\S]*?-->|\{#[\s\S]*?#\}|\{\{-?\s*\/\*[\s\S]*?\*\/\s*-?\}\}|\{%-?\s*comment\b[\s\S]*?endcomment\s*-?%\}/g, (c) => c.replace(/[^\n]/g, ' '));
+}
+
+/** Also drop addresses: `bootstrap.min.js` in a URL is not a use of `bootstrap`. */
+export function withoutUrls(source: string): string {
+  return source.replace(/\b(?:src|href|integrity)\s*=\s*("[^"]*"|'[^']*')/gi, (c) => c.replace(/[^\n]/g, ' '));
+}

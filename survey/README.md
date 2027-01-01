@@ -1,14 +1,14 @@
-# Survey: 100 real projects
+# Survey: 186 real projects
 
 Does the tool find unused libraries, and does it ever call a used one unused? Tests written by hand cannot answer that, so this runs it on real projects.
 
-**How the projects were chosen** (1 January 2027, before looking at any result): GitHub repositories in Go and Python with a web topic and at least 20 stars, most stars first. The first 50 of each language that load a library from a public CDN in a page outside docs, examples and tests. None was swapped later. `projects.json` has the exact commits.
+**How the projects were chosen** (1 January 2027, before looking at any result): GitHub repositories in Go and Python with a web topic and at least 20 stars, most stars first. The first 50 of each language that load a library from a public CDN in a page outside docs, examples and tests. None was swapped later. Two more sets were taken the same way, further down the list. `projects.json` has the exact commits.
 
 **What is measured**
 
 1. Each project as it is.
 2. One library that nothing uses is added next to an existing one. The right answer is UNUSED, or LIKELY with a list of places to check.
-3. Libraries that are used in six different ways are added: a direct call, `onclick`, an event listener, an alias of `window`, a template branch, and the project's own script file. UNUSED would be wrong.
+3. Libraries that are used in six different ways are added: a direct call, `onclick`, an event listener, an alias of `window`, a template branch, and the project's own script file. UNUSED would be wrong. The same is done with Bootstrap used from attributes, and with a jQuery plugin.
 
 The pages themselves are only parsed. No code from the projects is run.
 
@@ -20,25 +20,36 @@ node survey/summary.mjs survey-*.json
 
 ## Results
 
-Three of the 100 projects had no place to add a library, so those measures use 97.
-
-| | Go | Python | Total |
+| Set | Projects | Unused libraries found | Used libraries called UNUSED |
 |---|---|---|---|
-| Unused library added: UNUSED | 20 | 17 | 37 of 97 |
-| Unused library added: LIKELY | 27 | 32 | 59 of 97 |
-| Unused library added: missed (REVIEW) | 1 | 0 | 1 of 97 |
-| Used library called UNUSED | 0 of 288 | 0 of 294 | **0 of 582** |
+| First: used while improving the tool | 50 Go, 50 Python | 195 of 206 | 0 of 777 |
+| Second: first look at new projects | 21 Go, 25 Python | 108 of 109 | 0 of 383 |
+| Third: first look at new projects | 40 Python | 76 of 77 | 0 of 294 |
 
-No project stopped with an error. The median time was under a second and the slowest took 10 seconds.
+"Found" means UNUSED or LIKELY. About 4 in 10 are UNUSED. For the others, something on the page cannot be read, and the places to check are listed.
 
-**As they are**, the projects load 479 libraries from CDNs in these pages. Three were called UNUSED, in three projects. All three were checked by hand and are right:
+No project stopped with an error. The median time is about a second.
 
-- `go-eagle/eagle`: Popper in `internal/templates/layouts/footer.html`
-- `tsawler/bookings-app`: notie in `working-html/reservation.html`
-- `dongweiming/web_develop`: jQuery in `chapter12/section2/Untitled.html`
+### Libraries that really are unused
 
-**What this does not show.** 244 libraries got REVIEW, mostly Bootstrap and htmx, which work without being called. They were not checked by hand, so the real number of unused ones may be higher. The added libraries are ordinary ones, and the six ways of using them do not cover everything people write.
+These were not added by us. Every one was checked by hand.
 
-## What the survey changed
+| Set | Called UNUSED | Right | Called LIKELY | Right |
+|---|---|---|---|---|
+| First | 10 | 10 | 4 | 4 |
+| Second, first look | 5 | **4** | 4 | **3** |
+| Third, first look | 5 | 5 | 2 | 2 |
 
-The first run found 65 of 98 added libraries. The survey led to these fixes: endless recursion on functions that call themselves, a rule that distrusted every library that looks up elements, `JSON.parse` being taken for a jQuery plugin, and LIKELY results for libraries that were in use from scripts with computed URLs.
+**The mistake.** In the second set, `docsify-count` was called UNUSED although it was in use: it registers itself in `window.$docsify`, a setting of the page. The added libraries had not covered that case. The LIKELY one was `marked`, which another library uses if it is there. Both are fixed by general rules and covered by tests, and the third set was taken to check the fix on new projects.
+
+In the third set, two of the five are Bootstrap 5 on pages written for Bootstrap 4, so the menu cannot work. The tool now reports that as a version mix-up under REVIEW instead.
+
+16 of the 186 projects have at least one library called UNUSED or LIKELY.
+
+### What is left
+
+267 of 965 libraries get REVIEW. Most work by themselves, come from hosts the tool does not contact, or are named somewhere else in the project.
+
+### What this does not show
+
+The added libraries do not cover everything people write, as the mistake above shows. Libraries called "used" were not checked by hand.

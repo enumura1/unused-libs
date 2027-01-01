@@ -11,6 +11,7 @@ import type { FetchScript } from './loader.js';
 import { analyzeScript, words, type Fact, type ScriptFacts } from './script.js';
 import { findPython } from './pythoncode.js';
 import { lineAt } from './server.js';
+import { markupFor, withoutComments, withoutUrls, type Markup } from './markup.js';
 import { composition, hasForeignSyntax, isBalanced, scriptVariants, tokenize, type Dialect } from './template.js';
 
 /**
@@ -59,6 +60,8 @@ const BUILTINS: ReadonlySet<string> = new Set([
   ...Object.keys(globals.builtin), ...Object.keys(globals.browser), ...Object.keys(globals.worker),
   'undefined', 'arguments', 'define', 'require', 'module', 'exports', 'process', 'global',
 ]);
+/** Set on elements all the time, so they say nothing about globals or plugins. */
+const DOM_PROPERTIES = new Set(['scrollTop', 'scrollLeft', 'innerHTML', 'outerHTML', 'innerText', 'textContent', 'className', 'style', 'tabIndex', 'nodeValue', 'cookie', 'checked', 'disabled', 'selected', 'href', 'src', 'dataset']);
 const PAGE_EXT = /\.(html?|gohtml|tmpl|tpl|djhtml|jinja2?|html\.j2)$/i;
 const SKIP_DIRS = new Set(['node_modules', '.git']);
 const IGNORED_MEMBERS = new Set(['default', 'version', 'VERSION', 'prototype', 'noConflict', 'constructor']);
@@ -75,10 +78,14 @@ async function listFiles(dir: string, want: RegExp): Promise<string[]> {
 
 const short = (s: string): string => s.replace(/^https?:\/\/[^/]+\/(npm\/|ajax\/libs\/)?/, '');
 
-/** `Chart(`, `Chart.x` or `Chart[`, but not the word "Chart" in a sentence. */
+/** `Chart(`, `Chart.x` or `Chart[`, but not the word "Chart" in a sentence or in `/chart.min.js`. */
 function usesName(text: string, name: string): boolean {
-  for (let i = text.indexOf(name); i >= 0; i = text.indexOf(name, i + 1))
-    if (!/[\w$]/.test(text[i - 1] ?? ' ') && /^\s*[.([]\s*[\w$'"`)({[]/.test(text.slice(i + name.length))) return true;
+  for (let i = text.indexOf(name); i >= 0; i = text.indexOf(name, i + 1)) {
+    const rest = text.slice(i + name.length, i + name.length + 40);
+    if (/[\w$/@-]/.test(text[i - 1] ?? ' ') || /^\.(min|bundle|slim|umd|js|css|org|com|io|net)\b/.test(rest)) continue;
+    // `$(` is also shell syntax, so ask for something jQuery-like.
+    if (name === '$' ? /^(\.[a-z]|\(\s*(["'`]|document|window|this|function|\())/i.test(rest) : /^\s*[.([]\s*[\w$'"`)({[]/.test(rest)) return true;
+  }
   return false;
 }
 
@@ -101,6 +108,7 @@ interface Lib {
   line: number;
   facts?: ScriptFacts;
   exports: Set<string>;
+  markup?: Markup | null;
   code?: string;
   size?: number;
   sha256?: string;
@@ -182,17 +190,24 @@ export function actsAtLoad(facts: Fact[]): string | null {
   return null;
 }
 
-/** A script of the project, loaded or not, that uses one of these names. */
-async function mentionedIn(names: Set<string>, ctx: Context): Promise<string | null> {
+/** The first script of the project, loaded or not, whose text passes a test. */
+async function sourceWith(test: (text: string) => boolean, ctx: Context): Promise<string | null> {
   ctx.sources ??= Promise.all(ctx.sourceFiles.map(async (p) => {
     if ((await stat(p)).size > 500_000) return null;
     const text = await readFile(p, 'utf8');
     return looksVendored(p, text) ? null : { name: path.relative(ctx.cwd, p), text };
   })).then((all) => all.filter((x) => x !== null));
-  for (const s of await ctx.sources) for (const n of names)
-    if (n.length > 1 && s.text.includes(n) && words(s.text).includes(n)) return s.name;
-  return null;
+  return (await ctx.sources).find((s) => test(s.text))?.name ?? null;
 }
+
+const mentionedIn = (names: Iterable<string>, members: Iterable<string>, ctx: Context): Promise<string | null> =>
+  sourceWith((t) => [...names].some((n) => (n.length > 1 ? t.includes(n) && words(t).includes(n) : usesName(t, n))) ||
+    // `$.cookie(`, `$.cookie.` or `'cookie'`, but not `document.cookie = `
+    [...members].some((n) => memberUse(n).test(t)), ctx);
+const memberUse = (name: string): RegExp => {
+  const n = name.replace(/[^\w]/g, '\\$&');
+  return new RegExp(`(?<!document)\\.${n}\\s*[(.]|["'\`]${n}["'\`]`);
+};
 
 /** Files that a template name can mean. */
 function named(name: string, from: SourceFile, files: SourceFile[]): SourceFile[] {
@@ -359,6 +374,7 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
             }
           }
           lib.code = got.code;
+          lib.markup = markupFor(url, got.code);
           lib.size = gzipSync(got.code).length;
           lib.sha256 = createHash('sha256').update(got.code).digest('hex');
           if (got.facts) lib.facts = got.facts;
@@ -368,7 +384,7 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
         }
       }
       if (lib.problem) doubts.add(`${short(url)} ${lib.problem}`);
-      for (const x of lib.facts?.facts ?? []) if (x.kind === 'write' && !BUILTINS.has(x.name)) lib.exports.add(x.name);
+      for (const x of lib.facts?.facts ?? []) if (x.kind === 'write' && !BUILTINS.has(x.name) && !DOM_PROPERTIES.has(x.name)) lib.exports.add(x.name);
       libs.push(lib);
     }
     for (const h of f.page.handlers) for (const w of words(h)) live.push({ kind: 'prop', name: w, offset: 0 });
@@ -407,55 +423,120 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
   const calls = new Set(live.filter((x) => x.kind === 'read' || x.kind === 'prop').map((x) => x.name));
   const called = new Set(live.filter((x) => x.kind === 'read' || (x.kind === 'prop' && x.direct !== false)).map((x) => x.name));
   const text = new Set(live.filter((x) => x.kind === 'text').map((x) => x.name));
-  const reads = (a: Lib, b: Lib): boolean =>
-    a !== b && !!a.facts?.facts.some((x) => (x.kind === 'read' || x.kind === 'extend') && b.exports.has(x.kind === 'extend' ? x.target! : x.name));
+  const methods = new Set(live.filter((x) => x.kind === 'prop' && x.call && x.direct !== false).map((x) => x.name));
+
+  /** A library that only fills in features which old browsers lack. */
+  const fills = (l: Lib): string[] => {
+    const facts = l.facts?.facts ?? [];
+    if ([...l.exports].some((n) => /^[\w$]+$/.test(n)) || !facts.length || facts.some((x) => x.kind === 'patch' || x.kind === 'dynamic-write' || (x.kind === 'extend' && !BUILTINS.has(x.target!)))) return [];
+    const names = [...new Set(facts.filter((x) => x.kind === 'write' && x.offset > 0).map((x) => x.name))];
+    return names.some((n) => /^on/.test(n) || n === 'window') ? [] : names;
+  };
+  const provides = new Map(libs.map((l) => [l, new Set([...l.exports, ...fills(l)])]));
+  /** Does library a read a global of library b, and can it do without? */
+  const reads = (a: Lib, b: Lib): 'needs' | 'optional' | null => {
+    if (a === b) return null;
+    const found = (a.facts?.facts ?? []).filter((x) => x.kind === 'read' && provides.get(b)!.has(x.name) && !provides.get(a)!.has(x.name));
+    return found.length ? (found.every((x) => x.guarded) ? 'optional' : 'needs') : null;
+  };
+  const extendsOf = (a: Lib, b: Lib) => (a.facts?.facts ?? []).filter((x) => x.kind === 'extend' && b.exports.has(x.target!) && !a.exports.has(x.target!));
 
   const verdicts = new Map<Lib, { verdict: Verdict; reasons: string[]; checks?: string[] }>();
-  const members = (l: Lib): Set<string> => new Set((l.facts?.facts ?? [])
-    .filter((x) => x.kind === 'extend' && x.direct && !IGNORED_MEMBERS.has(x.name) && libs.some((o) => o !== l && o.exports.has(x.target!)))
-    .map((x) => x.name));
+  const members = (l: Lib): Set<string> => new Set(libs.flatMap((o) => (o === l ? [] : extendsOf(l, o)))
+    .filter((x) => x.direct && !IGNORED_MEMBERS.has(x.name)).map((x) => x.name));
+  /** A plugin that only adds named members, so without a use of them it does nothing. */
+  const onlyAdds = (l: Lib, host: Lib): boolean => {
+    const own = members(l);
+    const facts = l.facts!.facts;
+    return own.size > 0 && !l.facts!.incomplete &&
+      !facts.some((x) => x.kind === 'patch' || x.kind === 'dynamic-write' || (x.kind === 'host-call' && host.exports.has(x.target!))) &&
+      extendsOf(l, host).every((x) => x.members!.length > 0 && x.members!.every((m) => own.has(m))) && !actsAtLoad(facts);
+  };
+
+  const setByPage = new Set(allFacts.filter((x) => x.kind === 'write' && !BUILTINS.has(x.name) && !DOM_PROPERTIES.has(x.name) && (x.name.length > 2 || /\W|\$/.test(x.name))).map((x) => x.name));
+
+  const strings = [...new Set(group.flatMap((f) => [f.server.go, f.server.python]))].flatMap((c) => c?.strings ?? []);
+  // Loose pieces can end up in any page, and any page can receive them.
+  const loose = !group.some((f) => f.complete);
+  const others = ctx.files.filter((f) => (loose || !f.complete) && !group.includes(f));
+  const markupIn = (m: Markup, source: string): { name: string; offset: number } | null => {
+    const hit = m.attribute.exec(source);
+    return hit && { name: hit[1] ?? hit[2]!, offset: hit.index };
+  };
 
   for (const l of libs) {
     if (l.service) { verdicts.set(l, { verdict: 'service', reasons: ['hosted service, not checked'] }); continue; }
     if (l.problem) { verdicts.set(l, { verdict: 'review', reasons: [l.problem] }); continue; }
-    const hit = [...l.exports].find((n) => calls.has(n)) ?? [...members(l)].find((n) => called.has(n));
-    if (hit) verdicts.set(l, { verdict: 'used', reasons: [`page code uses \`${hit}\``] });
+    const hit = [...l.exports].find((n) => calls.has(n)) ?? [...members(l)].find((n) => methods.has(n) || (called.has(n) && !DOM_PROPERTIES.has(n))) ??
+      l.markup?.methods.find((n) => methods.has(n)) ?? fills(l).find((n) => calls.has(n));
+    if (hit) { verdicts.set(l, { verdict: 'used', reasons: [`page code uses \`${hit}\``] }); continue; }
+    if (l.markup) for (const f of group) {
+      const found = markupIn(l.markup, withoutComments(f.source));
+      if (found) { verdicts.set(l, { verdict: 'used', reasons: [`the page uses the attribute \`${found.name}\` at ${f.name}:${lineAt(f.source, found.offset)}`] }); break; }
+    }
   }
   for (const l of libs) {
     if (verdicts.has(l)) continue;
     const why: string[] = [];
     const facts = l.facts!.facts;
-    if (!l.exports.size && !members(l).size) why.push('found no global name that it creates');
-    const mention = [...l.exports].find((n) => n.length > 2 && text.has(n));
+    if (!l.exports.size && !members(l).size && !l.markup && !fills(l).length) why.push('found no global name that it creates');
+    const mention = [...l.exports, ...members(l)].find((n) => n.length > 2 && text.has(n));
     if (mention) why.push(`\`${mention}\` appears inside a string or attribute`);
-    if (isSelfActivating(l.url)) why.push('this library works without being called');
-    const patched = facts.find((x) => x.kind === 'patch' || (x.kind === 'write' && BUILTINS.has(x.name) && x.offset > 0));
-    if (patched) why.push(`changes the built-in \`${patched.name}\``);
-    if (!isPassive(l.url)) {
-      if (facts.some((x) => x.kind === 'dynamic-write')) why.push('creates globals under computed names');
-      const act = actsAtLoad(facts);
-      if (act) why.push(act);
+    // `window.$docsify = {...}` in the page, and the library reads it or adds itself to it.
+    const shared = facts.find((x) => (x.kind === 'read' || x.kind === 'extend') && setByPage.has(x.target ?? x.name));
+    if (shared) why.push(`the page sets \`${shared.target ?? shared.name}\`, which it reads`);
+    const foreign = facts.find((x) => x.kind === 'extend' && !BUILTINS.has(x.target!) && !l.exports.has(x.target!) && !libs.some((o) => o.exports.has(x.target!)));
+    if (foreign) why.push(`adds to \`${foreign.target}\`, which is not its own`);
+    for (const f of l.markup?.otherVersion ? group : []) {
+      const old = l.markup!.otherVersion!.exec(withoutComments(f.source));
+      if (old) { why.push(`the page uses \`${old[1]}\` at ${f.name}:${lineAt(f.source, old.index)}, which this version ignores: a version mix-up?`); break; }
+    }
+    if (l.markup) {
+      // Its attributes are not in these pages, so look where they could come from.
+      const piece = others.find((f) => markupIn(l.markup!, withoutComments(f.source)));
+      const made = strings.find((s) => markupIn(l.markup!, s.text));
+      const script = await sourceWith((t) => markupIn(l.markup!, t) !== null, ctx);
+      const place = piece?.name ?? made?.at() ?? script;
+      if (place) why.push(`its attributes are not in this page, but in ${place}`);
+    } else {
+      if (isSelfActivating(l.url)) why.push('this library works without being called');
+      const patched = facts.find((x) => x.kind === 'patch' || (x.kind === 'write' && BUILTINS.has(x.name) && x.offset > 0 && !fills(l).includes(x.name)));
+      if (patched) why.push(`changes the built-in \`${patched.name}\``);
+      if (!isPassive(l.url)) {
+        if (facts.some((x) => x.kind === 'dynamic-write')) why.push('creates globals under computed names');
+        const act = actsAtLoad(facts);
+        if (act) why.push(act);
+      }
     }
     if (l.facts!.incomplete) why.push('its code is too complex to follow completely');
-    for (const code of new Set(group.flatMap((f) => [f.server.go, f.server.python]))) {
-      const found = code?.strings.find((s) => [...l.exports].some((n) => usesName(s.text, n)));
-      if (found) { why.push(`server code may use it, in a string at ${found.at()}`); break; }
-    }
-    // Loose pieces can end up in any page, and any page can receive them.
-    const loose = !group.some((f) => f.complete);
-    const elsewhere = ctx.files.find((f) => (loose || !f.complete) && !group.includes(f) &&
-      [...l.exports].some((n) => n.length > 1 && words(f.source).includes(n)));
+    const found = strings.find((s) => [...l.exports].some((n) => usesName(s.text, n)));
+    if (found) why.push(`server code may use it, in a string at ${found.at()}`);
+    const elsewhere = others.find((f) => {
+      const source = withoutUrls(withoutComments(f.source));
+      return [...l.exports].some((n) => (n.length > 1 && !/^jquery$/i.test(n) ? words(source).includes(n) : usesName(source, n)));
+    });
     if (elsewhere) why.push(`also mentioned in ${elsewhere.name}, which may share a page with it`);
     if (why.length) verdicts.set(l, { verdict: 'review', reasons: why });
   }
-  // Anything a kept library reads must be kept; plugins of a used library may act on it.
+  // What a used library cannot do without is used too, whatever we thought of it.
+  for (let more = true; more;) {
+    more = false;
+    for (const l of libs) {
+      if (l.problem || l.service || verdicts.get(l)?.verdict === 'used') continue;
+      const user = libs.find((o) => verdicts.get(o)?.verdict === 'used' && reads(o, l) === 'needs');
+      if (user) { verdicts.set(l, { verdict: 'used', reasons: [`${short(user.url)} needs it`] }); more = true; }
+    }
+  }
+  // Keep what a library under review may need, and plugins that may act on a library in use.
   for (let more = true; more;) {
     more = false;
     for (const l of libs) {
       if (verdicts.has(l)) continue;
-      const user = libs.find((o) => verdicts.has(o) && reads(o, l));
-      const host = libs.find((o) => verdicts.has(o) && reads(l, o));
-      const reason = user ? `${short(user.url)} refers to it` : host ? `never called, but it extends ${short(host.url)}` : null;
+      const user = libs.find((o) => verdicts.has(o) && reads(o, l) === 'needs');
+      const host = libs.find((o) => verdicts.has(o) && (reads(l, o) || extendsOf(l, o).length) && !onlyAdds(l, o) && !l.markup);
+      // Bootstrap 5 only offers jQuery methods if jQuery is there. Others may lose a feature.
+      const maybe = libs.find((o) => verdicts.has(o) && reads(o, l) === 'optional' && !(o.markup && l.exports.has('jQuery')));
+      const reason = user ? `${short(user.url)} refers to it` : maybe ? `${short(maybe.url)} uses it if it is there` : host ? `never called, but it extends ${short(host.url)}` : null;
       if (reason) { verdicts.set(l, { verdict: 'review', reasons: [reason] }); more = true; }
     }
   }
@@ -463,16 +544,19 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
     if (verdicts.has(l)) continue;
     // To create a global, a library has to spell its name somewhere.
     const spelled = unknown.size ? new Set(words(l.code ?? '')) : new Set<string>();
-    const checks = [...doubts, ...[...unknown].filter((n) => spelled.has(n)).map((n) => `page code uses \`${n}\`, and nothing found defines it`)];
+    const checks = [...doubts, ...[...unknown].filter((n) => spelled.has(n)).map((n) => `page code uses \`${n}\`, and nothing found defines it`),
+      ...libs.filter((o) => ['used', 'review'].includes(verdicts.get(o)?.verdict ?? '') && reads(o, l) === 'optional').map((o) => `${short(o.url)} uses it if it is there`)];
     // Something could not be followed, so look at the rest of the project's scripts too.
-    const other = checks.length ? await mentionedIn(l.exports, ctx) : null;
+    const other = checks.length ? await mentionedIn(provides.get(l)!, members(l), ctx) : null;
     if (other) { verdicts.set(l, { verdict: 'review', checks, reasons: [`no call found from the page, but ${other} mentions it`] }); continue; }
     if (checks.length) { verdicts.set(l, { verdict: 'likely', checks, reasons: ['no use found, but these could hide one:', ...checks.slice(0, 5), ...(checks.length > 5 ? [`and ${checks.length - 5} more, listed by --json`] : [])] }); continue; }
-    const holder = dead.find((f) => f.facts.some((x) => l.exports.has(x.name) && (x.kind === 'read' || x.kind === 'prop')));
-    const list = [...l.exports].slice(0, 3).map((n) => `\`${n}\``).join(', ');
+    const names = provides.get(l)!.size ? provides.get(l)! : members(l);
+    const holder = dead.find((f) => f.facts.some((x) => names.has(x.name) && (x.kind === 'read' || (x.kind === 'prop' && (x.call || l.exports.has(x.name))))));
+    const list = [...names].slice(0, 3).map((n) => `\`${n}\``).join(', ');
     verdicts.set(l, {
       verdict: 'unused',
-      reasons: [holder ? `${list} is only used in ${holder.name}() (${holder.file}:${holder.line}), which nothing calls` : `nothing uses ${list}`],
+      reasons: [holder ? `${list} is only used in ${holder.name}() (${holder.file}:${holder.line}), which nothing calls`
+        : l.markup ? `no page that loads it has any of its attributes, and nothing calls it` : `nothing uses ${list}`],
     });
   }
 
