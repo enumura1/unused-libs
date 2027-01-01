@@ -215,3 +215,35 @@ describe('scripts loaded in a way that cannot be followed', () => {
     expect((await run({ ...app, 'a.html': page(tag(CHART)) })).of('chart.js').verdict).toBe('unused');
   });
 });
+
+describe('standard reads of an unknown library through the global object', () => {
+  const url = 'https://example.com/xenoflux.js';
+  const scan = async (script: string) => (await analyzeFixture(script)).verdict;
+  const analyzeFixture = async (script: string) => {
+    const cwd = await mkdtemp(path.join(tmpdir(), 'unused-libs-'));
+    await writeFile(path.join(cwd, 'a.html'), page(tag(url), script));
+    return (await analyze(['.'], { cwd, fetchScript: async () => 'window.Xenoflux = function () {}' })).pages[0]!.libraries[0]!;
+  };
+  test.each([
+    'Reflect.get(window, "Xenoflux")()',
+    'Object.getOwnPropertyDescriptor(window, "Xenoflux").value()',
+    'Reflect["get"](globalThis, "Xenoflux")()',
+    'const key = "Xenoflux"; const { [key]: api } = window; api()',
+    'let api; ({ Xenoflux: api } = window); api()',
+    'const w = window; const { ["Xenoflux"]: api } = w; api()',
+  ])('reads a global: %s', async (script) => expect(await scan(script)).toBe('used'));
+  test.each([
+    'Reflect.get(window, location.hash)()',
+    'Object.getOwnPropertyDescriptor(window, location.hash).value()',
+    'const { [location.hash]: api } = window; api()',
+    'const { ...rest } = window; rest[location.hash]()',
+    'Object.values(window).forEach(x => x())',
+    'Reflect.ownKeys(window)',
+  ])('cannot establish absence of a use: %s', async (script) => expect(await scan(script)).not.toBe('unused'));
+  test.each([
+    'console.log("Xenoflux")',
+    'Reflect.get({ Xenoflux: 1 }, "Xenoflux")',
+    'const Reflect = { get() {} }; Reflect.get(window, "Xenoflux")',
+    'const { ["Xenoflux"]: api } = { Xenoflux: 1 }; console.log(api)',
+  ])('unrelated names: %s', async (script) => expect(await scan(script)).toBe('unused'));
+});

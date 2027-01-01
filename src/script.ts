@@ -474,6 +474,22 @@ export function analyzeScript(
     }
   };
 
+  /** Reading a property through a standard reflection API or a pattern is
+   * still a global read. Unknown keys (including rest patterns) can read any
+   * global, so the caller must not claim that a library is unused. */
+  const globalKeys = (keys: Iterable<string>, n: Node) => {
+    const names = [...keys];
+    if (names.length) for (const name of names) read(name, n);
+    else emit('dynamic-read', '', n);
+  };
+  const readPattern = (pattern: Node, value: Node) => {
+    if (pattern?.type !== 'ObjectPattern' || !isGlobal(value)) return;
+    for (const p of pattern.properties) {
+      if (p.type !== 'Property') emit('dynamic-read', '', p);
+      else globalKeys(p.computed ? stringsOf(p.key) : [p.key.name ?? String(p.key.value)], p);
+    }
+  };
+
   const writeOnly = new Set<Node>();
   for (const n of nodes) {
     if (n.type === 'AssignmentExpression') {
@@ -497,10 +513,8 @@ export function analyzeScript(
         } else for (const p of props) facts.push({ kind: 'prop', name: p, offset: n.start, ...(runsAtLoad(n) ? { atLoad: true } : {}), ...(ofBuiltin(n.object) ? { direct: false } : {}), ...(parentOf.get(n)?.callee === n ? { call: true } : {}) });
         break;
       }
-      case 'VariableDeclarator':
-        if (n.id.type === 'ObjectPattern' && isGlobal(n.init))
-          for (const p of n.id.properties) if (p.type === 'Property' && !p.computed) emit('read', p.key.name ?? String(p.key.value), p);
-        break;
+      case 'VariableDeclarator': readPattern(n.id, n.init); break;
+      case 'AssignmentExpression': readPattern(n.left, n.right); break;
       case 'Literal': if (typeof n.value === 'string') textOf(n.value, n); break;
       case 'TemplateElement': textOf(n.value.raw, n); break;
       case 'Property':
@@ -526,9 +540,20 @@ export function analyzeScript(
           if (c.name === 'importScripts') emit('loads-script', c.name, n);
           if ((c.name === 'setTimeout' || c.name === 'setInterval') && stringsOf(n.arguments[0]).size) emit('dynamic-read', c.name, n);
         }
-        if (c.type !== 'MemberExpression' || c.computed) break;
-        const method = c.property.name;
+        if (c.type !== 'MemberExpression') break;
         const [a0, a1] = n.arguments;
+        // Recognize the standard APIs only when the receiver is not shadowed.
+        const receiver = c.object;
+        if (isGlobal(a0) && receiver.type === 'Identifier' && !lookup(receiver)) {
+          for (const method of propName(c)) {
+            if ((receiver.name === 'Reflect' && (method === 'get' || method === 'getOwnPropertyDescriptor' || method === 'has')) ||
+                (receiver.name === 'Object' && (method === 'getOwnPropertyDescriptor' || method === 'hasOwn'))) globalKeys(stringsOf(a1), n);
+            if ((receiver.name === 'Reflect' && method === 'ownKeys') ||
+                (receiver.name === 'Object' && /^(keys|values|entries|getOwnPropertyNames|getOwnPropertySymbols|getOwnPropertyDescriptors)$/.test(method))) emit('dynamic-read', method, n);
+          }
+        }
+        if (c.computed) break;
+        const method = c.property.name;
         if (method === 'createElement' && [...stringsOf(a0)].some((s) => s.toLowerCase() === 'script')) emit('loads-script', 'createElement', n);
         if (method === 'define') for (const s of stringsOf(a0)) if (/^[a-z][\w.]*-[\w.-]*$/.test(s)) emit('element', s, n);
         const finds = /^(querySelector|querySelectorAll|getElementById|getElementsByClassName|getElementsByTagName)$/.test(method);
