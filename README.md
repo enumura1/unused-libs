@@ -50,10 +50,11 @@ What UNUSED claims is exact: *in the files that were read, no path from code tha
 | Result | Meaning | What to do |
 |---|---|---|
 | **UNUSED** | No use found, and nothing on the page made the check unreliable | Test the page, then remove the tag |
-| **REVIEW** | Cannot be sure. The reason is printed. If no use was found, you get the list of places that could hide one | Check those places by hand |
+| **LIKELY** | No use found, but some places could not be read. They are listed | Check those places by hand, then remove the tag |
+| **REVIEW** | Your code does not call it, but it may work by itself or serve another library | Read the reason before you decide |
 | **used** | Your code uses it | Keep it |
 
-A wrong UNUSED can break a site, so any doubt becomes REVIEW: a plugin of a library you use, a library that works without being called, `window[name]`, a script that could not be read, and so on. Most of [the tests](test/analyze.test.ts) check exactly this.
+A wrong UNUSED can break a site, so any doubt becomes LIKELY or REVIEW: a plugin of a library you use, a library that works without being called, `window[name]`, a script that could not be read, and so on. Most of [the tests](test/analyze.test.ts) check exactly this.
 
 ## Use it in a pull request or CI
 
@@ -80,11 +81,11 @@ Exit codes: `0` done, `1` unused library found (with `--fail`), `2` error.
 | Plain HTML | |
 | Go `html/template` | `template.HTML`, `template.JS`, `text/template` |
 | Django, Jinja (Flask, FastAPI) | `mark_safe`, `Markup`, `format_html`, `autoescape`, and `\|safe` in templates |
-| ERB, PHP and others | Not supported yet: always REVIEW |
+| ERB, PHP and others | Not supported yet: never UNUSED |
 
 The server's language does not matter for the rules. Only the template tags differ.
 
-Large Django sites often print HTML from a database with `mark_safe`. No tool can tell from the code what that HTML contains, so expect REVIEW with a list to check.
+Large Django sites often print HTML from a database with `mark_safe`. No tool can tell from the code what that HTML contains, so expect LIKELY with a list to check.
 
 ## How it works
 
