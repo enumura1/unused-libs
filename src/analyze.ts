@@ -12,7 +12,7 @@ import { analyzeScript, words, type Fact, type ScriptFacts } from './script.js';
 import { findPython } from './pythoncode.js';
 import { lineAt } from './server.js';
 import { markupFor, withoutComments, withoutUrls, type Markup } from './markup.js';
-import { selectorPattern, tagPattern } from './selectors.js';
+import { readSelector, tagPattern } from './selectors.js';
 import { composition, hasForeignSyntax, isBalanced, scriptVariants, tokenize, type Dialect } from './template.js';
 
 /**
@@ -65,7 +65,7 @@ const BUILTINS: ReadonlySet<string> = new Set([
 const DOM_PROPERTIES = new Set(['scrollTop', 'scrollLeft', 'innerHTML', 'outerHTML', 'innerText', 'textContent', 'className', 'style', 'tabIndex', 'nodeValue', 'cookie', 'checked', 'disabled', 'selected', 'href', 'src', 'dataset']);
 const PAGE_EXT = /\.(html?|gohtml|tmpl|tpl|djhtml|jinja2?|html\.j2)$/i;
 const SKIP_DIRS = new Set(['node_modules', '.git']);
-const IGNORED_MEMBERS = new Set(['default', 'version', 'VERSION', 'prototype', 'noConflict', 'constructor']);
+const IGNORED_MEMBERS = new Set(['default', 'defaults', 'options', 'settings', 'init', 'extend', 'version', 'VERSION', 'prototype', 'noConflict', 'constructor']);
 
 async function listFiles(dir: string, want: RegExp): Promise<string[]> {
   const out: string[] = [];
@@ -536,9 +536,15 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
       if (name) { use(l, `page code uses \`${name}\`, which only this library can define`); continue; }
     }
     for (const x of facts) {
-      const p = x.kind === 'element' ? tagPattern(x.name) : x.kind === 'query' && x.name && !HARMLESS_QUERY.test(x.name) ? selectorPattern(x.name) : null;
-      const at = p && inPages(p);
-      if (at) { use(l, `it looks for \`${x.kind === 'element' ? `<${x.name}>` : x.name}\`, which is at ${at}`); break; }
+      if (x.kind === 'element') {
+        const at = inPages(tagPattern(x.name));
+        if (at) { use(l, `it defines \`<${x.name}>\`, which is at ${at}`); break; }
+      }
+      // Libraries whose own rules we know do not need this guess.
+      if (x.kind !== 'query' || l.markup || isPassive(l.url)) continue;
+      const selector = readSelector(x.name);
+      const at = selector?.telling ? selector.any.map((all) => all.map(inPages)).find((hits) => hits.every((h) => h))?.at(-1) : null;
+      if (at) { use(l, `it looks for \`${x.name}\`, which is at ${at}`); break; }
     }
   }
 
@@ -566,10 +572,10 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
       if (how === 'optional' && !(o.markup && l.exports.has('jQuery'))) return `${short(o.url)} uses it if it is there`;
     }
     // Settings that the page makes for the library, or a shared list that a plugin adds itself to.
-    const config = facts.find((x) => x.kind === 'read' && setByPage.has(x.name) && !l.exports.has(x.name));
+    const config = facts.find((x) => x.kind === 'read' && setByPage.has(x.name) && !libs.some((o) => o.exports.has(x.name)));
     if (config) return `the page sets \`${config.name}\` for it`;
-    const joined = facts.find((x) => x.kind === 'extend' && !l.exports.has(x.target!) && !BUILTINS.has(x.target!) &&
-      (setByPage.has(x.target!) || inUse.some((o) => !o.exports.has(x.target!) && o.facts!.facts.some((y) => y.kind === 'read' && y.name === x.target))));
+    const joined = facts.find((x) => x.kind === 'extend' && !libs.some((o) => o.exports.has(x.target!)) && !BUILTINS.has(x.target!) &&
+      (setByPage.has(x.target!) || inUse.some((o) => o.facts!.facts.some((y) => y.kind === 'read' && y.name === x.target))));
     if (joined) return `it adds itself to \`${joined.target}\`, which the page uses`;
     for (const o of inUse) {
       // `$.widget('ui.sortable')`, `cytoscape('layout', 'dagre')`, `CodeMirror.defineMode('xml')`
@@ -672,7 +678,7 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
         if (!l.exports.size && facts.some((x) => x.kind === 'dynamic-write')) why.push('creates globals under computed names');
         // Selectors that we can read and that match nothing here are not a reason for doubt.
         const silent = !sources.some(({ text }) => /\b(class|id)\s*=\s*("[^"]*|'[^']*)\{[{%]/.test(text)) &&
-          facts.every((x) => x.kind !== 'query' || HARMLESS_QUERY.test(x.name) || (x.name && selectorPattern(x.name) && !(x.name.match(/[\w-]+/g) ?? []).some((w) => allText.has(w))));
+          facts.every((x) => x.kind !== 'query' || HARMLESS_QUERY.test(x.name) || (readSelector(x.name)?.any.every((all) => all.some((p) => !inPages(p))) && !(x.name.match(/[\w-]+/g) ?? []).some((w) => allText.has(w))));
         const act = actsAtLoad(silent ? facts.filter((x) => x.kind !== 'query') : facts);
         if (act) why.push(act);
       }

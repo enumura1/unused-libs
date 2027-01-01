@@ -141,3 +141,23 @@ describe('evidence from the page', () => {
   });
   custom['https://unpkg.com/html5shiv@3/dist/html5shiv.min.js'] = 'window.html5 = {}';
 });
+
+describe('things that are not evidence', () => {
+  Object.assign(custom, {
+    'https://unpkg.com/forms': 'window.Forms = function () {}; document.querySelector("option[value=\\"\\"]"); document.querySelector(".zz-wrap img")',
+    'https://unpkg.com/reader': 'window.Reader = function () {}; window.jQuery.fn.x = 1',
+  });
+  test('common tags that a library looks up', async () => {
+    const body = '<select><option value="">x</option></select><img src="a.png">';
+    expect((await of({ 'a.html': page(tag('https://unpkg.com/forms'), '', body) }, 'forms')).verdict).not.toBe('used');
+    expect((await of({ 'a.html': page(tag('https://unpkg.com/forms'), '', body + '<div class="zz-wrap">') }, 'forms')).verdict).toBe('used');
+  });
+  test('an idle plugin next to a used library that also reads jQuery', async () => {
+    const l = await of({ 'a.html': page(tag(JQUERY, BOOTSTRAP, 'https://unpkg.com/pick'), '$("a").hide()', '<a data-bs-toggle="tab">x</a>') }, 'pick');
+    expect(l.verdict).toBe('unused');
+  });
+  test('selectors inside libraries that wait to be called', async () => {
+    expect((await of({ 'a.html': page(tag(JQUERY), '', '<input name="d">') }, 'jquery')).verdict).toBe('unused');
+    expect((await of({ 'a.html': page(tag(BOOTSTRAP), '', '<div class="carousel-item"><img></div>') }, 'bootstrap')).verdict).toBe('unused');
+  });
+});
