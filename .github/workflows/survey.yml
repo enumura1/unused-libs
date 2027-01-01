@@ -2,7 +2,7 @@ name: Survey
 # Runs the tool on 100 real projects with known answers. See survey/README.md.
 on:
   pull_request:
-    paths: ['survey/**', '.github/workflows/survey.yml']
+    paths: ['survey/**', 'src/**', '.github/workflows/survey.yml']
   workflow_dispatch:
 permissions:
   contents: read
