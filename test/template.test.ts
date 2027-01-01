@@ -30,5 +30,5 @@ test('masking keeps length and line numbers', () => {
 });
 
 test('finds template names', () => {
-  expect(composition('{{define "a"}}{{end}}{{template "b" .}}{{- block "c" .}}{{end}}')).toMatchObject({ defines: ['a', 'c'], includes: ['b'] });
+  expect(composition('{{define "a"}}{{end}}{{template "b" .}}{{- block "c" .}}{{end}}')).toMatchObject({ defines: ['a', 'c'], includes: ['b', 'c'] });
 });
