@@ -305,3 +305,8 @@ describe('what the sixth set showed', () => {
     expect((await of(files('go()'), 'prism-sql')).verdict).not.toBe('used');
   });
 });
+
+test('what an unreadable Bootstrap may need is kept', async () => {
+  custom['https://unpkg.com/popper.js@1'] = 'window.Popper = function () {}';
+  expect((await of({ 'a.html': page(tag('https://unpkg.com/popper.js@1', '/node_modules/bootstrap/dist/js/bootstrap.min.js')) }, 'popper')).verdict).toBe('review');
+});

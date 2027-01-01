@@ -746,6 +746,8 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
       verdicts.set(l, { verdict: 'review', reasons: [`${short(program.url)} imports more files, which may use it`] });
       continue;
     }
+    const bootstrap = (l.exports.has('Popper') || l.exports.has('jQuery')) && libs.find((o) => o.problem && /^bootstrap([.-][\w.]*)?$/.test(packageOf(o.url)));
+    if (bootstrap) { verdicts.set(l, { verdict: 'review', reasons: [`${short(bootstrap.url)} could not be read, and some versions need it`] }); continue; }
     const found = await elsewhere(l, doubts.size > 0);
     if (found) verdicts.set(l, { verdict: found.sure ? 'used' : 'review', reasons: [found.reason] });
     // The page relies on a script that we could not read, and that script may rely on this library.
