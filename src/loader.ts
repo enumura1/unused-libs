@@ -10,7 +10,7 @@ export type FetchScript = (url: string) => Promise<string>;
 export const CDN_HOSTS = [
   'cdn.jsdelivr.net', 'fastly.jsdelivr.net', 'unpkg.com', 'cdnjs.cloudflare.com', 'ajax.googleapis.com',
   'code.jquery.com', 'ajax.aspnetcdn.com', 'stackpath.bootstrapcdn.com', 'maxcdn.bootstrapcdn.com',
-  'netdna.bootstrapcdn.com', 'cdn.datatables.net', 'd3js.org', 'cdn.plot.ly', 'cdn.bootcdn.net', 'lib.baomitu.com',
+  'netdna.bootstrapcdn.com', 'cdn.datatables.net', 'd3js.org', 'cdn.plot.ly', 'cdn.bootcdn.net', 'lib.baomitu.com', 'cdn.bootcss.com', 'cdn.staticfile.org', 'cdn.mathjax.org', 'cdn.socket.io', 'cdn.tailwindcss.com',
 ];
 
 const MAX_BYTES = 10 * 1024 * 1024;
