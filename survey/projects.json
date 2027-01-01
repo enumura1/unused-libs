@@ -2164,5 +2164,2207 @@
    "graphdash/templates/index.html"
   ],
   "set": "third"
+ },
+ {
+  "repo": "keen/dashboards",
+  "commit": "348b37de6070b1d04318c7525ff0f4591d3269ee",
+  "language": "HTML",
+  "stars": 11023,
+  "pages": [
+   "layouts/hero-sidebar/index.html",
+   "layouts/hero-thirds/index.html",
+   "layouts/quarter-grid/index.html",
+   "layouts/split-centered/index.html",
+   "layouts/split-columns/index.html",
+   "layouts/split-rows/index.html",
+   "layouts/thirds-grid/index.html",
+   "layouts/two-and-one/index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "codewithsadee/vcard-personal-portfolio",
+  "commit": "927f09a6ef894a24cc8aef7a2e51f8e93ac306f7",
+  "language": "HTML",
+  "stars": 8207,
+  "pages": [
+   "index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "bigskysoftware/intercooler-js",
+  "commit": "79579644892e4de70317c1b94ad9ed64d47c7620",
+  "language": "HTML",
+  "stars": 4776,
+  "pages": [
+   "www/_layouts/default.html",
+   "www/docs.html",
+   "www/release/jQuery1_unit-tests-1.1.0.html",
+   "www/release/jQuery1_unit-tests-1.1.1.html",
+   "www/release/jQuery1_unit-tests-1.1.2.html",
+   "www/release/jQuery1_unit-tests-1.2.0.html",
+   "www/release/jQuery1_unit-tests-1.2.1.html",
+   "www/release/jQuery1_unit-tests-1.2.2.html",
+   "www/release/jQuery1_unit-tests-1.2.3.html",
+   "www/release/jQuery1_unit-tests-1.2.4.html",
+   "www/release/jQuery2_unit-tests-1.1.0.html",
+   "www/release/jQuery2_unit-tests-1.1.1.html",
+   "www/release/jQuery2_unit-tests-1.1.2.html",
+   "www/release/jQuery2_unit-tests-1.2.0.html",
+   "www/release/jQuery2_unit-tests-1.2.1.html",
+   "www/release/jQuery2_unit-tests-1.2.2.html",
+   "www/release/jQuery2_unit-tests-1.2.3.html",
+   "www/release/jQuery2_unit-tests-1.2.4.html",
+   "www/release/unit-tests-0.3.0.html",
+   "www/release/unit-tests-0.3.1.html",
+   "www/release/unit-tests-0.3.2.html",
+   "www/release/unit-tests-0.4.0.html",
+   "www/release/unit-tests-0.4.1.html",
+   "www/release/unit-tests-0.4.10.html",
+   "www/release/unit-tests-0.4.5.html",
+   "www/release/unit-tests-0.4.6.html",
+   "www/release/unit-tests-0.4.7.html",
+   "www/release/unit-tests-0.4.8.html",
+   "www/release/unit-tests-0.4.9.html",
+   "www/release/unit-tests-0.9.0.html",
+   "www/release/unit-tests-0.9.1.html",
+   "www/release/unit-tests-0.9.2.html",
+   "www/release/unit-tests-0.9.3.html",
+   "www/release/unit-tests-0.9.4.html",
+   "www/release/unit-tests-0.9.5.html",
+   "www/release/unit-tests-0.9.6.html",
+   "www/release/unit-tests-0.9.7.html",
+   "www/release/unit-tests-1.0.0.html",
+   "www/release/unit-tests-1.0.1.html",
+   "www/release/unit-tests-1.0.2.html",
+   "www/release/unit-tests-1.0.3.html",
+   "www/release/unit-tests-1.0.4.html",
+   "www/release/unit-tests-1.1.0.html",
+   "www/release/unit-tests-1.1.1.html",
+   "www/release/unit-tests-1.1.2.html",
+   "www/release/unit-tests-1.1.2.min.html",
+   "www/release/unit-tests-1.2.0.html",
+   "www/release/unit-tests-1.2.0.min.html",
+   "www/release/unit-tests-1.2.1.html",
+   "www/release/unit-tests-1.2.1.min.html",
+   "www/release/unit-tests-1.2.2.html",
+   "www/release/unit-tests-1.2.2.min.html",
+   "www/release/unit-tests-1.2.3.html",
+   "www/release/unit-tests-1.2.3.min.html",
+   "www/release/unit-tests-1.2.4.html",
+   "www/release/unit-tests-1.2.4.min.html",
+   "www/release/zepto_unit-tests-1.1.0.html",
+   "www/release/zepto_unit-tests-1.1.1.html",
+   "www/release/zepto_unit-tests-1.1.2.html",
+   "www/release/zepto_unit-tests-1.2.0.html",
+   "www/release/zepto_unit-tests-1.2.1.html",
+   "www/release/zepto_unit-tests-1.2.2.html",
+   "www/release/zepto_unit-tests-1.2.3.html",
+   "www/release/zepto_unit-tests-1.2.4.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "hyper0x/go_command_tutorial",
+  "commit": "9a76c0675236f04b9584d98ee9b9a6001eb771cb",
+  "language": "HTML",
+  "stars": 3432,
+  "pages": [
+   "index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "themesberg/flowbite-admin-dashboard",
+  "commit": "229df7ff25808ab2bbda65f03f2397a05f7b4288",
+  "language": "HTML",
+  "stars": 2902,
+  "pages": [
+   "layouts/partials/scripts.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "openai/gpt-5-coding-examples",
+  "commit": "77f6322723703941f0b884d1a1cb77c60aad5187",
+  "language": "HTML",
+  "stars": 1909,
+  "pages": [
+   "apps/csv-to-charts/index.html",
+   "apps/qr-code-generator/index.html",
+   "apps/tea-drunkability-5.2/index.html",
+   "apps/tea-dunkability/index.html",
+   "apps/weather-theatre-5.2/index.html",
+   "apps/weather-theatre/index.html",
+   "front-end/public/csv-to-charts/index.html",
+   "front-end/public/lofi-visualizer-96/index.html",
+   "front-end/public/pixel-paint/index.html",
+   "front-end/public/qr-code-generator/index.html",
+   "front-end/public/tea-drunkability-5.2/index.html",
+   "front-end/public/tea-dunkability/index.html",
+   "front-end/public/weather-theatre-5.2/index.html",
+   "front-end/public/weather-theatre/index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "jenil/bulmaswatch",
+  "commit": "4968d8d0ced4402c5c236b7a47b12da1f3594927",
+  "language": "HTML",
+  "stars": 1639,
+  "pages": [
+   "_includes/footer.html",
+   "thumb.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "varadbhogayata/varadbhogayata.github.io",
+  "commit": "564a43c0afac8bb54e09065a636b182d83b9acbd",
+  "language": "HTML",
+  "stars": 1545,
+  "pages": [
+   "index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "tailwindtoolbox/Landing-Page",
+  "commit": "545f89eb26e0997d7cdd15fe77dda35df73e575a",
+  "language": "HTML",
+  "stars": 1452,
+  "pages": [
+   "index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "wanghao221/moyu",
+  "commit": "a9b4c834be3ec98ed2775c84d8d2db3a692d7c0f",
+  "language": "HTML",
+  "stars": 1235,
+  "pages": [
+   "classic/games/\u6e38\u620f-1.\u7231\u5439\u98ce\u7684\u5c0f\u72ee\u5b50/index.html",
+   "classic/games/\u6e38\u620f-10.\u6740\u6b7b\u56fd\u738b/index.html",
+   "classic/games/\u6e38\u620f-8.\u76d6\u5854\u697c/index.html",
+   "classic/games/\u6e38\u620f-9.\u4e09\u53ea\u5c0f\u9e21/index.html",
+   "classic/tools/\u5de5\u5177-20.\u56fe\u7247-pdf\u8f6c\u6362\u5668/pdf.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "bumbeishvili/org-chart",
+  "commit": "f917f63c4e353fa2bcc16f076afdb739fb108655",
+  "language": "HTML",
+  "stars": 1230,
+  "pages": [
+   "tree.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "yousinix/portfolYOU",
+  "commit": "7a3e795d385e2dcd5bcd284f4862e1314efd1336",
+  "language": "HTML",
+  "stars": 1174,
+  "pages": [
+   "_includes/scripts.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "puikinsh/CoolAdmin",
+  "commit": "ae028061614ec8a4c78bfc5414ef17aebf3d676b",
+  "language": "HTML",
+  "stars": 1142,
+  "pages": [
+   "map.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "PaulleDemon/awesome-landing-pages",
+  "commit": "6b3b758aa6038333f8673640902d3d8387653be1",
+  "language": "HTML",
+  "stars": 1084,
+  "pages": [
+   "src/apps/AISales/index.html",
+   "src/apps/chatorigin/index.html",
+   "src/apps/navigator/index.html",
+   "src/apps/traveler/index.html",
+   "src/law/lawfire/index.html",
+   "src/ngo/project-africa/index.html",
+   "src/portfolio/Jamie-portfolio/index.html",
+   "src/portfolio/bella/index.html",
+   "src/portfolio/jrdev/index.html",
+   "src/portfolio/notion/index.html",
+   "src/products/scooter/index.html",
+   "src/realestate/brickproperty/index.html",
+   "src/restaurant/bistro/index.html",
+   "src/restaurant/nutrio/index.html",
+   "src/saas/SaaS-AI/index.html",
+   "src/saas/SaaSyDark/index.html",
+   "src/saas/finance/index.html",
+   "src/saas/pixaai/index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "themesberg/landwind",
+  "commit": "3f935b8b1a760db24eeb4a377f758d3ea8c77d80",
+  "language": "HTML",
+  "stars": 1022,
+  "pages": [
+   "index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "sandoche/Mobile-app-landingpage-template",
+  "commit": "114cfed9dd1dd666aba4fd68a92d01efb14b429e",
+  "language": "HTML",
+  "stars": 940,
+  "pages": [
+   "_includes/cookie-consent.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "dropways/deskapp",
+  "commit": "a4d9f84d11ce280a5a21f244764aef9ce6dd185f",
+  "language": "HTML",
+  "stars": 939,
+  "pages": [
+   "src/plugins/bootstrap-select/test.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "phodal/toolbox",
+  "commit": "ba6427b040d9825dfb596caacb1de3936f5bdd84",
+  "language": "HTML",
+  "stars": 894,
+  "pages": [
+   "index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "Dicklesworthstone/your-source-to-prompt.html",
+  "commit": "9cde605a393d035298518f89d77463915308fdb8",
+  "language": "HTML",
+  "stars": 758,
+  "pages": [
+   "your-source-to-prompt.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "Kamona-WD/kwd-dashboard",
+  "commit": "76996c9aeae690aebac490309fabfb4bb9b3c029",
+  "language": "HTML",
+  "stars": 697,
+  "pages": [
+   "public/index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "ShoroukAziz/notion_widgets",
+  "commit": "6c27e123df0e35afabca61a246f482597e709ff4",
+  "language": "HTML",
+  "stars": 648,
+  "pages": [
+   "USAirportDistanceMap/index.html",
+   "converter.html",
+   "converter2.html",
+   "emoji.html",
+   "financial-goals.html",
+   "images/gallery-with-cover/gallery.html",
+   "images/gallery/index.html",
+   "map2/index.html",
+   "minimal/minimal-unit-converter.html",
+   "pomodoro2/index.html",
+   "travel.html",
+   "world-clock/index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "sayanarijit/qrcode.show",
+  "commit": "856886b1b5f09cf59e497c80f90db4f5eca70bdc",
+  "language": "HTML",
+  "stars": 638,
+  "pages": [
+   "templates/base.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "tbaltrushaitis/cv",
+  "commit": "6e3d2741d61098f31cce0f3f3a29cdc4accf2a64",
+  "language": "HTML",
+  "stars": 638,
+  "pages": [
+   "src/index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "AlexBSoft/win95.css",
+  "commit": "faff13b2788e9b44e92ac0d51433d2d878907f50",
+  "language": "HTML",
+  "stars": 587,
+  "pages": [
+   "cloud.html",
+   "index.html",
+   "mobile.html",
+   "personal_page.html",
+   "video-background.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "swimmingkiim/react-image-editor",
+  "commit": "fe539ef9f104a65b57fdb2d202ee6fedc7288c36",
+  "language": "HTML",
+  "stars": 550,
+  "pages": [
+   "index.html",
+   "public/index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "puikinsh/srtdash-admin-dashboard",
+  "commit": "4c2217b70942ccd2f3fa14c7cb1abc7d0473bad8",
+  "language": "HTML",
+  "stars": 516,
+  "pages": [
+   "srtdash/barchart.html",
+   "srtdash/calendar.html",
+   "srtdash/datatable.html",
+   "srtdash/index3-horizontalmenu.html",
+   "srtdash/index3.html",
+   "srtdash/linechart.html",
+   "srtdash/piechart.html",
+   "srtdash/pricing.html",
+   "srtdash/starter.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "xiaodai945/WEBJIKE",
+  "commit": "09ea0df6ff5682f7e640b413738692fbb0779ecb",
+  "language": "HTML",
+  "stars": 503,
+  "pages": [
+   "Dtags.html",
+   "SiteFiles/SiteTemplates/T_webjike/Dtags.html",
+   "SiteFiles/SiteTemplates/T_webjike/Template/Content/T_\u535a\u5ba2\u6b63\u6587.html",
+   "SiteFiles/SiteTemplates/T_webjike/Template/Content/T_\u6559\u7a0b\u8d44\u6e90\u4e0b\u8f7d.html",
+   "SiteFiles/SiteTemplates/T_webjike/Template/Content/T_\u7cfb\u7edf\u5185\u5bb9\u6a21\u677f.html",
+   "SiteFiles/SiteTemplates/T_webjike/Template/T_tags.html",
+   "SiteFiles/SiteTemplates/T_webjike/Template/T_\u4e2a\u4eba\u535a\u5ba2.html",
+   "SiteFiles/SiteTemplates/T_webjike/Template/T_\u5173\u4e8e\u672c\u7ad9.html",
+   "SiteFiles/SiteTemplates/T_webjike/Template/T_\u53cb\u60c5\u94fe\u63a5.html",
+   "SiteFiles/SiteTemplates/T_webjike/Template/T_\u5728\u7ebf\u7559\u8a00.html",
+   "SiteFiles/SiteTemplates/T_webjike/Template/T_\u5bfc\u822a\u680f\u76ee.html",
+   "SiteFiles/SiteTemplates/T_webjike/Template/T_\u6559\u7a0b\u8d44\u6e90.html",
+   "SiteFiles/SiteTemplates/T_webjike/Template/T_\u7cfb\u7edf\u680f\u76ee\u6a21\u677f.html",
+   "SiteFiles/SiteTemplates/T_webjike/adout_us.html",
+   "SiteFiles/SiteTemplates/T_webjike/cg.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/10.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/104.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/105.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/106.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/107.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/108.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/109.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/11.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/110.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/112.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/113.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/114.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/12.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/13.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/14.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/149.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/15.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/150.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/152.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/153.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/154.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/16.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/17.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/18.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/19.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/2.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/20.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/21.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/22.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/23.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/24.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/25.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/26.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/27.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/28.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/29.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/2_2.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/3.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/30.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/31.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/32.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/33.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/332.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/334.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/336.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/337.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/338.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/339.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/34.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/340.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/343.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/344.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/345.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/346.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/347.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/348.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/349.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/35.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/350.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/351.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/353.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/354.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/36.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/37.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/38.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/383.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/384.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/39.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/393.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/394.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/4.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/40.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/400.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/401.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/409.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/41.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/410.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/411.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/412.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/413.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/414.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/415.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/416.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/417.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/418.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/419.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/42.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/420.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/421.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/422.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/424.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/43.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/44.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/45.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/46.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/47.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/48.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/49.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/49_2.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/4_2.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/5.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/56.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/57.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/58.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/59.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/6.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/60.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/61.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/62.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/63.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/64.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/65.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/66.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/67.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/68.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/7.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/70.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/71.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/72.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/73.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/74.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/75.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/76.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/77.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/8.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/80.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/82.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/83.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/84.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/85.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/86.html",
+   "SiteFiles/SiteTemplates/T_webjike/channels/9.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/113/886.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/113/888.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/114/887.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/152/1050.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/154/1079.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/29/1054.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/29/1055.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/29/2044.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/29/2061.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/29/2062.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/29/2065.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/29/5.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/3/10.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/3/1066.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/3/1067.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/3/1068.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/3/1069.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/3/1070.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/3/1071.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/3/1072.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/3/1073.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/3/1074.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/3/1075.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/3/1076.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/3/1077.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/3/1078.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/3/11.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/3/1104.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/3/12.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/3/13.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/3/14.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/3/15.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/3/2051.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/3/2052.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/3/2053.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/3/2054.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/3/2055.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/3/2056.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/3/2057.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/3/2058.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/3/8.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/3/83.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/3/84.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/3/85.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/3/86.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/3/87.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/3/88.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/3/89.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/3/9.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/3/90.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/30/3.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/30/6.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/30/7.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/30/76.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/30/77.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/31/882.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/33/17.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/33/883.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/33/884.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/33/885.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/349/2176.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/35/47.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/37/440.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/42/192.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/43/196.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/46/217.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/49/1051.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/49/1052.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/49/1056.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/49/1057.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/49/1058.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/49/1060.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/49/1061.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/49/1062.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/49/1063.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/49/1064.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/49/1065.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/49/2042.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/49/2043.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/49/2045.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/49/2046.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/49/2047.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/49/2048.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/49/2063.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/49/2064.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/49/2067.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/49/2068.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/49/2069.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/49/2070.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/49/78.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/49/80.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/49/81.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/49/82.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/5/1046.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/5/1053.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/5/1093.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/5/1094.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/5/1097.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/5/1102.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/5/1103.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/5/1106.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/5/1107.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/5/2010.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/5/2031.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/5/2049.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/5/458.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/77/432.html",
+   "SiteFiles/SiteTemplates/T_webjike/contents/9/20.html",
+   "SiteFiles/SiteTemplates/T_webjike/offlce.html",
+   "SiteFiles/SiteTemplates/T_webjike/ui.html",
+   "SiteFiles/SiteTemplates/T_webjike/utils/Dtags.html",
+   "SiteFiles/SiteTemplates/T_webjike/utils/tags.html",
+   "SiteFiles/SiteTemplates/T_webjike/web.html",
+   "T_\u7cfb\u7edf\u9996\u9875\u6a21\u677f.html",
+   "Template/Content/T_\u535a\u5ba2\u6b63\u6587.html",
+   "Template/Content/T_\u6559\u7a0b\u8d44\u6e90\u4e0b\u8f7d.html",
+   "Template/Content/T_\u7cfb\u7edf\u5185\u5bb9\u6a21\u677f.html",
+   "Template/T_tags.html",
+   "Template/T_\u4e2a\u4eba\u535a\u5ba2.html",
+   "Template/T_\u5173\u4e8e\u672c\u7ad9.html",
+   "Template/T_\u53cb\u60c5\u94fe\u63a5.html",
+   "Template/T_\u5728\u7ebf\u7559\u8a00.html",
+   "Template/T_\u5bfc\u822a\u680f\u76ee.html",
+   "Template/T_\u6559\u7a0b\u8d44\u6e90.html",
+   "Template/T_\u7cfb\u7edf\u680f\u76ee\u6a21\u677f.html",
+   "adout_us.html",
+   "cg.html",
+   "channels/10.html",
+   "channels/104.html",
+   "channels/105.html",
+   "channels/106.html",
+   "channels/107.html",
+   "channels/108.html",
+   "channels/109.html",
+   "channels/11.html",
+   "channels/110.html",
+   "channels/112.html",
+   "channels/113.html",
+   "channels/114.html",
+   "channels/12.html",
+   "channels/13.html",
+   "channels/14.html",
+   "channels/149.html",
+   "channels/15.html",
+   "channels/150.html",
+   "channels/152.html",
+   "channels/153.html",
+   "channels/154.html",
+   "channels/16.html",
+   "channels/17.html",
+   "channels/18.html",
+   "channels/19.html",
+   "channels/2.html",
+   "channels/20.html",
+   "channels/21.html",
+   "channels/22.html",
+   "channels/23.html",
+   "channels/24.html",
+   "channels/25.html",
+   "channels/26.html",
+   "channels/27.html",
+   "channels/28.html",
+   "channels/29.html",
+   "channels/2_2.html",
+   "channels/3.html",
+   "channels/30.html",
+   "channels/31.html",
+   "channels/32.html",
+   "channels/33.html",
+   "channels/332.html",
+   "channels/334.html",
+   "channels/336.html",
+   "channels/337.html",
+   "channels/338.html",
+   "channels/339.html",
+   "channels/34.html",
+   "channels/340.html",
+   "channels/343.html",
+   "channels/344.html",
+   "channels/345.html",
+   "channels/346.html",
+   "channels/347.html",
+   "channels/348.html",
+   "channels/349.html",
+   "channels/35.html",
+   "channels/350.html",
+   "channels/351.html",
+   "channels/353.html",
+   "channels/354.html",
+   "channels/36.html",
+   "channels/37.html",
+   "channels/38.html",
+   "channels/383.html",
+   "channels/384.html",
+   "channels/39.html",
+   "channels/393.html",
+   "channels/394.html",
+   "channels/4.html",
+   "channels/40.html",
+   "channels/400.html",
+   "channels/401.html",
+   "channels/409.html",
+   "channels/41.html",
+   "channels/410.html",
+   "channels/411.html",
+   "channels/412.html",
+   "channels/413.html",
+   "channels/414.html",
+   "channels/415.html",
+   "channels/416.html",
+   "channels/417.html",
+   "channels/418.html",
+   "channels/419.html",
+   "channels/42.html",
+   "channels/420.html",
+   "channels/421.html",
+   "channels/422.html",
+   "channels/424.html",
+   "channels/43.html",
+   "channels/44.html",
+   "channels/45.html",
+   "channels/46.html",
+   "channels/47.html",
+   "channels/48.html",
+   "channels/49.html",
+   "channels/49_2.html",
+   "channels/4_2.html",
+   "channels/5.html",
+   "channels/51.html",
+   "channels/52.html",
+   "channels/54.html",
+   "channels/55.html",
+   "channels/56.html",
+   "channels/57.html",
+   "channels/58.html",
+   "channels/59.html",
+   "channels/6.html",
+   "channels/60.html",
+   "channels/61.html",
+   "channels/62.html",
+   "channels/63.html",
+   "channels/64.html",
+   "channels/65.html",
+   "channels/66.html",
+   "channels/67.html",
+   "channels/68.html",
+   "channels/69.html",
+   "channels/7.html",
+   "channels/70.html",
+   "channels/71.html",
+   "channels/72.html",
+   "channels/73.html",
+   "channels/74.html",
+   "channels/75.html",
+   "channels/76.html",
+   "channels/77.html",
+   "channels/8.html",
+   "channels/80.html",
+   "channels/82.html",
+   "channels/83.html",
+   "channels/84.html",
+   "channels/85.html",
+   "channels/86.html",
+   "channels/9.html",
+   "contents/113/886.html",
+   "contents/113/888.html",
+   "contents/114/887.html",
+   "contents/152/1050.html",
+   "contents/154/1079.html",
+   "contents/29/1054.html",
+   "contents/29/1055.html",
+   "contents/29/2044.html",
+   "contents/29/2061.html",
+   "contents/29/2062.html",
+   "contents/29/2065.html",
+   "contents/29/5.html",
+   "contents/3/10.html",
+   "contents/3/1066.html",
+   "contents/3/1067.html",
+   "contents/3/1068.html",
+   "contents/3/1069.html",
+   "contents/3/1070.html",
+   "contents/3/1071.html",
+   "contents/3/1072.html",
+   "contents/3/1073.html",
+   "contents/3/1074.html",
+   "contents/3/1075.html",
+   "contents/3/1076.html",
+   "contents/3/1077.html",
+   "contents/3/1078.html",
+   "contents/3/11.html",
+   "contents/3/1104.html",
+   "contents/3/12.html",
+   "contents/3/13.html",
+   "contents/3/14.html",
+   "contents/3/15.html",
+   "contents/3/2051.html",
+   "contents/3/2052.html",
+   "contents/3/2053.html",
+   "contents/3/2054.html",
+   "contents/3/2055.html",
+   "contents/3/2056.html",
+   "contents/3/2057.html",
+   "contents/3/2058.html",
+   "contents/3/8.html",
+   "contents/3/83.html",
+   "contents/3/84.html",
+   "contents/3/85.html",
+   "contents/3/86.html",
+   "contents/3/87.html",
+   "contents/3/88.html",
+   "contents/3/89.html",
+   "contents/3/9.html",
+   "contents/3/90.html",
+   "contents/30/3.html",
+   "contents/30/6.html",
+   "contents/30/7.html",
+   "contents/30/76.html",
+   "contents/30/77.html",
+   "contents/31/882.html",
+   "contents/33/17.html",
+   "contents/33/883.html",
+   "contents/33/884.html",
+   "contents/33/885.html",
+   "contents/349/2176.html",
+   "contents/35/47.html",
+   "contents/37/440.html",
+   "contents/42/192.html",
+   "contents/43/196.html",
+   "contents/46/217.html",
+   "contents/47/83.html",
+   "contents/49/1051.html",
+   "contents/49/1052.html",
+   "contents/49/1056.html",
+   "contents/49/1057.html",
+   "contents/49/1058.html",
+   "contents/49/1060.html",
+   "contents/49/1061.html",
+   "contents/49/1062.html",
+   "contents/49/1063.html",
+   "contents/49/1064.html",
+   "contents/49/1065.html",
+   "contents/49/2042.html",
+   "contents/49/2043.html",
+   "contents/49/2045.html",
+   "contents/49/2046.html",
+   "contents/49/2047.html",
+   "contents/49/2048.html",
+   "contents/49/2063.html",
+   "contents/49/2064.html",
+   "contents/49/2067.html",
+   "contents/49/2068.html",
+   "contents/49/2069.html",
+   "contents/49/2070.html",
+   "contents/49/78.html",
+   "contents/49/80.html",
+   "contents/49/81.html",
+   "contents/49/82.html",
+   "contents/5/1046.html",
+   "contents/5/1053.html",
+   "contents/5/1093.html",
+   "contents/5/1094.html",
+   "contents/5/1097.html",
+   "contents/5/1102.html",
+   "contents/5/1103.html",
+   "contents/5/1106.html",
+   "contents/5/1107.html",
+   "contents/5/2010.html",
+   "contents/5/2031.html",
+   "contents/5/2049.html",
+   "contents/5/458.html",
+   "contents/77/432.html",
+   "contents/9/20.html",
+   "index.html",
+   "offlce.html",
+   "ui.html",
+   "utils/Dtags.html",
+   "utils/tags.html",
+   "web.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "JoaoFranco03/photography-portfolio",
+  "commit": "9de2a6633f4bca2c2166ff788c132fc2cf2564d9",
+  "language": "HTML",
+  "stars": 479,
+  "pages": [
+   "dist/about_me.html",
+   "dist/contact.html",
+   "index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "RandomFractals/geo-data-viewer",
+  "commit": "b699fd72a88398389616ea848d36cff092904d65",
+  "language": "HTML",
+  "stars": 479,
+  "pages": [
+   "data/csv/top-expat-destinations.kgl.html",
+   "data/shapefiles/MajorRivers.kgl.html",
+   "web/map.view.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "kovart/dashed-border-generator",
+  "commit": "23ab2bd0b79bf259ebab1142e7ec3170b1fd5183",
+  "language": "HTML",
+  "stars": 412,
+  "pages": [
+   "index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "Tech1k/helloesp",
+  "commit": "a07b7fcb8b950425c94f258ebf6a908e64968e52",
+  "language": "HTML",
+  "stars": 391,
+  "pages": [
+   "data/admin.html",
+   "data/index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "themefisher/airspace-hugo",
+  "commit": "afb922683c1b8f7a4f6425ca83fbbd8655694532",
+  "language": "HTML",
+  "stars": 377,
+  "pages": [
+   "layouts/partials/script.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "720kb/highlighter.js",
+  "commit": "94011c8c4621918097b05a78500fd9845c2d1ac0",
+  "language": "HTML",
+  "stars": 376,
+  "pages": [
+   "spec/www/index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "creativetimofficial/soft-ui-dashboard-tailwind",
+  "commit": "d07d592c7d8054c803bae23353a7e8b2293df40f",
+  "language": "HTML",
+  "stars": 364,
+  "pages": [
+   "build/index.html",
+   "build/pages/billing.html",
+   "build/pages/dashboard.html",
+   "build/pages/profile.html",
+   "build/pages/rtl.html",
+   "build/pages/virtual-reality.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "tailwindtoolbox/Admin-Template",
+  "commit": "317bdb9ca0e175bd86d24cd4bad5459442be3aa2",
+  "language": "HTML",
+  "stars": 362,
+  "pages": [
+   "index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "OSSPhilippines/freefolio",
+  "commit": "40c32f8d765a67b177f8bd5b901fb4352fcb9759",
+  "language": "HTML",
+  "stars": 354,
+  "pages": [
+   "beginner/index.html",
+   "clean/index.html",
+   "dark-hack/index.html",
+   "deepsea/index.html",
+   "hacker/index.html",
+   "index.html",
+   "indify/index.html",
+   "ingolfur/index.html",
+   "outlines/index.html",
+   "plain/index.html",
+   "simple/index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "wangdicoder/angular-material-dashboard",
+  "commit": "e40feef059b65997122c73cee3b260aafa29bdaa",
+  "language": "HTML",
+  "stars": 347,
+  "pages": [
+   "src/index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "MacKentoch/react-director-admin-template",
+  "commit": "8396e9f1b47b27fcd2f975700a9452db55f16c8a",
+  "language": "HTML",
+  "stars": 343,
+  "pages": [
+   "source/Director-free/basic_form.html",
+   "source/Director-free/general.html",
+   "source/Director-free/index.html",
+   "source/Director-free/simple.html",
+   "src/front/statics/index-raw.html",
+   "src/front/statics/index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "qoomon/aws-s3-bucket-browser",
+  "commit": "b8b99cbced4a6f7d5b54af73aa23719f4c9f3797",
+  "language": "HTML",
+  "stars": 339,
+  "pages": [
+   "index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "yunwei37/COVID-19-NLP-vis",
+  "commit": "709ba0d363a8dca780aa5a6fde3813e150a01302",
+  "language": "HTML",
+  "stars": 334,
+  "pages": [
+   "templates/NLP.html",
+   "templates/README.html",
+   "templates/analyse.html",
+   "templates/index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "Vatshayan/Ecommerce-Website",
+  "commit": "6fc7502cd2f02da3c52a0193505dffe24a94b2eb",
+  "language": "HTML",
+  "stars": 323,
+  "pages": [
+   "checkout.html",
+   "faked/index.html",
+   "index2.html",
+   "register.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "stefansundin/traceroute-mapper",
+  "commit": "5e292c7b7caf05afa0e8f8015896d9dcb787c501",
+  "language": "HTML",
+  "stars": 311,
+  "pages": [
+   "index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "retros-id/simple-wedding-invitation",
+  "commit": "fc084ab1bd3de79b1614d49128fc5e0461ce7c33",
+  "language": "HTML",
+  "stars": 310,
+  "pages": [
+   "index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "YaninaTrekhleb/restaurant-website",
+  "commit": "b6632b74b52001ad14a804f2ffce32295d80890d",
+  "language": "HTML",
+  "stars": 299,
+  "pages": [
+   "index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "haukex/webperl",
+  "commit": "ebd910101737b02a41e4f2014f329d51e609223c",
+  "language": "HTML",
+  "stars": 297,
+  "pages": [
+   "experiments/xterm.html",
+   "web/democode/perleditor.html",
+   "web/mini_ide/webperl_mini_ide.html",
+   "web/regex_tester.html",
+   "web/webperl_demo.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "codingstella/vCard-personal-portfolio",
+  "commit": "e3d4cace352f65b07062fa8bc4346d07bc49771f",
+  "language": "HTML",
+  "stars": 291,
+  "pages": [
+   "index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "vikdiesel/admin-one-bulma-dashboard",
+  "commit": "28ba7a32f033872e65747eaf039f476f60e12a88",
+  "language": "HTML",
+  "stars": 287,
+  "pages": [
+   "demo/index.html",
+   "src/html/index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "secondtruth/startmin",
+  "commit": "d1778e71353eb815f66515e8324d950b97a2b0ab",
+  "language": "HTML",
+  "stars": 276,
+  "pages": [
+   "TEMPLATE.html",
+   "pages/blank.html",
+   "pages/buttons.html",
+   "pages/flot.html",
+   "pages/forms.html",
+   "pages/grid.html",
+   "pages/icons.html",
+   "pages/index.html",
+   "pages/login.html",
+   "pages/morris.html",
+   "pages/notifications.html",
+   "pages/panels-wells.html",
+   "pages/tables.html",
+   "pages/typography.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "stefansundin/2fa-qr",
+  "commit": "b143c8a974c250c24ead9bac60867b80d474efcb",
+  "language": "HTML",
+  "stars": 267,
+  "pages": [
+   "index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "sumitkumar1503/ecommerce",
+  "commit": "5f4dec9be8479ad794b186564ed8a5a8084de2d5",
+  "language": "HTML",
+  "stars": 264,
+  "pages": [
+   "templates/ecom/admin_add_products.html",
+   "templates/ecom/admin_dashboard_cards.html",
+   "templates/ecom/admin_products.html",
+   "templates/ecom/admin_update_customer.html",
+   "templates/ecom/admin_update_product.html",
+   "templates/ecom/admin_view_booking.html",
+   "templates/ecom/cart.html",
+   "templates/ecom/customer_base.html",
+   "templates/ecom/customer_navbar.html",
+   "templates/ecom/navbar.html",
+   "templates/ecom/update_order.html",
+   "templates/ecom/view_customer.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "akashgiricse/lets-quiz",
+  "commit": "952ad99487ef00f56786113f21eae0867284ae96",
+  "language": "Python",
+  "stars": 270,
+  "pages": [
+   "lets_quiz/templates/base.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "SikamikanikoBG/homelab-monitor",
+  "commit": "d9fff1746d5992556d78fb9173d1eb482de44e05",
+  "language": "Python",
+  "stars": 260,
+  "pages": [
+   "static/dashboard.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "djkurlander/knock-knock",
+  "commit": "5a690b79936b837e5bf8f7f2b62609f1c34bf833",
+  "language": "Python",
+  "stars": 222,
+  "pages": [
+   "index.html",
+   "internet-background-radiation.html",
+   "summary.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "fgaim/gpuview",
+  "commit": "2817f6941f1de79ca762f265496675c270182300",
+  "language": "Python",
+  "stars": 220,
+  "pages": [
+   "gpuview/views/index.tpl"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "mpolden/jarvis2",
+  "commit": "70fa376fc87d2fe7cd42d70b829b02e52b34d0a7",
+  "language": "Python",
+  "stars": 203,
+  "pages": [
+   "jarvis/templates/index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "shadowmere-xyz/shadowmere",
+  "commit": "20cba52e7eb65f7aaa23ba572465955c06e3d8d4",
+  "language": "Python",
+  "stars": 193,
+  "pages": [
+   "templates/index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "w7panel/w7panel",
+  "commit": "5618b2000e7419bccc274253f901376c589535ad",
+  "language": "Python",
+  "stars": 187,
+  "pages": [
+   ".opencode/skills/algorithmic-art/templates/viewer.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "0015/OfflineMapDownloader",
+  "commit": "01a6d036ae7678cc5a6e1a27679714de13daa096",
+  "language": "Python",
+  "stars": 181,
+  "pages": [
+   "templates/index.html",
+   "templates/nav_index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "ericls/niji",
+  "commit": "df39b6d32d37bd7725321adc7b7ca739fd0cfc43",
+  "language": "Python",
+  "stars": 171,
+  "pages": [
+   "niji/templates/niji/base.html",
+   "niji/templates/niji/topic.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "murthylab/codex",
+  "commit": "3477b6cfccaf3bf976e6af0d40513ad221311a36",
+  "language": "Python",
+  "stars": 170,
+  "pages": [
+   "codex/templates/base_barebones.html",
+   "codex/templates/network_graph.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "kimlimjustin/google-form-clone",
+  "commit": "7bbd234eefef0d8e83145072a5016f95e6abc046",
+  "language": "Python",
+  "stars": 159,
+  "pages": [
+   "index/templates/index/responses.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "rtzll/flask-todolist",
+  "commit": "2a27414d20debc9dac83769538caf825123c15f2",
+  "language": "Python",
+  "stars": 156,
+  "pages": [
+   "app/templates/base.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "ecoppen/futuresboard",
+  "commit": "dc1f90e3f6ce46e95ccef3ed409463d724954a14",
+  "language": "Python",
+  "stars": 147,
+  "pages": [
+   "src/futuresboard/templates/base.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "Karan-Malik/Chatbot",
+  "commit": "66f31919f1bb37d075fdd7146f0cfa4e55c2354f",
+  "language": "Python",
+  "stars": 133,
+  "pages": [
+   "chatbot/templates/index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "moshiur-hridoy/OdoDash",
+  "commit": "f9a7405ca96ce0acb260863763be11a02ccf5faf",
+  "language": "Python",
+  "stars": 133,
+  "pages": [
+   "app/templates/dashboard.html",
+   "app/templates/stations/prices.html",
+   "app/templates/timeline/index.html",
+   "app/templates/vehicles/view.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "Bhupesh-V/tutorialdb",
+  "commit": "b22c948aa573d06551544d9d64053b04bbbfd8d1",
+  "language": "Python",
+  "stars": 128,
+  "pages": [
+   "app/templates/base.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "emxsys/callattendant",
+  "commit": "40355f15460ca70e27d272792baf2dcfbda461e2",
+  "language": "Python",
+  "stars": 127,
+  "pages": [
+   "callattendant/userinterface/templates/base.html",
+   "callattendant/userinterface/templates/dashboard.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "riajulkashem/SRMS",
+  "commit": "4a4c0249d2a5999e23e92a5a4b39d87262ad85ef",
+  "language": "Python",
+  "stars": 125,
+  "pages": [
+   "static/js/ckeditor/samples/old/jquery.html",
+   "static_cdn/js/ckeditor/samples/old/jquery.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "m-bx/BlindChat",
+  "commit": "d451808aa3b0105a0c54f6f005d7eaaec6b83d4d",
+  "language": "Python",
+  "stars": 120,
+  "pages": [
+   "templates/profile.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "darkpixel/statuspage",
+  "commit": "ba34e8fdb10cd4d8beb8a03254bf5963ead91565",
+  "language": "Python",
+  "stars": 114,
+  "pages": [
+   "status/templates/base.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "adinhodovic/django-admin-shellx",
+  "commit": "4aa666ba5bed42b03a1da22f9c7d2011ef75e29f",
+  "language": "Python",
+  "stars": 113,
+  "pages": [
+   "django_admin_shellx/templates/django_admin_shellx/terminal.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "antiv/mate",
+  "commit": "c8c387bd1f3e7c02df4726ca91ba45cc789a33a5",
+  "language": "Python",
+  "stars": 113,
+  "pages": [
+   "templates/base.html",
+   "templates/dashboard/agent_page.html",
+   "templates/dashboard/agents_visual.html",
+   "templates/dashboard/docs.html",
+   "templates/dashboard/workroom.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "husseinnaeemsec/octopusdash",
+  "commit": "089ab375be85b639f7695e414ec1a94218c30b38",
+  "language": "Python",
+  "stars": 113,
+  "pages": [
+   "templates/od/base.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "kitaki-Ciallo/etf-national-tracker",
+  "commit": "431b54822fc48c4506c48c21fba53ab88c46db30",
+  "language": "Python",
+  "stars": 113,
+  "pages": [
+   "static/detail.html",
+   "static/index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "nitinsh06/Django-Verify-Email",
+  "commit": "d706363fb1e6ccc48b74a7751aaa37b21ef547e1",
+  "language": "Python",
+  "stars": 113,
+  "pages": [
+   "verify_email/templates/verify_email/base.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "abs0lut3pwn4g3/RTB-CTF-Framework",
+  "commit": "53401310e429a74c07e4435b3d9f3fe81e524332",
+  "language": "Python",
+  "stars": 110,
+  "pages": [
+   "src/FlaskRTBCTF/templates/layout.html",
+   "src/FlaskRTBCTF/templates/setup.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "highoncarbs/shorty",
+  "commit": "fc8860328aa2f624faf7bb86e84163f36e314e34",
+  "language": "Python",
+  "stars": 108,
+  "pages": [
+   "templates/index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "PragatiVerma18/MLH-Quizzet",
+  "commit": "2dca6442e5fe32b585eac9b9109d37efc4b039a2",
+  "language": "Python",
+  "stars": 97,
+  "pages": [
+   "templates/quiz.html",
+   "templates/result.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "manu-chroma/username-availability-checker",
+  "commit": "efd5ed11f4ab0b27f19d61b725397ff809c1082c",
+  "language": "Python",
+  "stars": 96,
+  "pages": [
+   "templates/form.html",
+   "templates/status.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "nitish-gautam/django-calorie-tracker",
+  "commit": "1471412caccaf3df635756869e40cac47d1dca9a",
+  "language": "Python",
+  "stars": 95,
+  "pages": [
+   "mysite/myapp/templates/myapp/delete.html",
+   "mysite/myapp/templates/myapp/index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "rtzll/django-todolist",
+  "commit": "2502d6aa9f4a7900fff300bb93be8632b5da77ed",
+  "language": "Python",
+  "stars": 94,
+  "pages": [
+   "todolist/templates/base.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "marcogdepinto/Deep-learning-model-deploy-with-django",
+  "commit": "ff37f2eee634d68f234e3350c31f5f1606d0f4f5",
+  "language": "Python",
+  "stars": 93,
+  "pages": [
+   "App/templates/index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "sahilmgandhi/IotShark",
+  "commit": "799c051ab67a690fd4b618a9792085e243d8d917",
+  "language": "Python",
+  "stars": 91,
+  "pages": [
+   "code-playground/flask-playground/templates/dynamic_index.html",
+   "code-playground/flask-playground/templates/static_index.html",
+   "templates/dynamic_index.html",
+   "templates/static_index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "munuhee/sales-and-inventory-management",
+  "commit": "870ff2b1a5c5cbc74d75f50f6d0d62da665bedcc",
+  "language": "Python",
+  "stars": 90,
+  "pages": [
+   "store/templates/store/base.html",
+   "store/templates/store/dashboard.html",
+   "transactions/templates/transactions/sale_create.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "musevarg/Transportation-Management-System",
+  "commit": "aea98e5ed4dd488ed20b748af12acb5212568bc2",
+  "language": "Python",
+  "stars": 90,
+  "pages": [
+   "API-and-Admin-Panel/App/App/AdminPanel/templates/login.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "Onix-Systems/Fira",
+  "commit": "7a87a8fcca5959e39977244a3829dcce25b75263",
+  "language": "Python",
+  "stars": 85,
+  "pages": [
+   "fira/docker-deploy/index.html",
+   "fira/docker-deploy/pages/analytics.html",
+   "fira/docker-deploy/pages/project-board.html",
+   "fira/local/index.html",
+   "fira/local/pages/analytics.html",
+   "fira/local/pages/project-board.html",
+   "fira/web/index.html",
+   "fira/web/pages/analytics.html",
+   "fira/web/pages/project-board.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "paul-wolf/djaq",
+  "commit": "0538282bc4b6159260af2006348fc7c073b2a656",
+  "language": "Python",
+  "stars": 82,
+  "pages": [
+   "bookshop/books/templates/base.html",
+   "djaq/djaq_ui/templates/base_query.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "Contrast-Security-OSS/DjanGoat",
+  "commit": "082c88bfefced508ae083b92b459c808f95e905e",
+  "language": "Python",
+  "stars": 77,
+  "pages": [
+   "template/admin/analytics.html",
+   "template/admin/dashboard.html",
+   "template/password_reset/reset.html",
+   "template/users/benefit_forms.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "gbourniq/bank-statement-analysis",
+  "commit": "0892092c1f85c94992d89882892a9e71f0abe714",
+  "language": "Python",
+  "stars": 73,
+  "pages": [
+   "app/templates/layout.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "Aman22sharma/JPMorgan-Chase-Virtual-Internship",
+  "commit": "466e9ace3f8f31e83085cdf8e26631bdb31e8125",
+  "language": "Python",
+  "stars": 72,
+  "pages": [
+   "JPMC-tech-task-2-PY3/public/index.html",
+   "JPMC-tech-task-3-PY3/public/index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "GoldenThrust/Virtual-Bank",
+  "commit": "4a6865765f95c9488243a04d25d97d8326f83a31",
+  "language": "Python",
+  "stars": 72,
+  "pages": [
+   "clients/home/templates/home/base.html",
+   "clients/users/templates/users/base.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "curityio/example-python-openid-connect-client",
+  "commit": "e02d5fc8b71d8620a792443dda7d323b39b5bfe9",
+  "language": "Python",
+  "stars": 72,
+  "pages": [
+   "templates/index.html",
+   "templates/welcome.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "mahmudahsan/pythonbangla.com",
+  "commit": "79742fcba24e65a2b6e45e5c562e1fddd4d56f71",
+  "language": "Python",
+  "stars": 72,
+  "pages": [
+   "templates/base.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "MicroPyramid/django-simple-forum",
+  "commit": "13ad478a7680df8e2aa466485f0abbaf7fa059db",
+  "language": "Python",
+  "stars": 71,
+  "pages": [
+   "django_simple_forum/templates/dashboard/dashboard_base.html",
+   "django_simple_forum/templates/dashboard/dashboard_login.html",
+   "django_simple_forum/templates/forum/base.html",
+   "django_simple_forum/templates/login.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "thisishaykins/PyShop",
+  "commit": "12de0665357d6dad9dda3ce0fd0d6a85a2347b46",
+  "language": "Python",
+  "stars": 71,
+  "pages": [
+   "templates/base.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "savoirfairelinux/sous-chef",
+  "commit": "79423709452dc3c47b31fb3824edf15cf551f536",
+  "language": "Python",
+  "stars": 70,
+  "pages": [
+   "src/delivery/templates/edit_delivery_of_today.html",
+   "src/order/templates/order/create_batch.html",
+   "src/sous_chef/templates/splash.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "alisezer/flask-template",
+  "commit": "387d3ee006eee71d714861cb08bf5cb7b2ca4a80",
+  "language": "Python",
+  "stars": 69,
+  "pages": [
+   "app/templates/base.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "s4dhulabs/vimana-framework",
+  "commit": "b6a730249ca053bbff99d4df3237fb5fecd9b84d",
+  "language": "Python",
+  "stars": 67,
+  "pages": [
+   "siddhis/jcolt/reporters/templates/base.html",
+   "siddhis/pyserial/reporters/templates/base.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "tarun7r/Cricket-API",
+  "commit": "2eefc2db7878d9626b015ef0fc96811f191291f6",
+  "language": "Python",
+  "stars": 65,
+  "pages": [
+   "templates/index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "SECUREFOREST/WebMap",
+  "commit": "ca0fd95611abd1b8df87fd1fd5d2e8c80a1b2da8",
+  "language": "Python",
+  "stars": 61,
+  "pages": [
+   "templates/nmapreport/main.html",
+   "templates/nmapreport/report.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "cpanato/github-actions-dashboard",
+  "commit": "ee94ca8e4c0e1f9469ba9eb83e437a545d34e205",
+  "language": "Go",
+  "stars": 19,
+  "pages": [
+   "kodata/templates/input.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "icco/reportd",
+  "commit": "558cc97e1198a1d341edd834a3ebf0365e2bf154",
+  "language": "Go",
+  "stars": 19,
+  "pages": [
+   "templates/view.tmpl"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "kcsinclair/kaos-control",
+  "commit": "a3d6eeff8932c9e2cda81efc77f8c3e9711d7dc6",
+  "language": "Go",
+  "stars": 19,
+  "pages": [
+   "lifecycle/prototypes/Kaos Control/Kaos Control.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "schollz/anonfiction",
+  "commit": "9b40155192f5bb9a7df9476dc84cde34082b3f27",
+  "language": "Go",
+  "stars": 19,
+  "pages": [
+   "mockup/index.html",
+   "mockup/read/index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "TGPSKI/leather",
+  "commit": "94903064ceeb5a45d0005720d096e845a1d1415b",
+  "language": "Go",
+  "stars": 18,
+  "pages": [
+   "ui/index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "karloscodes/fusionaly-oss",
+  "commit": "e5ee36394e1143653c9623cd2ac313337af0f2b0",
+  "language": "Go",
+  "stars": 18,
+  "pages": [
+   "demo/index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "zachatrocity/upgist",
+  "commit": "01c8b9d1acc46d072051b4093fd039b26b01b36e",
+  "language": "Go",
+  "stars": 18,
+  "pages": [
+   "static/index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "VitaliAndrushkevich/pulse",
+  "commit": "10a199fef805d80060038934958e913e96cb7cce",
+  "language": "Go",
+  "stars": 16,
+  "pages": [
+   "backend/internal/api/handlers/swagger_assets/index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "gitpod-samples/go-gin-app",
+  "commit": "f1236176b6e830fa7cb54e11bd54989c764ef942",
+  "language": "Go",
+  "stars": 16,
+  "pages": [
+   "templates/header.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "megrez-dev/megrez",
+  "commit": "6d52c9316245aa0f582c254c3ca53cd1a2562641",
+  "language": "Go",
+  "stars": 16,
+  "pages": [
+   "assets/themes/default/about.html",
+   "assets/themes/default/article.html",
+   "assets/themes/default/journal.html",
+   "assets/themes/default/links.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "vasnake/golang-web_services-mrg_course",
+  "commit": "5e162f9286709a6d7864e108abbab955e1d5bbf7",
+  "language": "Go",
+  "stars": 16,
+  "pages": [
+   "sandbox/week06/crud_templates/index.html",
+   "sandbox/week06/gorm_templates/index.html",
+   "sandbox/week06/mongo_templates/index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "ProphetSe7en/constat",
+  "commit": "e94dbeb514e08fb7768fcca9b300b69cfb8367cf",
+  "language": "Go",
+  "stars": 15,
+  "pages": [
+   "ui/static/index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "RealZimboGuy/gopherflow",
+  "commit": "52a40d975b52c608c98656abadf8f55a3417caaa",
+  "language": "Go",
+  "stars": 15,
+  "pages": [
+   "internal/web/templates/fragments/header.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "angristan/ollama-chat-go-htmx-ws",
+  "commit": "9a391c20bc25c89e1739403c7947e7fe52a09b87",
+  "language": "Go",
+  "stars": 15,
+  "pages": [
+   "index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "semutdev/goigniter",
+  "commit": "df4ce13484654a26e843a69aaff2c4be18eeec12",
+  "language": "Go",
+  "stars": 15,
+  "pages": [
+   "cmd/goigniter/templates/header.html.tmpl",
+   "starter/application/views/user/index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "Audi-dask/Overseer",
+  "commit": "3ee35dd4591552fcfe1c7cdd806d9f83df736ee6",
+  "language": "Go",
+  "stars": 14,
+  "pages": [
+   "internal/ui/dist/firewall.html",
+   "internal/ui/dist/index.html",
+   "internal/ui/dist/instances.html",
+   "internal/ui/dist/llm.html",
+   "internal/ui/dist/login.html",
+   "internal/ui/dist/notifications.html",
+   "internal/ui/dist/prompts.html",
+   "internal/ui/dist/repos.html",
+   "internal/ui/dist/reviews.html",
+   "internal/ui/dist/settings.html",
+   "internal/ui/dist/v2/firewall.html",
+   "internal/ui/dist/v2/index.html",
+   "internal/ui/dist/v2/instances.html",
+   "internal/ui/dist/v2/llm.html",
+   "internal/ui/dist/v2/login.html",
+   "internal/ui/dist/v2/notifications.html",
+   "internal/ui/dist/v2/prompts.html",
+   "internal/ui/dist/v2/repos.html",
+   "internal/ui/dist/v2/reviews.html",
+   "internal/ui/dist/v2/settings.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "SushritPasupuleti/Alpine-HTMX-Go",
+  "commit": "542bb00dc7bc9b33e880666938278844439f2914",
+  "language": "Go",
+  "stars": 14,
+  "pages": [
+   "server/templates/index.html",
+   "server/templates/login.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "gotoailab/simple-db-web",
+  "commit": "023936ffdb66285c4115bf58200a675c17df3b9d",
+  "language": "Go",
+  "stars": 14,
+  "pages": [
+   "handlers/templates/index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "Ratcoder/WebMC",
+  "commit": "9374df5a90992cdbdeb4caf1db36a28b644bc96e",
+  "language": "Go",
+  "stars": 13,
+  "pages": [
+   "public/backups.html",
+   "public/files.html",
+   "public/index.html",
+   "public/login.html",
+   "public/server.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "debuginn/douban-movies",
+  "commit": "58794bf101fd8330c245965441ee9c2cb9b8905d",
+  "language": "Go",
+  "stars": 13,
+  "pages": [
+   "index_jquery.html",
+   "index_vue.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "zhenquan321/movie-spider",
+  "commit": "4504622ade3409ccc8d194c5eeb75d312f6acc04",
+  "language": "Go",
+  "stars": 13,
+  "pages": [
+   "templates/components/footer.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "Darkness4/auth-web3-htmx",
+  "commit": "60e2cd183428d0d2e35a15fac936de20135b8621",
+  "language": "Go",
+  "stars": 12,
+  "pages": [
+   "base.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "TencentBlueKing/blueapps-go",
+  "commit": "0dba0d7bf74daea0f1ce875ca12ef4ffc7a52ec2",
+  "language": "Go",
+  "stars": 12,
+  "pages": [
+   "templates/web/async_task.html",
+   "templates/web/cache.html",
+   "templates/web/cloud_api.html",
+   "templates/web/crud.html",
+   "templates/web/header.html",
+   "templates/web/obj_storage.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "steelthedev/go-chat",
+  "commit": "b897429bef9ec5c5d87eb3b0c6880ab655e7f92d",
+  "language": "Go",
+  "stars": 12,
+  "pages": [
+   "views/index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "Anandhu4456/Go-E_Commerce-Clean-Arch",
+  "commit": "d606bde06c266f841f57bb8ada29a6c063755a69",
+  "language": "Go",
+  "stars": 11,
+  "pages": [
+   "pkg/templates/razorpay.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "aceberg/git-confed",
+  "commit": "a875d4c1d3a35b957d9050d05693582e267125fc",
+  "language": "Go",
+  "stars": 11,
+  "pages": [
+   "internal/web/templates/header.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "benidevo/vega-ai",
+  "commit": "5fd3c776ccf37394da2fdbf65366f4628b091a18",
+  "language": "Go",
+  "stars": 11,
+  "pages": [
+   "templates/documents/hub.html",
+   "templates/job/details.html",
+   "templates/layouts/base.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "howeyc/wgdash",
+  "commit": "0de2243a06c635b0ad7347f2d6c179a4ad6f2039",
+  "language": "Go",
+  "stars": 11,
+  "pages": [
+   "template.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "ranon-rat/makingABlogWithGolang",
+  "commit": "1d7be59c36bb5d8ee7714f5651b4e8c80055878e",
+  "language": "Go",
+  "stars": 11,
+  "pages": [
+   "src/view/home.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "wuyichen24/go-music",
+  "commit": "0f5364730d32f310354166aacb6ab1cb9e99eed0",
+  "language": "Go",
+  "stars": 11,
+  "pages": [
+   "react-app/public/index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "Dictor/web-annie",
+  "commit": "ebe2381e3bf1498687e5c0556d1df0d3e2f899aa",
+  "language": "Go",
+  "stars": 10,
+  "pages": [
+   "static/index.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "Isma1306/snek",
+  "commit": "61955e55f78f0bcf268c42b9dcd73c1b7c35157a",
+  "language": "Go",
+  "stars": 10,
+  "pages": [
+   "views/index.html",
+   "views/lobby.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "emarifer/gofiber-htmx-sessions",
+  "commit": "7812e608f3a2c6d4180fe38cf5d833196cad0b2e",
+  "language": "Go",
+  "stars": 10,
+  "pages": [
+   "views/base.layout.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "xyproto/mcbanner",
+  "commit": "323ba99525a7eeb34b6cfd08ef0bdd1626b324a6",
+  "language": "Go",
+  "stars": 10,
+  "pages": [
+   "cmd/mcweb/templates/comparison.tmpl",
+   "cmd/mcweb/templates/index.tmpl",
+   "cmd/mcweb/templates/random.tmpl"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "Darkness4/blog",
+  "commit": "76244e2ba71333e1c35aee878f893f2e06cc2d36",
+  "language": "Go",
+  "stars": 9,
+  "pages": [
+   "web/base.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "digininja/gin_tutorial",
+  "commit": "3b34607f5bfb037bc9ebc695918af76e34e12005",
+  "language": "Go",
+  "stars": 9,
+  "pages": [
+   "templates/header.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "emarifer/gofiber-realtime-chat-htmx",
+  "commit": "0ff5c20bfed1890a61464e10c34f8c77baacb606",
+  "language": "Go",
+  "stars": 9,
+  "pages": [
+   "web/views/layouts/main.tmpl"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "hrodrig/gghstats",
+  "commit": "0f3e19cd5f9c6d57c2ffbb71473447030e34c3eb",
+  "language": "Go",
+  "stars": 9,
+  "pages": [
+   "web/templates/layout.html"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "typ431127/getip",
+  "commit": "14585e8ee29a5a743a8bc390dbe5430ee2dce722",
+  "language": "Go",
+  "stars": 9,
+  "pages": [
+   "templates/index.tmpl"
+  ],
+  "set": "fourth"
+ },
+ {
+  "repo": "xojoc/typed",
+  "commit": "e7f5bef32ce4409777b814088d316bff09c6dbeb",
+  "language": "Go",
+  "stars": 9,
+  "pages": [
+   "form.html"
+  ],
+  "set": "fourth"
  }
 ]
