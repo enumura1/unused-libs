@@ -184,3 +184,27 @@ test('JSON.parse is not a use of a jQuery plugin called parse', async () => {
   const r = await run({ 'a.html': page(tag(`${CDN}jquery@3`, 'https://unpkg.com/parse'), '$("a").hide(); JSON.parse("1")') });
   expect(r.of('parse').verdict).toBe('review');
 });
+
+describe('scripts loaded in a way that cannot be followed', () => {
+  const app = { 'static/js/app.js': 'new Chart(document.body)' };
+  test.each(['{{.Assets}}/js/app.js', "{{asset \"js/app.js\"}}"])('%s', async (src) => {
+    const r = await run({ ...GO, ...app, 'a.html': page(tag(CHART) + `<script src='${src}'></script>`) });
+    expect(r.of('chart.js').verdict).toBe('used');
+  });
+  test('a computed name, with a use somewhere in the project', async () => {
+    const r = await run({ ...GO, ...app, 'a.html': page(tag(CHART, '{{.Script}}')) });
+    expect(r.of('chart.js').verdict).toBe('review');
+    expect(r.of('chart.js').reasons[0]).toContain('app.js mentions it');
+  });
+  test('a source that a bundler builds', async () => {
+    const r = await run({ 'a.html': page(tag(CHART, '/src/main.tsx')), 'src/main.tsx': 'const C = (window as any).Chart' });
+    expect(r.of('chart.js').verdict).toBe('review');
+  });
+  test('no use anywhere', async () => {
+    const r = await run({ ...GO, 'a.html': page(tag(CHART, '{{.Script}}')), 'static/js/app.js': 'go()' });
+    expect(r.of('chart.js').verdict).toBe('likely');
+  });
+  test('an unrelated script does not matter when the page is fully read', async () => {
+    expect((await run({ ...app, 'a.html': page(tag(CHART)) })).of('chart.js').verdict).toBe('unused');
+  });
+});
