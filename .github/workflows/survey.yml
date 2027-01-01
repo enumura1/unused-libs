@@ -17,14 +17,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2, 3, 4, 5, 6, 7, 8]
+        part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with: { node-version: 24, cache: npm }
       - run: npm ci
       - run: npm run build
-      - run: node survey/run.mjs "$RUNNER_TEMP/projects" ${{ matrix.part }}/8
+      - run: node survey/run.mjs "$RUNNER_TEMP/projects" ${{ matrix.part }}/16
       - run: node survey/summary.mjs survey-*.json | tee -a "$GITHUB_STEP_SUMMARY"
         if: always()
       - name: Full results
