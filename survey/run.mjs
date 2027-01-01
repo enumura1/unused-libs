@@ -49,7 +49,7 @@ const rows = [];
 
 for (const p of projects) {
   const dir = path.join(root, p.repo.replace('/', '__'));
-  const row = { repo: p.repo, language: p.language, commit: p.commit };
+  const row = { repo: p.repo, set: p.set, language: p.language, commit: p.commit };
   rows.push(row);
   try {
     if (!fs.existsSync(path.join(dir, '.git'))) {

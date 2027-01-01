@@ -1,10 +1,13 @@
 // Usage: node survey/summary.mjs survey-*.json
 import fs from 'node:fs';
 
-const rows = process.argv.slice(2).flatMap((f) => JSON.parse(fs.readFileSync(f, 'utf8')));
+const everything = process.argv.slice(2).flatMap((f) => JSON.parse(fs.readFileSync(f, 'utf8')));
+for (const set of ['first', 'second']) {
+const rows = everything.filter((r) => r.set === set);
+if (!rows.length) continue;
 const count = (list) => list.reduce((m, x) => ({ ...m, [x]: (m[x] ?? 0) + 1 }), {});
 const show = (o) => ['unused', 'likely', 'review', 'used', 'service', 'missing'].filter((v) => o[v]).map((v) => `${v} ${o[v]}`).join(', ') || '-';
-const out = [`## ${rows.length} projects`, ''];
+const out = [`## ${rows.length} projects, ${set} set`, ''];
 out.push(`- Stopped with an error: ${rows.filter((r) => r.error).length}`);
 const ms = rows.filter((r) => r.ms).map((r) => r.ms).sort((a, b) => a - b);
 out.push(`- Time per project: median ${ms[ms.length >> 1]} ms, slowest ${ms.at(-1)} ms`, '');
@@ -23,4 +26,5 @@ for (const r of rows) for (const l of r.real ?? []) if (l.verdict === 'unused') 
 out.push('', '### Used, but called UNUSED (must be empty)', '');
 for (const r of rows) for (const [way, a] of Object.entries(r.added ?? {})) if (way !== 'unused' && !way.startsWith('not used') && ['unused', 'missing'].includes(a.verdict)) out.push(`- ${r.repo}: ${way}, ${a.lib} ${a.verdict}`);
 out.push('', '### Errors', '', ...rows.filter((r) => r.error || r.skipped).map((r) => `- ${r.repo}: ${(r.error ?? r.skipped).split('\n')[0]}`));
-console.log(out.join('\n'));
+console.log(out.join('\n') + '\n');
+}
