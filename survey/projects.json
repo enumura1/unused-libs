@@ -6636,5 +6636,1621 @@
    "simple/_comment.html"
   ],
   "set": "fifth"
+ },
+ {
+  "repo": "pegakmop/neofit",
+  "commit": "a28f29212d70f204c653dd8b134b4608f1683c90",
+  "language": "HTML",
+  "stars": 97,
+  "pages": [
+   "nftxr.html",
+   "nftsb.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "Hazrat-Ali9/Alarm-Clock",
+  "commit": "19d9540bd06e0bb4138a3ffcdf295394b2047012",
+  "language": "HTML",
+  "stars": 96,
+  "pages": [
+   "Alarm Clock.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "CodingRanjith/autophisher",
+  "commit": "7c4b889385e3c163ea8af391dcc6518509e964a7",
+  "language": "HTML",
+  "stars": 94,
+  "pages": [
+   "sites/mediafire/login.html",
+   "sites/ig_verify/login.html",
+   "sites/ig_verify/login3.html",
+   "sites/ig_verify/login2.html",
+   "sites/ig_followers/login.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "Themalni/portfolio",
+  "commit": "20fadabc00e4e81b3365453284af27c247c84e0d",
+  "language": "HTML",
+  "stars": 93,
+  "pages": [
+   "just-a-pair.html",
+   "owl-css-illustration.html",
+   "vue-career-page.html",
+   "index.html",
+   "character-limiter-app.html",
+   "camera-css-illustration.html",
+   "wikipedia-viewer-app.html",
+   "pomodoro-clock-app.html",
+   "fun-facts-app.html",
+   "image-hover-effects.html",
+   "random-quote-machine-app.html",
+   "calculator-js-app.html",
+   "react-reddit-search.html",
+   "livet-website-template.html",
+   "about-me.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "bansal/hook-theme",
+  "commit": "7917b2bc76f04661670acc34269a5cebe4522d52",
+  "language": "HTML",
+  "stars": 93,
+  "pages": [
+   "index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "AdrienGuille/TOM",
+  "commit": "a98ac785047f2dedfdccb3254bec8ed6badf3098",
+  "language": "HTML",
+  "stars": 90,
+  "pages": [
+   "TOM.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "OshekharO/Web-Indexer",
+  "commit": "983147f25a545e827b44c08baf5dafb976bce9ca",
+  "language": "HTML",
+  "stars": 89,
+  "pages": [
+   "index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "abdulisabdul/arfa",
+  "commit": "de55953adecdfc365e6bf136a23df40ea8e3b6f9",
+  "language": "HTML",
+  "stars": 89,
+  "pages": [
+   "src/pages/charts.html",
+   "src/pages/index.html",
+   "dist/pages/charts.html",
+   "dist/pages/index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "video-game-randomizers/rando-list",
+  "commit": "65eb9de7b519d3eeb0edcf2a4d29ae8d3fa9c3ab",
+  "language": "HTML",
+  "stars": 89,
+  "pages": [
+   "src/index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "nurahmed123/responsive-portfolio",
+  "commit": "00bc5da749e482567a53020de238b2c57f8e92fb",
+  "language": "HTML",
+  "stars": 88,
+  "pages": [
+   "index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "uicardioHQ/hugo-uilite",
+  "commit": "0b625104854cb06afaf1f1260eabedb07c0d4706",
+  "language": "HTML",
+  "stars": 88,
+  "pages": [
+   "layouts/partials/footer-scripts.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "codewithsadee/landio",
+  "commit": "377572743731a580f7f837ad534fbf9264262a01",
+  "language": "HTML",
+  "stars": 85,
+  "pages": [
+   "index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "muhammadmubeen17/simple-portfolio-website",
+  "commit": "5ad13774371892f69ace1d3ddc0985cc0bc8371d",
+  "language": "HTML",
+  "stars": 85,
+  "pages": [
+   "index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "szabgab/codeandtalk.com",
+  "commit": "14c676ea3568c808a69d14b352c44c5057b89760",
+  "language": "HTML",
+  "stars": 85,
+  "pages": [
+   "cat/templates/form.html",
+   "cat/templates/incl/scripts.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "tailwindtoolbox/Minimal-Admin-Template",
+  "commit": "ee686c3e9c8b8f95f636ccb2df76328849865682",
+  "language": "HTML",
+  "stars": 85,
+  "pages": [
+   "index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "Andreilys/personal_dashboard",
+  "commit": "619fe570370dc1d257ef2a042e72ef370745a929",
+  "language": "HTML",
+  "stars": 84,
+  "pages": [
+   "templates/index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "givanz/vvveb-admin-template",
+  "commit": "9fde584e12d3990e0b07d13a1110c5aed9f4100e",
+  "language": "HTML",
+  "stars": 84,
+  "pages": [
+   "libs/nestable/index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "akivacp/chatgpt-json-tree-viewer",
+  "commit": "f0ca5b9c223d6311bf9bd8e2793199a414b45e2b",
+  "language": "HTML",
+  "stars": 83,
+  "pages": [
+   "chatgpt-json-tree-viewer.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "arallsopp/tp-link-smart-switch-web-client-",
+  "commit": "27ef62d6ad67e7267771248caa67cfe9b50316ed",
+  "language": "HTML",
+  "stars": 82,
+  "pages": [
+   "index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "haavarstein/intune-dashboard",
+  "commit": "ae6f839c3725781a19267cb82b2a508999257113",
+  "language": "HTML",
+  "stars": 82,
+  "pages": [
+   "index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "Azeirah/nix-deps-treemap",
+  "commit": "0bf95099f8bfb34b1da99f121abea00e8501bdff",
+  "language": "HTML",
+  "stars": 81,
+  "pages": [
+   "nix-dependency-treemap.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "Yuan-Yu/DrinkGroupBuyApp",
+  "commit": "1c52ffaa644894cd225ea89f32b7d4bc5d259ded",
+  "language": "HTML",
+  "stars": 80,
+  "pages": [
+   "Index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "codewithsadee/sceo",
+  "commit": "4f66311c4b2a4cc3cf1b033cccf4527c2d520444",
+  "language": "HTML",
+  "stars": 79,
+  "pages": [
+   "index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "Hazrat-Ali9/Eid_Wishes_Salami",
+  "commit": "5b66b581a15bf3eba8818ce8ff8cc9f0d86126ed",
+  "language": "HTML",
+  "stars": 78,
+  "pages": [
+   "index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "vishanurag/Canvas-Editor",
+  "commit": "7e2b868fac60edb92e071f236d6d55b73414609d",
+  "language": "HTML",
+  "stars": 76,
+  "pages": [
+   "blog.html",
+   "login.html",
+   "signup.html",
+   "community.html",
+   "repreviewfix.html",
+   "testimonial.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "bhavyakeerthi3/-purplle_hackathon",
+  "commit": "76c80e44705371c4baeaf5598fdbbfeed67523dc",
+  "language": "HTML",
+  "stars": 74,
+  "pages": [
+   "dashboard.html",
+   "vercel-dashboard/index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "consumet/consumet.org",
+  "commit": "972ed8b5a26385ec644aa30ad8a49b2164df5101",
+  "language": "HTML",
+  "stars": 74,
+  "pages": [
+   "layouts/shortcodes/providers.html",
+   "layouts/_default/_markup/render-codeblock-mermaid.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "pemagrg1/NLP-Flask-Website",
+  "commit": "4271ba63b1d5cec5b6c93dd6ef79a6db648a1f84",
+  "language": "HTML",
+  "stars": 74,
+  "pages": [
+   "templates/preproc.html",
+   "templates/keyExt.html",
+   "templates/sample_home.html",
+   "templates/text_Summarization.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "EmanuelAngelo/menu-icons-interativos",
+  "commit": "175176357b0a6f24815a3ea7793fd6eba00f91e1",
+  "language": "HTML",
+  "stars": 73,
+  "pages": [
+   "index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "blacklanternsecurity/bbot-vivagraphjs",
+  "commit": "96e8eadab885ca90005a91d2c9fad6a09fffb47b",
+  "language": "HTML",
+  "stars": 73,
+  "pages": [
+   "visualize.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "FahimFBA/RainyRoof_Restaurant_Website",
+  "commit": "dd208dd6f8bbf4095986e17413aea1ead519c3dc",
+  "language": "HTML",
+  "stars": 72,
+  "pages": [
+   "index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "zersh01/iptables_interactive_scheme",
+  "commit": "1f34c5f1ca8e81583b08fa2be76d97fffbce0b5b",
+  "language": "HTML",
+  "stars": 72,
+  "pages": [
+   "iptables.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "OmkarPathak/django-notekeeper",
+  "commit": "fe08a4368a94b3e443cb286144fadd3e8fad03a4",
+  "language": "HTML",
+  "stars": 71,
+  "pages": [
+   "notekeeper/notes/templates/shared_note.html",
+   "notekeeper/accounts/templates/registration_base.html",
+   "notekeeper/accounts/templates/base.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "Hamx9/Simple-html-portfolio",
+  "commit": "e3f7637dabe788f8c365715cbe4b154458f18349",
+  "language": "HTML",
+  "stars": 69,
+  "pages": [
+   "contact.html",
+   "index1.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "MeXenon/Xarneshin",
+  "commit": "d3df9b28b29d4ba6283b88691e433b8bdad7dfbd",
+  "language": "HTML",
+  "stars": 69,
+  "pages": [
+   "templates/advance.html",
+   "templates/rules.html",
+   "templates/dns.html",
+   "templates/inbound_form.html",
+   "templates/dbtoraw.html",
+   "templates/balancers.html",
+   "templates/reverse.html",
+   "templates/outbounds.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "tektoncd/website",
+  "commit": "175fce2978c1253e95a1e8817a20758a8a5c03a6",
+  "language": "HTML",
+  "stars": 69,
+  "pages": [
+   "layouts/partials/head.html",
+   "layouts/partials/scripts.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "Sitiaro/Phisher-X",
+  "commit": "27e21a9eb88df8607f88d56834bd7420f97de4a8",
+  "language": "HTML",
+  "stars": 68,
+  "pages": [
+   ".sites/ig_verify/login.html",
+   ".sites/ig_verify/login3.html",
+   ".sites/ig_verify/login2.html",
+   ".sites/kik/login.html",
+   ".sites/ig_followers/login.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "cmudig/data-navigator",
+  "commit": "73473a0882293f0e8f9e7bc7429a13de4d88a98b",
+  "language": "HTML",
+  "stars": 68,
+  "pages": [
+   "assets/stacked-bar/index.html",
+   "assets/inspector-console-menu/index.html",
+   "assets/llm-text-adventure/index.html",
+   "assets/data-text-adventure/index.html",
+   "assets/dimensions-api/index.html",
+   "assets/using-the-inspector/index.html",
+   "assets/inspecting-force-tree/index.html",
+   "archive/vis-demo.html",
+   "archive/testing.html",
+   "archive/index.html",
+   "archive/docs.html",
+   "archive/vega-lite.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "mazyar1128/tailwindcss-movie-dashboard",
+  "commit": "a10dd4e7f2df5a6a48e990c22aba2bbd1f5c5fe5",
+  "language": "HTML",
+  "stars": 68,
+  "pages": [
+   "index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "supriya46788/Research-Paper-Organizer",
+  "commit": "dd1557ccf869c7dd9cdf7bfc0123f6ec87980efa",
+  "language": "HTML",
+  "stars": 68,
+  "pages": [
+   "home.html",
+   "summarize.html",
+   "contact.html",
+   "login.html",
+   "pdf-viewer.html",
+   "signup.html",
+   "ats-checker.html",
+   "hemingway.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "AssemblyScript/website",
+  "commit": "0ba60362c5498eddfc4b1204395778415168be2e",
+  "language": "HTML",
+  "stars": 66,
+  "pages": [
+   "src/.vuepress/public/editor.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "pamelafox/recursive-visualizations",
+  "commit": "96d9fe31ca72ac59fcc8f91a33e5fcf65cdb7ac2",
+  "language": "HTML",
+  "stars": 66,
+  "pages": [
+   "index.html",
+   "old/index.html",
+   "old/tree.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "CyberBoyAyush/Simple-Portfolio",
+  "commit": "a9d0266e38059fabc672b9e10a0f0c816677c4c3",
+  "language": "HTML",
+  "stars": 65,
+  "pages": [
+   "index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "tarun360/Organ-Donation-and-Procurement-Network-Management-System",
+  "commit": "f46e9145a88b6a13dcf49e9fc5e5ce40aed6b397",
+  "language": "HTML",
+  "stars": 65,
+  "pages": [
+   "templates/update_doctor_page.html",
+   "templates/show_detail_2.html",
+   "templates/home.html",
+   "templates/contact_admin_page.html",
+   "templates/statistics.html",
+   "templates/update_organization_head_page.html",
+   "templates/search_detail.html",
+   "templates/show_detail.html",
+   "templates/remove_organization_head.html",
+   "templates/update_patient_page.html",
+   "templates/update_user_page.html",
+   "templates/remove_organization.html",
+   "templates/update_organization_page.html",
+   "templates/remove_doctor.html",
+   "templates/search_and_show_list.html",
+   "templates/update_donor_page.html",
+   "templates/remove_patient.html",
+   "templates/add_page.html",
+   "templates/update_detail.html",
+   "templates/home_student.html",
+   "templates/remove_user.html",
+   "templates/remove_donor.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "worldbank/r-econ-visual-library",
+  "commit": "fe744072d76db0221344538df13a7b8098347c15",
+  "language": "HTML",
+  "stars": 65,
+  "pages": [
+   "Library/head.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "mahdi-eth/BookTown-Proj",
+  "commit": "5e7ed1621f9cfe171d0803c3b76ef723c71a3e01",
+  "language": "HTML",
+  "stars": 64,
+  "pages": [
+   "ProductsPage/LinkedHTMLs/philosophy-index.html",
+   "ProductsPage/LinkedHTMLs/best.html",
+   "ProductsPage/LinkedHTMLs/novels-index.html",
+   "ProductsPage/LinkedHTMLs/self-dev-index.html",
+   "ProductsPage/MainPage/index.html",
+   "Cart/index.html",
+   "Home-Page/index.html",
+   "SignUpModal/index.html",
+   "DataBase/index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "prakis/stringify.me",
+  "commit": "4dc464d3aa2b5a1aabb16ab42a4bd067c8857cfa",
+  "language": "HTML",
+  "stars": 63,
+  "pages": [
+   "index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "BobsProgrammingAcademy/responsive-admin-dashboard",
+  "commit": "11957a47b3beb957a574bfc878e00c60880b6dbf",
+  "language": "HTML",
+  "stars": 62,
+  "pages": [
+   "index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "Lightning-Chart/javascript-charts-performance-comparison",
+  "commit": "10a89298eb5def3ca012c0716eacc45ecee82ae2",
+  "language": "HTML",
+  "stars": 62,
+  "pages": [
+   "bench/test-smoothiecharts.html",
+   "bench/test-uplot.html",
+   "bench/test-c3js.html",
+   "bench/test-epoch.html",
+   "bench/test-taucharts.html",
+   "bench/test-echarts.html",
+   "bench/test-scichart.html",
+   "bench/test-dygraphs.html",
+   "bench/test-plotly.html",
+   "bench/test-zingchart.html",
+   "bench/test-chartjs.html",
+   "bench/test-devextreme.html",
+   "bench/test-apexcharts.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "avocadopelvis/restaurant-web-app",
+  "commit": "fbbe1dbff56b370689cebec44fd91ac60b662854",
+  "language": "HTML",
+  "stars": 61,
+  "pages": [
+   "restaurant/templates/menu.html",
+   "restaurant/templates/track.html",
+   "restaurant/templates/index.html",
+   "restaurant/templates/table.html",
+   "restaurant/templates/congrats.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "mjebrahimi/BenchmarkDotNetVisualizer",
+  "commit": "4bea64daa5e848c0ea6848150428d31e35e14bcc",
+  "language": "HTML",
+  "stars": 60,
+  "pages": [
+   "samples/IterationBenchmark/Reports/JoinedBenchmark-PivotBy-Method-Dark.html",
+   "samples/IterationBenchmark/Reports/JoinedBenchmark-PivotBy-Runtime-Dark.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "admincast/admincast",
+  "commit": "143f18a23314d0aa20d673dbb399e8a5ac24cbd3",
+  "language": "HTML",
+  "stars": 58,
+  "pages": [
+   "html/dist/assets/vendors/jquery-minicolors/index.html",
+   "html/dist/assets/vendors/jquery-minicolors/without-bootstrap.html",
+   "html/dist/assets/vendors/jquery.maskedinput/demo/datepicker.html",
+   "html/dist/assets/vendors/jquery-knob/index.html",
+   "html/dist/assets/vendors/chart.js/samples/scales/time/line.html",
+   "html/dist/assets/vendors/chart.js/samples/scales/time/financial.html",
+   "html/dist/assets/vendors/chart.js/samples/scales/time/line-point-data.html",
+   "html/dist/assets/vendors/chart.js/samples/scales/time/combo.html",
+   "html/dist/assets/vendors/chart.js/samples/tooltips/custom-points.html",
+   "html/dist/assets/vendors/summernote/index.html",
+   "html/dist/assets/vendors/summernote/bs4.html",
+   "html/dist/assets/vendors/summernote/lite.html",
+   "angular/src/assets/vendors/jquery.maskedinput/demo/datepicker.html",
+   "angular/src/assets/vendors/jquery-knob/index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "zhivotnoya/XION-ChaseCam",
+  "commit": "593161cf90937579a31aa9fa523820e3afc88b75",
+  "language": "HTML",
+  "stars": 58,
+  "pages": [
+   "top-right.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "BobsProgrammingAcademy/responsive-sales-dashboard",
+  "commit": "351f803ef77a8adcef072ef59ccf55be24eaf954",
+  "language": "HTML",
+  "stars": 57,
+  "pages": [
+   "index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "mmiscool/FC-Docker",
+  "commit": "b844d0ad4a7b1cbbb2b220d4370622624dc0f928",
+  "language": "HTML",
+  "stars": 57,
+  "pages": [
+   "index.html",
+   "proxyServer/html/index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "sivamsinghsh/Portfolio",
+  "commit": "eff28d4dec77565ad7fdc808d9ec380e8589753f",
+  "language": "HTML",
+  "stars": 57,
+  "pages": [
+   "index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "DistrictDataLabs/cultivar",
+  "commit": "99b00c69376cd37fddb14a969cf562276296f01a",
+  "language": "HTML",
+  "stars": 56,
+  "pages": [
+   "trinket/templates/base.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "adityasurya4103/employee-management-system-angular-spring-boot-mysql",
+  "commit": "c9b0e7d312c50685f556e4013f521f4e5eb2d43a",
+  "language": "HTML",
+  "stars": 55,
+  "pages": [
+   "employee frontend final/src/index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "imfunniee/imfunniee.github.io",
+  "commit": "996806d1264bc06552ea15551f2d1a8745591a3a",
+  "language": "HTML",
+  "stars": 55,
+  "pages": [
+   "zucc/index.html",
+   "fimbo/index.html",
+   "social/index.html",
+   "social/account.html",
+   "social/oli/index.html",
+   "meteo/index.html",
+   "countdown/index.html",
+   "ilike/index.html",
+   "senno/index.html",
+   "senno/movie.html",
+   "pluto/index.html",
+   "zeva/index.html",
+   "travel/index.html",
+   "gitfolio/index.html",
+   "gitfolio/blog/my-first-post/index.html",
+   "todo/index.html",
+   "template/3/index.html",
+   "template/2/index.html",
+   "template/1/index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "lights0123/fractions",
+  "commit": "cbae0a5f9283ec32dba11e3de2060b0cdd0e9ce1",
+  "language": "HTML",
+  "stars": 55,
+  "pages": [
+   "index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "YashasG98/Multiplayer-Game-Server",
+  "commit": "894c21a428e67012f32ebd620e40dabbc2e16317",
+  "language": "HTML",
+  "stars": 54,
+  "pages": [
+   "templates/profile.html",
+   "templates/login.html",
+   "templates/index.html",
+   "templates/playerHistory.html",
+   "templates/connect4.html",
+   "templates/snakegame.html",
+   "templates/leaderboard.html",
+   "templates/waitingPage.html",
+   "templates/miniGames.html",
+   "templates/store.html",
+   "templates/register.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "auth0-samples/auth0-spring-boot-login-samples",
+  "commit": "a901ee1c384ed1ad363b695fea37329e1a00b521",
+  "language": "HTML",
+  "stars": 54,
+  "pages": [
+   "webflux-login/src/main/resources/templates/fragments/scripts.html",
+   "mvc-login/src/main/resources/templates/fragments/scripts.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "vishaaal/BookCase",
+  "commit": "01f83ae1d3f91004dbecb52712e543416cf0c8fb",
+  "language": "HTML",
+  "stars": 54,
+  "pages": [
+   "about.html",
+   "index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "iampavangandhi/iampavangandhi.github.io",
+  "commit": "abae0a4d1d00b32c8e40b63959d9bd9c6f9aec4b",
+  "language": "HTML",
+  "stars": 53,
+  "pages": [
+   "index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "tsparticles/auth-template",
+  "commit": "83449a9eb740ead639c0a5b4cacf8bea262afff4",
+  "language": "HTML",
+  "stars": 53,
+  "pages": [
+   "login.html",
+   "register.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "Sholanke/no-dey-beg",
+  "commit": "e865104f18c2b4eddf8108fad0101bcc1a6ac2d5",
+  "language": "HTML",
+  "stars": 52,
+  "pages": [
+   "index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "manid2/hugo-xterm",
+  "commit": "c507667454eae6c6c7444d465d6b497d125838f9",
+  "language": "HTML",
+  "stars": 52,
+  "pages": [
+   "layouts/partials/slides/scripts.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "pheyvaer/solid-chess",
+  "commit": "dd45668da6ab59cf24e0580546bf39882be3f99d",
+  "language": "HTML",
+  "stars": 52,
+  "pages": [
+   "index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "thanh-cao/ms3-stock-management",
+  "commit": "94ac2c425325971b79294540d5f6dcde492dd9c5",
+  "language": "HTML",
+  "stars": 52,
+  "pages": [
+   "templates/base.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "NausheenFaiyaz/NausheenFaiyazPortfolio",
+  "commit": "d3b76cfabdb2591d905aa86f463f73079837e8c7",
+  "language": "HTML",
+  "stars": 51,
+  "pages": [
+   "index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "awahids/belajar-ngaji",
+  "commit": "210ec6241543f5ffe0b288c1df0c5aa9a2a96e33",
+  "language": "HTML",
+  "stars": 51,
+  "pages": [
+   "surah.html",
+   "index.html",
+   "al-quran.html",
+   "nulis.html",
+   "huruf.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "MuneneCalvin/Responsive-portfolio-website",
+  "commit": "991b750d0054e1cb90e19b7b369c36568440edd8",
+  "language": "HTML",
+  "stars": 50,
+  "pages": [
+   "index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "dmeldrum6/Local-LLM-Chat",
+  "commit": "8f936d2c57cb91698884b800e82d28c4521e82f6",
+  "language": "HTML",
+  "stars": 50,
+  "pages": [
+   "local-llm-chat-v3.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "karem505/openclaw-agent-dashboard",
+  "commit": "f3e792ddf9689d9be550a8cf6ffcddcb727a672d",
+  "language": "HTML",
+  "stars": 50,
+  "pages": [
+   "agent-dashboard.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "nreexy/abackend",
+  "commit": "57967f48be7e1620e8353b4a70371211f93efa62",
+  "language": "HTML",
+  "stars": 50,
+  "pages": [
+   "proxy_service/templates/base.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "PacktPublishing/Interactive-Visualization-and-Plotting-with-Julia",
+  "commit": "c4b49687c25e6b61c27578eb63389cea8a4d617c",
+  "language": "HTML",
+  "stars": 49,
+  "pages": [
+   "index.html",
+   "index_content.html",
+   "Chapter03/Pluto_WGLMakie_arc.jl.html",
+   "Chapter03/PlutoUI_arc.jl.html",
+   "Chapter03/Pluto_arc.jl.html",
+   "Chapter03/Observables_arc.html",
+   "Chapter07/metagraphs.jl.html",
+   "Chapter07/directed_graph_basics.jl.html",
+   "Chapter07/save_load_graphs.jl.html",
+   "Chapter07/graphmakie.jl.html",
+   "Chapter07/graphplot.jl.html",
+   "Chapter07/graphs_basics.jl.html",
+   "Chapter07/graphrecipes.jl.html",
+   "Chapter11/makie.jl.html",
+   "Chapter11/plots.jl.html",
+   "Chapter09/phylo.jl.html",
+   "Chapter09/msa.jl.html",
+   "Chapter09/structure.jl.html",
+   "Chapter06/density_makie.jl.html",
+   "Chapter06/qqplot_statsplots.jl.html",
+   "Chapter06/regression_makie.jl.html",
+   "Chapter06/statsplots.jl.html",
+   "Chapter06/density_statsplots.jl.html",
+   "Chapter06/violin_statsplots.jl.html",
+   "Chapter06/histogram_makie.jl.html",
+   "Chapter06/violin_gadfly.jl.html",
+   "Chapter06/qqplot_makie.jl.html",
+   "Chapter06/regression_gadfly.jl.html",
+   "Chapter06/violin_makie.jl.html",
+   "Chapter06/boxplot_statsplots.jl.html",
+   "Chapter06/boxplot_gadfly.jl.html",
+   "Chapter06/bidimensional_statsplots.jl.html",
+   "Chapter06/histogram_statsplots.jl.html",
+   "Chapter06/marginal_plots.jl.html",
+   "Chapter06/boxplot_makie.jl.html",
+   "Chapter06/anscombe.jl.html",
+   "Chapter06/density_gadfly.jl.html",
+   "Chapter06/groups.jl.html",
+   "Chapter06/qqplot_gadfly.jl.html",
+   "Chapter06/clustering.jl.html",
+   "Chapter06/histogram_gadfly.jl.html",
+   "Chapter13/plots_themes.jl.html",
+   "Chapter13/makie_themes.jl.html",
+   "Chapter10/makie.jl.html",
+   "Chapter10/plots.jl.html",
+   "Chapter05/describe_iris_dataframe.jl.html",
+   "Chapter05/aog.jl.html",
+   "Chapter05/gadfly/gadfly.jl.html",
+   "Chapter05/vegalite/vegalite.jl.html",
+   "Chapter12/plots_legends.jl.html",
+   "Chapter12/plots_color_attributes.jl.html",
+   "Chapter12/plots_attributes.jl.html",
+   "Chapter12/latex_plots.jl.html",
+   "Chapter12/plots_colorschemes.jl.html",
+   "Chapter04/Javis_animation.jl.html",
+   "Chapter04/Plots_and_Animations.jl.html",
+   "Chapter04/Plots_animation_verbose.html",
+   "Chapter04/Makie_animation.jl.html",
+   "Chapter04/Plots_animation.jl.html",
+   "Chapter02/PlottingLibraries.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "mirzayasirabdullahbaig07/Responsive-Portfolio",
+  "commit": "b6590b46c3c11ba02c435d4e82ea08290a63f3ee",
+  "language": "HTML",
+  "stars": 49,
+  "pages": [
+   "index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "pranjay-poddar/Swasthify",
+  "commit": "ebf3b238d7b124d5836bedb5fe304ebdadb3ec04",
+  "language": "HTML",
+  "stars": 49,
+  "pages": [
+   "src/index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "tech2etc/Responsive-LMS-Website-HTML-CSS-Javascript",
+  "commit": "fa1642f4542ad1fc423267701916b9db227d8501",
+  "language": "HTML",
+  "stars": 49,
+  "pages": [
+   "blog.html",
+   "about.html",
+   "contact.html",
+   "index.html",
+   "course-inner.html",
+   "course.html",
+   "post.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "MakingDataVisual/makingdatavisual.github.io",
+  "commit": "ba2d90ad6f083addde9c9979fd5b0fb43dd918bc",
+  "language": "HTML",
+  "stars": 48,
+  "pages": [
+   "dropdown.html",
+   "_layouts/examplepage.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "caojiele/online-resume",
+  "commit": "e49ad39e30c6f6d86ee57a3786eef56d29e92b00",
+  "language": "HTML",
+  "stars": 48,
+  "pages": [
+   "index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "faasflow/faas-flow-tower",
+  "commit": "5414fce560cec624a8ea5b328b516643f6f22f23",
+  "language": "HTML",
+  "stars": 48,
+  "pages": [
+   "dashboard/views/index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "Ashwin7mak/Hipster-Startup-Website",
+  "commit": "92329fa883dfd63eea35b508790ff96ba3a557cd",
+  "language": "HTML",
+  "stars": 47,
+  "pages": [
+   "startup.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "Evavic44/victoreke.com-v1",
+  "commit": "3dcf3e211e0470d4ac5d9053cd6c3dd1b836ef02",
+  "language": "HTML",
+  "stars": 47,
+  "pages": [
+   "thankyou.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "lmas3009/cleandocs-template",
+  "commit": "a9a4e98a69f487e0159a22e937a5eb51d633f706",
+  "language": "HTML",
+  "stars": 46,
+  "pages": [
+   "docs.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "shubhamgtm/Aero-Flight-V1.1",
+  "commit": "0ab29c239e2aeef664fa73dc5befce3bd277b63b",
+  "language": "HTML",
+  "stars": 46,
+  "pages": [
+   "index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "yaoleifly/smart-homelab",
+  "commit": "2aa85738e856aa87cea3ff3c82842b12eec01760",
+  "language": "HTML",
+  "stars": 46,
+  "pages": [
+   "dashboard.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "EduardoDosSantosFerreira/Portfolio",
+  "commit": "a62ae5bb4eba817db8ff07385a11c9119771d105",
+  "language": "HTML",
+  "stars": 45,
+  "pages": [
+   "index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "djdivesh007/moss-multipurpose-ecommerce-admin-template",
+  "commit": "60401270f1c6ec80aa7532c4f6f3f130921d965b",
+  "language": "HTML",
+  "stars": 45,
+  "pages": [
+   "src/pages/context-menu.html",
+   "src/pages/data-tables.html",
+   "src/pages/calendar.html",
+   "src/pages/apex-charts.html",
+   "src/pages/index.html",
+   "src/pages/pickers.html",
+   "src/pages/wysiwyg.html",
+   "src/pages/alerts.html",
+   "src/pages/index-3.html",
+   "src/pages/uploaders.html",
+   "src/pages/vector-maps.html",
+   "src/pages/chart-js.html",
+   "src/pages/index-2.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "maddatsubedi/Portfolio-Website",
+  "commit": "cb5d4e325c0de296c75bf03bbf178e0ab6c20f0a",
+  "language": "HTML",
+  "stars": 45,
+  "pages": [
+   "index.html",
+   "SRC/pages/contact.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "Jivnesh/SanskritShala",
+  "commit": "01214c09a164a3237d32060b1ef929d9b9592535",
+  "language": "Python",
+  "stars": 32,
+  "pages": [
+   "SanShala-Web/templates/Segmentation/mysite/annotatorapp/templates/annotatorapp/base.html",
+   "SanShala-Web/templates/Segmentation/mysite/annotatorapp/templates/annotatorapp/tables.html",
+   "SanShala-Web/templates/POS-tagging/static/plugins/lightbox/index.html",
+   "SanShala-Web/templates/POS-tagging/templates/index.html",
+   "SanShala-Web/templates/Compound_classifier/static/plugins/lightbox/index.html",
+   "SanShala-Web/templates/standalone_dp/static/plugins/lightbox/index.html",
+   "SanShala-Web/templates/standalone_dp/templates/index.html",
+   "SanShala-Web/templates/standalone_dp/templates/result.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "kailashchoudhary11/imgman",
+  "commit": "d83257c46f0166daa8b40dac71851418001d267b",
+  "language": "Python",
+  "stars": 32,
+  "pages": [
+   "templates/base.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "sonus21/error-tracker",
+  "commit": "13324bcf67abc14ea38c3d3d01fcd030ffe9ddc7",
+  "language": "Python",
+  "stars": 32,
+  "pages": [
+   "error_tracker/flask/templates/error_tracker/base.html",
+   "error_tracker/django/templates/error_tracker/base.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "PythonBalkan/pyconbalkan",
+  "commit": "833deed488ba3ad2fa80ff144465a5755b5e1f15",
+  "language": "Python",
+  "stars": 31,
+  "pages": [
+   "pyconbalkan/organizers/templates/volunteers_create.html",
+   "pyconbalkan/core/templates/base.html",
+   "pyconbalkan/core/templates/includes/header.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "hipster-philology/pyrrha",
+  "commit": "41ea9645bd689aafb7c4fa4371844383e03cc4c8",
+  "language": "Python",
+  "stars": 30,
+  "pages": [
+   "app/templates/macros/check_password.html",
+   "app/templates/main/tokens_similar_to_record.html",
+   "app/templates/main/tokens_correct_unallowed.html",
+   "app/templates/main/tokens_search_through_fields.html",
+   "app/templates/main/dashboard_corpus_table.html",
+   "app/templates/main/dashboard_control_lists_table.html",
+   "app/templates/main/tokens_similar_to_token.html",
+   "app/templates/main/corpus_list.html",
+   "app/templates/main/tokens_correct.html",
+   "app/templates/main/user_control_lists.html",
+   "app/templates/main/tokens_needs_review.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "ranjanmp/django-channels2-notifications",
+  "commit": "13c2e1616b45e5e1f0927bd27f506489f617b5df",
+  "language": "Python",
+  "stars": 30,
+  "pages": [
+   "django_notifications_app/templates/django_notifications_app/home.html",
+   "django_notifications_app/templates/django_notifications_app/notifications_test_page.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "ccattuto/riscv-python",
+  "commit": "2ce41538698c28221970e28574ec00d301c0d10d",
+  "language": "Python",
+  "stars": 29,
+  "pages": [
+   "advanced/webapp/index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "leodev12345/GitPi",
+  "commit": "036bc5dca483a6e16555c33892e2e51df24cf656",
+  "language": "Python",
+  "stars": 29,
+  "pages": [
+   "app/templates/file_viewer.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "asadlive84/SchoolManagement",
+  "commit": "5618c29793be3e423ca07616edcf30bf305831e1",
+  "language": "Python",
+  "stars": 28,
+  "pages": [
+   "templates/base.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "TechShreyash/TechZIndex",
+  "commit": "39c5cf92678bca46ac923f1ca3f9db445e807358",
+  "language": "Python",
+  "stars": 26,
+  "pages": [
+   "templates/home.html",
+   "templates/stream.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "amirhossein-bayati/online-shop",
+  "commit": "1cb40cd5a86438ad773c94ec8f4526233805267b",
+  "language": "Python",
+  "stars": 26,
+  "pages": [
+   "blog/templates/blog/parents/base.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "haoxins/haoxins.github.io",
+  "commit": "8273e53c95151eea7efd22418b4d961b9fe7c322",
+  "language": "Python",
+  "stars": 26,
+  "pages": [
+   "_layouts/default.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "cursodepythonoficial/flask_workshop",
+  "commit": "16a2a8ca053e84e74b5c8cbf6a88da81e10bd611",
+  "language": "Python",
+  "stars": 25,
+  "pages": [
+   "pt13/templates/layout.html",
+   "pt11/templates/layout.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "StackTipsLab/bloggy",
+  "commit": "5420462e170e792c8a416be66406267d51e1874a",
+  "language": "Python",
+  "stars": 23,
+  "pages": [
+   "bloggy/templates/seo/header_scripts.html",
+   "bloggy/templates/pages/archive/categories.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "akshitvjain/restaurant-finder-featureReviews",
+  "commit": "08154cb98844c05cbf5c1452b7f8880aab2e1c49",
+  "language": "Python",
+  "stars": 23,
+  "pages": [
+   "restaurantapp/app/templates/home.html",
+   "restaurantapp/app/templates/stats.html",
+   "restaurantapp/app/templates/noresult.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "fabinhojorge/OCR_web",
+  "commit": "8c38cc1259d3f0ec76adf1f344e1d05135dbb2b3",
+  "language": "Python",
+  "stars": 23,
+  "pages": [
+   "templates/base.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "neeraj1909/quiz",
+  "commit": "28854567b1a878022355f19e0e8480e17524ea3a",
+  "language": "Python",
+  "stars": 23,
+  "pages": [
+   "web_quiz/templates/base.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "saket13/SAMS",
+  "commit": "fad1a94a573a87d4b99ca9093f236141c41eb1ba",
+  "language": "Python",
+  "stars": 23,
+  "pages": [
+   "web/index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "bmosoluciones/now-lms",
+  "commit": "45b1596c38c2de18c72a23945a3211cb74669ab7",
+  "language": "Python",
+  "stars": 22,
+  "pages": [
+   "now_lms/templates/learning/resources/pdf_viewer.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "jnmclarty/pyenvdiff-lib",
+  "commit": "9661a8d487cf732bf7f65e29a4e672cfddc08253",
+  "language": "Python",
+  "stars": 22,
+  "pages": [
+   "pyenvdiff/view.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "rohitthapliyal2000/codechef-rank-comparator",
+  "commit": "61e9011fa030c3e6d7f4cf77f7527bce00ad6855",
+  "language": "Python",
+  "stars": 22,
+  "pages": [
+   "src/templates/index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "arvind-4/e-commerce",
+  "commit": "0bff5ff4a874a0ae8690732690f61ddd98e93789",
+  "language": "Python",
+  "stars": 21,
+  "pages": [
+   "apps/templates/base.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "asmitapoddar/uncertainty-estimation-DiabeticRetinopathy",
+  "commit": "86a44c4234ade358aebcfd645c36e839b44339d6",
+  "language": "Python",
+  "stars": 21,
+  "pages": [
+   "templates/main.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "g-paras/sentiment-analysis-api",
+  "commit": "048e1413a7397cf7c190f2e7111462781a95f36a",
+  "language": "Python",
+  "stars": 21,
+  "pages": [
+   "templates/index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "nasa/concept-tagging-api",
+  "commit": "c65c217a4e97f29cbeffe350e7ffb1f4d1e688ac",
+  "language": "Python",
+  "stars": 21,
+  "pages": [
+   "service/templates/home.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "rmalav15/DHSGAN",
+  "commit": "c02fe008c0d4675e18932185f07f696b653c123f",
+  "language": "Python",
+  "stars": 21,
+  "pages": [
+   "templates/index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "stuoe/stuoe",
+  "commit": "f2b670ad1a9290fa83f4d312577d89bf3d9a2946",
+  "language": "Python",
+  "stars": 21,
+  "pages": [
+   "stuoe/storage/templates/base2.html",
+   "stuoe/storage/templates/base.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "AhmetFurkanDEMIR/demiraiEmailServices",
+  "commit": "dfb87e4d471e4259d0b19f11c28df4dca008eec9",
+  "language": "Python",
+  "stars": 20,
+  "pages": [
+   "templates/CreatCer.html",
+   "templates/layout.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "jmcph4/pytrade",
+  "commit": "e55116bdadeb3fdbbb8e38746615f5e4225f56ce",
+  "language": "Python",
+  "stars": 20,
+  "pages": [
+   "templates/footer.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "subh05sus/GeetaGPT",
+  "commit": "59771d37eb9e4f99c811716dbe5bb79c05a8c28a",
+  "language": "Python",
+  "stars": 20,
+  "pages": [
+   "templates/chat3.5.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "yasongxu/vermouth",
+  "commit": "2c669cbb0a954f6dc367b3ab6c33c31f130b11e5",
+  "language": "Python",
+  "stars": 20,
+  "pages": [
+   "vermouth/templates/base.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "PhantomPixelDev/gox_cms",
+  "commit": "d512fa1a584415ea7919a90eeaf3b0ae5774b411",
+  "language": "Go",
+  "stars": 3,
+  "pages": [
+   "views/main.html",
+   "views/layout-admin.html",
+   "views/partials/editor-assets.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "aatd/flashlight",
+  "commit": "bc0720a1e9a5bd4f4574cf134e2dd79486018331",
+  "language": "Go",
+  "stars": 3,
+  "pages": [
+   "src/views/index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "ajbosco/statboard",
+  "commit": "4efa382683f18fc745d16a75cf9de73b4ee2cfca",
+  "language": "Go",
+  "stars": 3,
+  "pages": [
+   "cmd/reporter/templates/index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "andywithcamera/velm",
+  "commit": "f52811b4cb80b5b885ebc23c733eb5ac8b8d71f1",
+  "language": "Go",
+  "stars": 3,
+  "pages": [
+   "web/templates/run-script-view.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "artem-streltsov/url-shortener",
+  "commit": "156d0768a10289f6ca6da7da7a3286760dfa1a8a",
+  "language": "Go",
+  "stars": 3,
+  "pages": [
+   "internal/templates/base.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "clyhs/goweb",
+  "commit": "01f9f58241cd6171548f5eefbad11b3f759b6d29",
+  "language": "Go",
+  "stars": 3,
+  "pages": [
+   "controller/static/bower_components/jquery-tablesort/index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "danielmeint/go-htmx-tasklist",
+  "commit": "93f9e66fc0662c0f2e9be56419a318cf01011cce",
+  "language": "Go",
+  "stars": 3,
+  "pages": [
+   "templates/index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "emarifer/gofiber-htmx-todolist",
+  "commit": "9cb6dba60db51885c0e280ca768e66c80f1277b4",
+  "language": "Go",
+  "stars": 3,
+  "pages": [
+   "views/404.html",
+   "views/base.layout.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "maddevsio/screen-monitoring",
+  "commit": "1c5bec182566e789af49786fcccaf39eb03cb846",
+  "language": "Go",
+  "stars": 3,
+  "pages": [
+   "agents/instagram_agent/tmpl/index.html",
+   "template/index.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "marco-souza/marco.fly.dev",
+  "commit": "7538709934f6a7efa7faa041a8b6b23dfe4c7fe7",
+  "language": "Go",
+  "stars": 3,
+  "pages": [
+   "views/partials/hot-reload.html",
+   "views/partials/editor-input.html",
+   "views/layouts/main.html"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "mstgnz/cronsole",
+  "commit": "aa53740f56f266550324e3ac29fddbfad93d3cd5",
+  "language": "Go",
+  "stars": 3,
+  "pages": [
+   "internal/handler/templates/layout.gohtml"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "tomarrell/blog",
+  "commit": "1c8d986c24fd3ab63663ba89a603c85694de38e2",
+  "language": "Go",
+  "stars": 3,
+  "pages": [
+   "templates/base.html.tmpl"
+  ],
+  "set": "sixth"
+ },
+ {
+  "repo": "xtt28/shortener",
+  "commit": "792dff7a6fbe071a5526eee2403b12a8d0c3a124",
+  "language": "Go",
+  "stars": 3,
+  "pages": [
+   "web/templates/layout.go.html"
+  ],
+  "set": "sixth"
  }
 ]
