@@ -12,7 +12,7 @@
 
 <p align="center"><a href="README.ja.md">日本語</a></p>
 
-<p align="center"><img alt="unused-libs reports three unused libraries in the example page, with the reason for each and the bytes saved" src="docs/demo.svg" width="860"></p>
+<p align="center"><img alt="unused-libs reports four unused libraries in the example page, with the reason for each and the bytes saved" src="docs/demo.svg" width="860"></p>
 
 ## Quick start
 

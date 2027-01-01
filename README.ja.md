@@ -7,7 +7,7 @@
 
 <p align="center"><a href="README.md">English</a></p>
 
-<p align="center"><img alt="サンプルページで未使用ライブラリを3件見つけ、理由と削減量を表示した画面" src="docs/demo.svg" width="860"></p>
+<p align="center"><img alt="サンプルページで未使用ライブラリを4件見つけ、理由と削減量を表示した画面" src="docs/demo.svg" width="860"></p>
 
 ## 使い方
 
