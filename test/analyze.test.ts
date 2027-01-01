@@ -20,7 +20,7 @@ test('the Safecast case', async () => {
     ),
   });
   expect(r.of('leaflet@').verdict).toBe('used');
-  expect(r.of('markercluster').verdict).toBe('review');
+  expect(r.of('markercluster').verdict).toBe('unused');
   for (const l of ['chart.js@', 'hammerjs', 'plugin-zoom']) expect(r.of(l).verdict, l).toBe('unused');
   expect(r.of('chart.js@').reasons[0]).toMatch(/only used in renderOld\(\) \(map\.html:\d+\)/);
   expect(r.of('chart.js@').gzipBytes).toBeGreaterThan(50_000);
@@ -34,7 +34,7 @@ describe('must never be called unused', () => {
     ['destructured from window', 'const { Chart: C } = window'],
     ['found by a computed name', 'const n = location.hash; window[n]()'],
     ['found through eval', 'eval(location.hash)'],
-    ['named in a string', 'const lib = "Chart"'],
+    ['named in a string that is looked up', 'const lib = "Chart"; window[lib]()'],
     ['used after a syntax we cannot parse', 'var a = ; new Chart()'],
     ['next to a script loader', 'const s = document.createElement("script"); s.src = "/more.js"; document.body.append(s)'],
     ['used only in the else branch', '{{if .A}}var a{{else}}new Chart(){{end}}'],
@@ -55,14 +55,18 @@ describe('must never be called unused', () => {
   });
 
   test('libraries that act by themselves', async () => {
-    expect(await verdict('', '', 'https://unpkg.com/auto')).toBe('review');
+    expect(await verdict('', '<i class="a auto">', 'https://unpkg.com/auto')).toBe('used');
+    expect(await verdict('document.body.innerHTML = "<i class=auto>"', '', 'https://unpkg.com/auto')).toBe('used');
+    expect((await run({ ...GO, 'a.html': page(tag('https://unpkg.com/auto'), '', '<i class="{{.C}}">') })).of('auto').verdict).toBe('review');
+    expect(await verdict('', '', 'https://unpkg.com/auto')).toBe('unused');
     expect(await verdict('', '', 'https://unpkg.com/patch')).toBe('review');
   });
 
   test('a library another kept library needs', async () => {
     const r = await run({ 'a.html': page(tag(CHART, `${CDN}hammerjs@2.0.8`, `${CDN}chartjs-plugin-zoom@2.0.1`), 'new Chart()') });
-    expect(r.of('hammerjs').verdict).toBe('review');
-    expect(r.of('plugin-zoom').verdict).toBe('review');
+    // The plugin waits for an option, so both are only probably unused.
+    expect(r.of('hammerjs').verdict).toBe('likely');
+    expect(r.of('plugin-zoom').verdict).toBe('likely');
   });
 
   test('anything next to a script we cannot read', async () => {
@@ -88,7 +92,7 @@ describe('must never be called unused', () => {
   });
   test('mentioned in a fragment that Go code may insert', async () => {
     const r = await run({ ...GO, 'a.html': page(tag(CHART) + '{{.Body}}'), 'part.html': '<script>new Chart()</script>' });
-    expect(r.of('chart.js').verdict).toBe('review');
+    expect(r.of('chart.js').verdict).toBe('used');
   });
   describe('values printed by a template', () => {
     const goWith = (code: string, pkg = 'html') => ({ 'go.mod': 'module x', 'main.go': `package main\n\nimport "${pkg}/template"\n\n${code}\n` });
@@ -114,7 +118,7 @@ describe('must never be called unused', () => {
     });
     test('when Go code writes the call itself', async () => {
       const l = await of({ 'a.html': page(tag(CHART)), ...goWith('const s = `<script>new Chart(x)</script>`') });
-      expect(l.verdict).toBe('review');
+      expect(l.verdict).toBe('used');
       expect(l.reasons[0]).toContain('main.go:5');
     });
   });
@@ -192,12 +196,16 @@ describe('scripts loaded in a way that cannot be followed', () => {
   });
   test('a computed name, with a use somewhere in the project', async () => {
     const r = await run({ ...GO, ...app, 'a.html': page(tag(CHART, '{{.Script}}')) });
-    expect(r.of('chart.js').verdict).toBe('review');
-    expect(r.of('chart.js').reasons[0]).toContain('app.js mentions it');
+    expect(r.of('chart.js').verdict).toBe('used');
+    expect(r.of('chart.js').reasons[0]).toContain('app.js uses it');
   });
   test('a source that a bundler builds', async () => {
-    const r = await run({ 'a.html': page(tag(CHART, '/src/main.tsx')), 'src/main.tsx': 'const C = (window as any).Chart' });
+    const r = await run({ 'a.html': page(tag(CHART, '/src/main.tsx')), 'src/main.tsx': '// Chart\nconst C = 1' });
     expect(r.of('chart.js').verdict).toBe('review');
+  });
+  test('a source that a bundler builds, with a real use', async () => {
+    const r = await run({ 'a.html': page(tag(CHART, '/src/main.tsx')), 'src/main.tsx': 'const C = (window as any).Chart; export default () => <C />' });
+    expect(r.of('chart.js').verdict).toBe('used');
   });
   test('no use anywhere', async () => {
     const r = await run({ ...GO, 'a.html': page(tag(CHART, '{{.Script}}')), 'static/js/app.js': 'go()' });

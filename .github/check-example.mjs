@@ -6,7 +6,7 @@ const report = JSON.parse(readFileSync(process.argv[2], 'utf8'));
 const got = report.pages[0].libraries.map((l) => `${/(?:npm|unpkg\.com)\/([^@]+)@/.exec(l.url)[1]}: ${l.verdict}`);
 assert.deepEqual(got, [
   'leaflet: used',
-  'leaflet.markercluster: review',
+  'leaflet.markercluster: unused',
   'chart.js: unused',
   'hammerjs: unused',
   'chartjs-plugin-zoom: unused',

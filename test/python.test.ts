@@ -73,8 +73,8 @@ describe('must be reviewed', () => {
   });
   test('a call written in a Python string', async () => {
     const l = await chart({ 't/a.html': base(tag(CHART)), 'app/x.py': 'HTML = """<script>new Chart(x)</script>"""' });
-    expect(l.verdict).toBe('review');
-    expect(l.reasons.join()).toContain('in a string at');
+    expect(l.verdict).toBe('used');
+    expect(l.reasons.join()).toContain('server code writes a call to it');
   });
   test('no Python code, or a file type that is not escaped', async () => {
     expect((await run({ 't/a.html': base(tag(CHART), '{% if a %}{{ b }}{% endif %}') })).of('chart.js').reasons.join()).toContain('no Python code');

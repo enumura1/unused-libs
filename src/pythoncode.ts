@@ -124,7 +124,7 @@ export function readPython(files: Source[]): PythonCode {
       if (m[1] === 'True') out.escapesAll = true;
       else if (m[1] !== 'select_autoescape' && m[1] !== 'jinja2') raw('autoescape turned off', m.index);
     }
-    if (/^\s*(?:from\s+jinja2\b|import\s+jinja2\b)/m.test(code)) {
+    if (/^[ \t]*(?:from\s+jinja2\b|import\s+jinja2\b)/m.test(code)) {
       for (const m of code.matchAll(/(?<![\w])(?:jinja2\.)?(Environment|Template)\s*\(/g))
         if (m[1] === 'Template' || !args(code, m.index + m[0].length).some((a) => /^autoescape\s*=/.test(a)))
           raw(`jinja2.${m[1]} without autoescape`, m.index);

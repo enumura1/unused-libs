@@ -151,6 +151,8 @@ export function composition(source: string, dialect: Dialect = 'go'): Compositio
       if (t.kind === 'open') {
         const named = t.tag === 'define' || t.tag === 'block';
         if (named) out.defines.push(text);
+        // `{{block "js" .}}` also shows what another file defines as "js".
+        if (t.tag === 'block') out.includes.push(text);
         stack.push(named ? { block: { name: text, start: t.end, end: source.length } } : {});
       }
       continue;

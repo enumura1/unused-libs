@@ -43,7 +43,7 @@ const EXTRA = [
   { way: 'used: jQuery through a plugin', avoid: /\bcookie\s*\(|removeCookie|jquery\.cookie/, look: JQUERY, html: () => `${script(JQUERY)}${script(COOKIE)}<script>const zzC = window['jQuery']; zzC.cookie('zz');</script>` },
 ];
 
-const git = (dir, ...a) => execFileSync('git', ['-C', dir, ...a], { stdio: ['ignore', 'pipe', 'ignore'], env: { ...process.env, GIT_LFS_SKIP_SMUDGE: '1', GIT_TERMINAL_PROMPT: '0' } }).toString();
+const git = (dir, ...a) => execFileSync('git', ['-C', dir, ...a], { maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'], env: { ...process.env, GIT_LFS_SKIP_SMUDGE: '1', GIT_TERMINAL_PROMPT: '0' } }).toString();
 const script = (u) => `<script src="${u}"></script>`;
 const rows = [];
 
@@ -95,6 +95,7 @@ for (const p of projects) {
       row.added.unused = { lib: g, verdict: l?.verdict ?? 'missing', reasons: (l?.checks ?? l?.reasons ?? []).slice(0, 6), checks: l?.checks?.length };
       const own = path.join(path.dirname(target), 'zz-survey-app.js');
       for (const [i, [way, make]] of Object.entries(USES).entries()) {
+        if (way === 'template branch' && p.language === 'HTML') continue; // no templates there
         const [g2, u2] = free[i % free.length];
         if (way === 'own script file') fs.writeFileSync(own, `setTimeout(function () { ${g2}.go(); }, 0);`);
         const hit = await put(script(u2) + make(g2, p.language), u2);

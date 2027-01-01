@@ -24,7 +24,7 @@ export interface Page {
 }
 
 const JS_TYPE = /^(|module|text\/babel|(text|application)\/(x-)?(java|ecma)script)$/i;
-const FRAMEWORK_ATTR = /^(data-|x-|hx-|ng-|v-|@|:)/;
+const FRAMEWORK_ATTR = /^(data-|x-|hx-|ng-|v-|@|:|_$|script$)/;
 
 export function parsePage(source: string, dialect: Dialect = 'go'): Page {
   const page: Page = { placeAt: (at) => { const a = areas.findLast((x) => at >= x.start && at < x.end); return a ? a.place : 'text'; }, scripts: [], handlers: [], attributes: [] };

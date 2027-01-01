@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 
 const everything = process.argv.slice(2).flatMap((f) => JSON.parse(fs.readFileSync(f, 'utf8')));
-for (const set of ['first', 'second', 'third']) {
+for (const set of ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh']) {
 const rows = everything.filter((r) => r.set === set);
 if (!rows.length) continue;
 const count = (list) => list.reduce((m, x) => ({ ...m, [x]: (m[x] ?? 0) + 1 }), {});
@@ -11,8 +11,9 @@ const out = [`## ${rows.length} projects, ${set} set`, ''];
 out.push(`- Stopped with an error: ${rows.filter((r) => r.error).length}`);
 const ms = rows.filter((r) => r.ms).map((r) => r.ms).sort((a, b) => a - b);
 out.push(`- Time per project: median ${ms[ms.length >> 1]} ms, slowest ${ms.at(-1)} ms`, '');
-out.push('| | Go | Python |', '|---|---|---|');
-const line = (name, get) => out.push(`| ${name} | ${['Go', 'Python'].map((l) => show(count(rows.filter((r) => r.language === l).flatMap(get)))).join(' | ')} |`);
+const languages = ['Go', 'Python', 'HTML'].filter((l) => rows.some((r) => r.language === l));
+out.push(`| | ${languages.join(' | ')} |`, `|---|${languages.map(() => '---|').join('')}`);
+const line = (name, get) => out.push(`| ${name} | ${languages.map((l) => show(count(rows.filter((r) => r.language === l).flatMap(get)))).join(' | ')} |`);
 line('Libraries found as they are', (r) => (r.real ?? []).map((l) => l.verdict));
 for (const way of ['not used: Bootstrap', 'not used: jQuery plugin'])
   line(`Added, **${way}**`, (r) => (r.added?.[way] ? [r.added[way].verdict] : []));

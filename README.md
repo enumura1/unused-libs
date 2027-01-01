@@ -12,7 +12,7 @@
 
 <p align="center"><a href="README.ja.md">日本語</a></p>
 
-<p align="center"><img alt="unused-libs reports three unused libraries in the example page, with the reason for each and the bytes saved" src="docs/demo.svg" width="860"></p>
+<p align="center"><img alt="unused-libs reports four unused libraries in the example page, with the reason for each and the bytes saved" src="docs/demo.svg" width="860"></p>
 
 ## Quick start
 
@@ -66,7 +66,8 @@ unused-libs templates --fail        # exit code 1 if something is unused
 | Option | |
 |---|---|
 | `--assets <folder>` | Also look here for local scripts (repeatable) |
-| `--allow-host <host>` | Also download scripts from this host (repeatable) |
+| `--cdn-only` | Download only from well-known CDNs |
+| `--allow-host <host>` | With `--cdn-only`, also download from this host (repeatable) |
 | `--offline` | Use only cached downloads |
 | `--fail` | Exit with code 1 if an unused library is found |
 | `--json` | Print JSON, for scripts and coding agents |
@@ -90,19 +91,21 @@ Large Django sites often print HTML from a database with `mark_safe`. No tool ca
 ## How it works
 
 1. **Reads each page.** In templates, every `if` / `else` branch is checked, and layouts are read together with the pages that use them. Your Go or Python code is read too, to see whether it can insert scripts.
-2. **Finds the globals each library creates**, such as `Chart` or `$`. Library code is parsed and **never run**. Downloads come only from well-known public CDNs unless you allow another host.
+2. **Finds the globals each library creates**, such as `Chart` or `$`. Library code is parsed and **never run**. It downloads the same public addresses that the page does, and refuses private ones. `--cdn-only` limits it to well-known CDNs.
 3. **Follows your code** from what runs on load, through function calls and `onclick` attributes, to see whether it reaches those globals. A library used only by a function nobody calls is still unused.
 
 ## Does it work?
 
-Measured on [186 real Go and Python projects](survey/README.md), with libraries added whose answer is known. 86 of them were never used while improving the tool:
+Measured on [775 real projects](survey/README.md): 265 plain HTML sites, 296 in Python and 214 in Go. Each round used projects the tool had never seen, and every mistake became a general rule and a test. The last round, 140 new projects:
 
-| | On those 86 new projects |
+| | On projects it had never seen |
 |---|---|
-| Unused libraries found | 184 of 186 |
-| Used libraries wrongly called UNUSED | 0 of 677 |
+| Unused libraries that we added and it found | 294 of 315 (93%) |
+| Used libraries that we added and it called UNUSED | 0 of 1,088 |
+| Libraries already there that got an answer, not REVIEW | 364 of 385 (95%) |
+| Unused libraries already there, checked by hand | 47 of 48 right, and 33 of 33 for UNUSED |
 
-It also found unused libraries that were already there. Checked by hand on the new projects, 9 of 10 UNUSED results were right. The wrong one led to a fix. So test the page before you remove a tag.
+Earlier rounds did worse, and [the survey](survey/README.md) lists those mistakes too. A new kind of page can still surprise it, so test the page before you remove a tag.
 
 ## Which tool should I use?
 

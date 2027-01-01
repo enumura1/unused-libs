@@ -36,6 +36,9 @@ export type FactKind =
   | 'extend' // property added to a named global: `L.foo = ...`
   | 'dynamic-read' // `window[expr]`, eval
   | 'dynamic-write'
+  | 'key' // name in an object: `{ foo: 1 }`
+  | 'element' // custom element it defines: `my-tag`
+  | 'query' // selector it looks up at load, empty if computed
   | 'host-call' // runs something of another library at load: `$(document)`, `L.Marker.include()`
   | 'patch' // changes a built-in: `Array.prototype.x = ...`
   | 'loads-script';
@@ -47,7 +50,14 @@ export interface Fact {
   target?: string;
   /** For `extend`: the member that is set, or the one it belongs to: `pick` in `$.fn.pick.defaults`. Empty if unknown. */
   members?: string[];
-  /** For `read`: the code checks first whether it exists. */
+  /** For `host-call`: short strings and object keys among the arguments. */
+  strings?: string[];
+  keys?: string[];
+  /** For `text`: the whole string. */
+  whole?: boolean;
+  /** For `text`: followed by `(`, `.` or `[`, so it may be code. */
+  code?: boolean;
+  /** For `read`, `write` and `patch`: the code checks first whether it exists. */
   guarded?: boolean;
   /** For `prop`: it is called. */
   call?: boolean;
@@ -104,10 +114,10 @@ export const words = (s: string): string[] => s.match(/[A-Za-z_$][\w$]*/g) ?? []
 /** Returns null when the code does not parse. */
 export function analyzeScript(
   code: string,
-  opts: { module?: boolean; builtins: ReadonlySet<string>; maxRounds?: number },
+  opts: { module?: boolean; builtins: ReadonlySet<string>; maxRounds?: number; lang?: 'js' | 'jsx' | 'ts' | 'tsx' },
 ): ScriptFacts | null {
   const parsed = parseSync('script.js', code, {
-    lang: 'js',
+    lang: opts.lang ?? 'js',
     sourceType: opts.module ? 'module' : 'script',
     preserveParens: false,
   });
@@ -205,6 +215,7 @@ export function analyzeScript(
   const entered = new Set<Node>();
   const isGlobal = (n: Node): boolean => {
     switch (n?.type) {
+      case 'TSAsExpression': case 'TSNonNullExpression': case 'TSTypeAssertion': case 'TSSatisfiesExpression': return isGlobal(n.expression);
       case 'Identifier': { const b = lookup(n); return b ? b.global : GLOBAL_OBJECTS.has(n.name); }
       case 'ThisExpression': { const f = thisFn.get(n); return f ? globalThisFns.has(f) : !opts.module; }
       case 'ConditionalExpression': return isGlobal(n.consequent) || isGlobal(n.alternate);
@@ -242,6 +253,7 @@ export function analyzeScript(
   /** Names of globals this expression may refer to, following member access. */
   const namesOf = (n: Node): Set<string> => {
     switch (n?.type) {
+      case 'TSAsExpression': case 'TSNonNullExpression': case 'TSTypeAssertion': case 'TSSatisfiesExpression': return namesOf(n.expression);
       case 'Identifier': {
         const b = lookup(n);
         if (b) return b.names;
@@ -261,6 +273,7 @@ export function analyzeScript(
   /** Like namesOf, but only when the expression is the global itself or its `fn`. */
   const exactOf = (n: Node): Set<string> => {
     switch (n?.type) {
+      case 'TSAsExpression': case 'TSNonNullExpression': case 'TSTypeAssertion': case 'TSSatisfiesExpression': return exactOf(n.expression);
       case 'Identifier': {
         const b = lookup(n);
         if (b) return b.exact;
@@ -403,7 +416,8 @@ export function analyzeScript(
 
   // ---- pass 3: collect facts
   const facts: Fact[] = [];
-  const emit = (kind: FactKind, name: string, n: Node) => facts.push({ kind, name, offset: n.start, ...(runsAtLoad(n) ? { atLoad: true } : {}) });
+  const emit = (kind: FactKind, name: string, n: Node, checked = name) => facts.push({ kind, name, offset: n.start, ...(runsAtLoad(n) ? { atLoad: true } : {}),
+    ...((kind === 'write' || kind === 'patch') && isGuarded(n, checked) ? { guarded: true } : {}), ...(kind === 'patch' ? { members: [checked] } : {}) });
   const extend = (name: string, n: Node, target: string, base: Node) =>
     facts.push({ kind: 'extend', name, target, direct: exactOf(base).has(target), members: exactOf(base).has(target) ? [name] : [...viaOf(base)], offset: n.start });
   /** `if (window.X) X.go()`, `typeof X`, `window.X && ...`: works without X. */
@@ -440,7 +454,7 @@ export function analyzeScript(
     for (const g of namesOf(left.object)) {
       if (opts.builtins.has(g)) {
         // `document.title = x` is normal; replacing methods on prototypes is not.
-        if (/(^|\.)prototype$/.test(memberPath(left.object))) emit('patch', g, at);
+        if (/(^|\.)prototype$/.test(memberPath(left.object))) emit('patch', g, at, props[0] ?? g);
       } else {
         for (const p of props) extend(p, at, g, left.object);
         if (!props.length) facts.push({ kind: 'host-call', name: '[computed]', target: g, offset: at.start });
@@ -452,6 +466,13 @@ export function analyzeScript(
 
   /** `JSON.parse`: a member of a built-in, so not something a plugin added. */
   const ofBuiltin = (n: Node): boolean => n.type === 'Identifier' && !lookup(n) && opts.builtins.has(n.name);
+
+  const textOf = (value: string, n: Node) => {
+    for (const m of value.matchAll(/[A-Za-z_$][\w$]*/g)) {
+      const code = /^\s*[([]|^\.[A-Za-z_$]/.test(value.slice(m.index + m[0].length, m.index + m[0].length + 8)) && !/[\w/@.#-]/.test(value[m.index - 1] ?? ' ');
+      facts.push({ kind: 'text', name: m[0], offset: n.start, ...(runsAtLoad(n) ? { atLoad: true } : {}), ...(code ? { code: true } : {}), ...(m[0] === value ? { whole: true } : {}) });
+    }
+  };
 
   const writeOnly = new Set<Node>();
   for (const n of nodes) {
@@ -465,7 +486,7 @@ export function analyzeScript(
       case 'Identifier':
         if (declared.has(n) || isName(n)) break;
         // Top-level names are shared between scripts, so using one counts as a global read.
-        if (!writeOnly.has(n)) { const b = lookup(n); if (!b || b === root.vars.get(n.name)) read(n.name, n); }
+        if (!writeOnly.has(n)) { const b = lookup(n); if (!b || (!opts.module && b === root.vars.get(n.name))) read(n.name, n); }
         break;
       case 'MemberExpression': {
         const props = propName(n);
@@ -480,11 +501,10 @@ export function analyzeScript(
         if (n.id.type === 'ObjectPattern' && isGlobal(n.init))
           for (const p of n.id.properties) if (p.type === 'Property' && !p.computed) emit('read', p.key.name ?? String(p.key.value), p);
         break;
-      case 'Literal':
-        if (typeof n.value === 'string') for (const w of words(n.value)) emit('text', w, n);
-        break;
-      case 'TemplateElement':
-        for (const w of words(n.value.raw)) emit('text', w, n);
+      case 'Literal': if (typeof n.value === 'string') textOf(n.value, n); break;
+      case 'TemplateElement': textOf(n.value.raw, n); break;
+      case 'Property':
+        if (!n.computed && parentOf.get(n)?.type === 'ObjectExpression') facts.push({ kind: 'key', name: n.key.name ?? String(n.key.value), offset: n.start });
         break;
       case 'ImportExpression': emit('loads-script', 'import()', n); break;
       case 'ImportDeclaration': emit('loads-script', 'import', n); break;
@@ -494,7 +514,12 @@ export function analyzeScript(
         if (runsAtLoad(n)) {
           const method = c.type === 'MemberExpression' ? propName(c)[0] ?? '' : '';
           const hosts = c.type === 'MemberExpression' ? (isGlobal(c.object) ? exactOf(c) : namesOf(c.object)) : exactOf(c);
-          if (method !== 'extend') for (const g of hosts) if (!opts.builtins.has(g)) facts.push({ kind: 'host-call', name: method, target: g, offset: n.start });
+          if (method !== 'extend') for (const g of hosts) if (!opts.builtins.has(g)) facts.push({
+            kind: 'host-call', name: n.type === 'NewExpression' ? 'new' : method, target: g, offset: n.start,
+            members: c.type === 'MemberExpression' ? [...viaOf(c.object)] : [],
+            strings: n.arguments.flatMap((a: Node) => [...stringsOf(a)]).filter((s: string) => s.length < 60),
+            keys: n.arguments.flatMap((a: Node) => (a.type === 'ObjectExpression' ? a.properties : [])).filter((p: Node) => p.type === 'Property' && !p.computed).map((p: Node) => p.key.name ?? String(p.key.value)),
+          });
         }
         if (c.type === 'Identifier' && !lookup(c)) {
           if (c.name === 'eval' || c.name === 'Function') emit('dynamic-read', c.name, n);
@@ -505,6 +530,13 @@ export function analyzeScript(
         const method = c.property.name;
         const [a0, a1] = n.arguments;
         if (method === 'createElement' && [...stringsOf(a0)].some((s) => s.toLowerCase() === 'script')) emit('loads-script', 'createElement', n);
+        if (method === 'define') for (const s of stringsOf(a0)) if (/^[a-z][\w.]*-[\w.-]*$/.test(s)) emit('element', s, n);
+        const finds = /^(querySelector|querySelectorAll|getElementById|getElementsByClassName|getElementsByTagName)$/.test(method);
+        if (finds && runsAtLoad(n)) {
+          const prefix = method === 'getElementById' ? '#' : method === 'getElementsByClassName' ? '.' : '';
+          const found = [...stringsOf(a0)];
+          for (const s of found.length ? found : ['']) emit('query', s && prefix + s, n);
+        }
         if (method === 'getScript') emit('loads-script', method, n);
         if ((method === 'write' || method === 'writeln') && namesOf(c.object).has('document')) emit('loads-script', 'document.write', n);
         if (method === 'defineProperty' && c.object.type === 'Identifier' && c.object.name === 'Object' && a0) {
@@ -521,6 +553,8 @@ export function analyzeScript(
           const list = a0?.type === 'Literal' && a0.value === true ? n.arguments.slice(1) : n.arguments;
           const onto = method === 'assign' || list.length > 1;
           const base = onto ? list[0] : c.object;
+          // `L.Layer.extend({...})` makes a new class and leaves L.Layer alone.
+          if (!onto && base.type === 'MemberExpression' && /^[A-Z]/.test(propName(base)[0] ?? '')) break;
           const obj = onto ? list.slice(1) : list;
           if (method === 'assign' && a0 && isGlobal(a0)) emit('dynamic-write', '', n);
           for (const g of base ? namesOf(base) : []) if (opts.builtins.has(g)) {
