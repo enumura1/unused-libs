@@ -486,7 +486,7 @@ export function analyzeScript(
       case 'Identifier':
         if (declared.has(n) || isName(n)) break;
         // Top-level names are shared between scripts, so using one counts as a global read.
-        if (!writeOnly.has(n)) { const b = lookup(n); if (!b || b === root.vars.get(n.name)) read(n.name, n); }
+        if (!writeOnly.has(n)) { const b = lookup(n); if (!b || (!opts.module && b === root.vars.get(n.name))) read(n.name, n); }
         break;
       case 'MemberExpression': {
         const props = propName(n);
