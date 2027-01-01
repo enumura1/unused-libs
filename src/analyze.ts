@@ -6,7 +6,7 @@ import globals from 'globals';
 import { findGo } from './gocode.js';
 import { parsePage } from './html.js';
 import { insertionDoubts, namedScript, staticPath, type Server } from './insertions.js';
-import { COMMON_FILL_INS, HOSTS, isLegacy, isPassive, isSelfActivating, isService, SERVICE_GLOBALS } from './known.js';
+import { COMMON_FILL_INS, HOSTS, isLegacy, isPassive, isSelfActivating, isService, SERVICE_GLOBALS, STANDALONE } from './known.js';
 import type { FetchScript } from './loader.js';
 import { analyzeScript, words, type Fact, type ScriptFacts } from './script.js';
 import { findPython } from './pythoncode.js';
@@ -191,7 +191,7 @@ function looksAt(code: string, name: string): boolean {
 const isPassiveName = (n: string): boolean => n.length < 3 || /^(attachEvent|ActiveXObject|opera|webkit|moz|ms|XDomainRequest)/.test(n);
 
 /** Calls that add something under a name. */
-const REGISTERS = /^(widget|component|directive|filter|plugin|use|layout|(register|define|add)\w*)$/;
+const REGISTERS = /^(module|extend[A-Z]\w*|widget|component|directive|filter|plugin|use|layout|(register|define|add)\w*)$/;
 
 /** Places every page has, such as where to add a style sheet. */
 const HARMLESS_QUERY = /^(head|body|html|script|style|link|base|\*|script\[[^\]]*\]|style\[[^\]]*\]|meta\[[^\]]*\])$/i;
@@ -369,6 +369,8 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
     if (hasForeignSyntax(f.source)) doubts.add(`${f.name} uses template syntax that is not supported`);
     else if (!isBalanced(tokenize(f.source, f.dialect), f.dialect)) doubts.add(`the template tags in ${f.name} do not pair up`);
     for (const d of insertionDoubts(f)) doubts.add(d);
+    // `<div id="root"></div>`: a bundler adds the real script when it builds the page.
+    if (/%PUBLIC_URL%|%VITE_|htmlWebpackPlugin|<app-root|\bid\s*=\s*["']?(root|app)\b[^>]*>\s*<\//i.test(f.source)) doubts.add(`a build tool seems to add scripts to ${f.name}`);
     for (const b of f.comp.blocks) if (f.page.placeAt(b.start - 1) === 'text') {
       const code = f.source.slice(b.start, b.end);
       if (inScript.has(b.name)) addPageCode(code, f.name, (o) => lineAt(f.source, b.start + o), false, `${f.name}:${lineAt(f.source, b.start)}`, f.dialect);
@@ -622,6 +624,8 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
       for (const x of facts) if (x.kind === 'host-call' && o.exports.has(x.target!) &&
         (REGISTERS.test(x.name) || ((x.name === '' || x.name === x.target) && (x.strings?.length ?? 0) > 1))) {
         const name = [...(x.strings ?? []).flatMap((t) => t.split(/[^\w$-]+/)), ...(x.keys ?? [])].find(spoken2);
+        // Languages are picked by themselves, for example by `hljs.highlightAll()`.
+        if (x.name === 'registerLanguage') return `it adds a language to ${short(o.url)}, which the page uses`;
         if (name) return `it registers \`${name}\` with ${short(o.url)}, and the page uses that name`;
         // `chartjs-plugin-zoom` waits for `zoom: {...}`.
         const option = packageOf(l.url).split(/[-.]/).find((w) => w.length > 2 && !/^(plugin|chart|chartjs|adapter|js|jquery|vue|plugins|umd)$/.test(w) && keys.has(w));
@@ -699,7 +703,8 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
     if (found) verdicts.set(l, { verdict: found.sure ? 'used' : 'review', reasons: [found.reason] });
     // The page relies on a script that we could not read, and that script may rely on this library.
     const lost = libs.find((o) => o.problem && !/^https?:/.test(o.url)) ?? libs.find((o) => o.problem);
-    const name = [...liveUnknown].find((n) => !isPassiveName(n) && !SERVICE_GLOBALS.has(n));
+    const name = [...liveUnknown].find((n) => !isPassiveName(n) && !SERVICE_GLOBALS.has(n) && !STANDALONE.has(n) &&
+      !group.some((f) => new RegExp(`\\|\\s*${n.replace(/\$/g, '\\$')}\\b`).test(f.source)));
     // If the project has the source of it, `elsewhere` has already searched that.
     const inSource = !found && lost && name ? await sourceWith((t) => new RegExp(`(function|class|const|let|var|window\\.|exports\\.)\\s*${name.replace(/\$/g, '\\$')}\\b`).test(t), ctx) : null;
     if (!found && lost && name && !inSource) verdicts.set(l, { verdict: 'review', reasons: [`the page uses \`${name}\`, probably from ${short(lost.url)}, which could not be read and may need it`] });

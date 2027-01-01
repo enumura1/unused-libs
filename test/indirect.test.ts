@@ -225,3 +225,19 @@ describe('what the fourth set showed', () => {
     expect((await of({ 'a.html': page(tag('https://unpkg.com/pick'), '$("a").pick()') }, 'pick')).verdict).toBe('used');
   });
 });
+
+describe('what checking by hand showed', () => {
+  Object.assign(custom, {
+    'https://unpkg.com/hl': 'window.hljs = { highlightAll: function () {}, registerLanguage: function () {} }',
+    'https://unpkg.com/hl-go': 'hljs.registerLanguage("go", function () {})',
+    'https://unpkg.com/holder.js': 'window.Holder = {}',
+  });
+  test('a language for a highlighter in use', async () => {
+    expect((await of({ 'a.html': page(tag('https://unpkg.com/hl', 'https://unpkg.com/hl-go'), 'hljs.highlightAll()') }, 'hl-go')).verdict).toBe('used');
+  });
+  test('a page whose script is added by a build tool', async () => {
+    const html = page(tag('https://unpkg.com/holder.js'), '', '<div id="root"></div>');
+    expect((await of({ 'public/index.html': html, 'src/A.tsx': 'export const A = () => <img data-src={"holder.js/20x20"} />' }, 'holder')).verdict).toBe('used');
+    expect((await of({ 'public/index.html': html, 'src/A.tsx': 'export const A = 1' }, 'holder')).verdict).toBe('likely');
+  });
+});

@@ -33,3 +33,6 @@ export const SERVICE_GLOBALS: ReadonlySet<string> = new Set(['grecaptcha', 'goog
 
 /** Newer browser features that libraries add for old browsers, next to their real work. */
 export const COMMON_FILL_INS: ReadonlySet<string> = new Set(['Promise', 'requestAnimationFrame', 'cancelAnimationFrame', 'setImmediate', 'clearImmediate', 'URL', 'Map', 'Set', 'WeakMap', 'WeakSet', 'Symbol', 'performance', 'matchMedia', 'CustomEvent', 'IntersectionObserver', 'ResizeObserver', 'MutationObserver']);
+
+/** Globals of libraries that need no other library. If one of them cannot be read, the rest of the page can still be judged. */
+export const STANDALONE: ReadonlySet<string> = new Set(['jQuery', '$', 'angular', 'Vue', 'React', 'L', 'd3', 'Chart', 'THREE', 'moment', 'flatpickr', 'echarts', 'Swal', 'swal', 'htmx', 'Alpine', 'axios', '_', 'dayjs', 'marked', 'hljs', 'Prism', 'SimpleMDE', 'EasyMDE', 'CodeMirror', 'ace', 'Quill', 'tinymce', 'CKEDITOR', 'DOMPurify', 'Cookies', 'Highcharts', 'ApexCharts', 'cytoscape', 'io', 'QRCode', 'ClipboardJS', 'mermaid', 'katex', 'MathJax', 'anime', 'gsap', 'AOS', 'Swiper', 'Sortable', 'Typed', 'WOW']);
