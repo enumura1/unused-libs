@@ -1,5 +1,5 @@
 name: Survey
-# Runs the tool on 100 real projects with known answers. See survey/README.md.
+# Runs the tool on the real projects in survey/projects.json with known answers. See survey/README.md.
 on:
   pull_request:
     paths: ['survey/**', 'src/**', '.github/workflows/survey.yml']

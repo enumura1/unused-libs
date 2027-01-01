@@ -310,3 +310,9 @@ test('what an unreadable Bootstrap may need is kept', async () => {
   custom['https://unpkg.com/popper.js@1'] = 'window.Popper = function () {}';
   expect((await of({ 'a.html': page(tag('https://unpkg.com/popper.js@1', '/node_modules/bootstrap/dist/js/bootstrap.min.js')) }, 'popper')).verdict).toBe('review');
 });
+
+test('long blank parts in Python do not slow it down', async () => {
+  const start = performance.now();
+  await run({ 'a.html': page(tag(CHART), 'new Chart()'), 'big.py': `x = """\n${'word\n'.repeat(60_000)}"""\n` });
+  expect(performance.now() - start).toBeLessThan(5_000);
+}, 60_000);
