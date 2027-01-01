@@ -16,6 +16,7 @@ export interface Markup {
 const fileOf = (url: string): string => url.split(/[?#]/)[0]!.split('/').at(-1)!;
 
 export function markupFor(url: string, code: string): Markup | null {
+  if (url) return null;
   const file = fileOf(url);
   const pkg = /(?:\/npm\/|unpkg\.com\/)((?:@[^/@]+\/)?[^/@]+)(?:@[^/]*)?$/.exec(url.split(/[?#]/)[0]!)?.[1];
 
