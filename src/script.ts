@@ -53,6 +53,8 @@ export interface Fact {
   /** For `host-call`: short strings and object keys among the arguments. */
   strings?: string[];
   keys?: string[];
+  /** For `text`: the whole string. */
+  whole?: boolean;
   /** For `text`: followed by `(`, `.` or `[`, so it may be code. */
   code?: boolean;
   /** For `read`, `write` and `patch`: the code checks first whether it exists. */
@@ -468,7 +470,7 @@ export function analyzeScript(
   const textOf = (value: string, n: Node) => {
     for (const m of value.matchAll(/[A-Za-z_$][\w$]*/g)) {
       const code = /^\s*[([]|^\.[A-Za-z_$]/.test(value.slice(m.index + m[0].length, m.index + m[0].length + 8)) && !/[\w/@.#-]/.test(value[m.index - 1] ?? ' ');
-      facts.push({ kind: 'text', name: m[0], offset: n.start, ...(runsAtLoad(n) ? { atLoad: true } : {}), ...(code ? { code: true } : {}) });
+      facts.push({ kind: 'text', name: m[0], offset: n.start, ...(runsAtLoad(n) ? { atLoad: true } : {}), ...(code ? { code: true } : {}), ...(m[0] === value ? { whole: true } : {}) });
     }
   };
 

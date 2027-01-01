@@ -21,12 +21,12 @@ export function markupFor(url: string, code: string): Markup | null {
 
   if (/^bootstrap(\.bundle)?(\.min)?\.js$/.test(file) || pkg === 'bootstrap') {
     // Every data attribute that this version of Bootstrap knows, read from its code.
-    const names = new Set([...code.matchAll(/\bdata-[a-z]+(?:-[a-z]+)*/g)].map((m) => m[0]));
+    const names = new Set([...code.matchAll(/\bdata-(?:bs-)?(?:toggle|dismiss|slide-to|slide|ride|spy|provide|api)\b/g)].map((m) => m[0]));
     if (![...names].some((n) => /^data-(bs-)?(toggle|dismiss)$/.test(n))) return null;
     const five = [...names].some((n) => n.startsWith('data-bs-'));
     return {
       otherVersion: five ? /\b(data-(?:toggle|dismiss|slide|ride|spy))(?![\w-])/ : /\b(data-bs-(?:toggle|dismiss|slide|ride|spy))(?![\w-])/,
-      attribute: new RegExp(`\\b(data-bs-(?!theme\\b)[a-z-]+|${[...names].sort((a, b) => b.length - a.length).join('|')})(?![\\w-])`),
+      attribute: new RegExp(`\\b(${[...names].sort((a, b) => b.length - a.length).join('|')})(?![\\w-])`),
       methods: ['modal', 'tooltip', 'popover', 'dropdown', 'collapse', 'carousel', 'scrollspy', 'tab', 'toast', 'alert', 'button', 'affix', 'offcanvas', 'typeahead'],
     };
   }
@@ -46,9 +46,17 @@ export function markupFor(url: string, code: string): Markup | null {
 const SIMPLE: { file: RegExp; sign: RegExp; methods?: string[]; inText?: boolean }[] = [
   { file: /cdn\.tailwindcss\.com|@tailwindcss\/browser/, sign: /\s(class)\s*=/ },
   { file: /\/mathjax[@/]|\/MathJax\.js$/i, sign: /(\$\$|\\\(|\\\[|<math\b|\\begin\{)/, inText: true },
-  { file: /\/prism(js)?[@/][^?]*\.js$/, sign: /\b(lang(?:uage)?-[\w#+-]+)/ },
+  // Also code in Markdown that a script turns into HTML.
+  { file: /\/prism(js)?[@/][^?]*\.js$/, sign: /(\$docsify|\blang(?:uage)?-[\w#+-]+|\bmarked\s*[(.]|\bmarkdownit\s*\(|data-markdown)/ },
   { file: /\/babel-standalone[@/]|@babel\/standalone/, sign: /type\s*=\s*["'](text\/(?:babel|jsx))/ },
   { file: /\/require(\.min)?\.js$/, sign: /\b(data-main|require\s*\(|requirejs|define\s*\()/ },
+  { file: /buttons\.github\.io\/buttons\.js$/, sign: /\b(github-button)\b/ },
+  { file: /(font-?awesome[^?]*|fontawesome[^?]*)\/js\/[\w-]+(\.min)?\.js$/i, sign: /\b(fa[srlbdt]?\s+fa-|fa-(?:solid|regular|brands|light)\b|fa-[a-z])/ },
+  { file: /\/docsify(@[^/]*)?$|\/docsify(\.min)?\.js$/, sign: /(\$docsify|\bid\s*=\s*["']?app\b)/ },
+  { file: /\/holder(\.min)?\.js$/, sign: /\b(holder\.js)\// },
+  { file: /\/parallax(\.min)?\.js$/, sign: /\b(data-parallax|parallax-window|data-depth)\b/, methods: ['parallax'] },
+  { file: /\/ionicons(\.esm)?\.js$/, sign: /<(ion-icon)\b/ },
+  { file: /\/monaco-editor[@/][^?]*\/loader\.js$/, sign: /\b(require\s*[(.])/ },
   { file: /\/jscolor(\.min)?\.js$/, sign: /\b(jscolor|data-jscolor)\b/ },
   { file: /\/twitter\.com\/widgets\.js$|platform\.twitter\.com/, sign: /\b(twitter-[\w-]+)/ },
   { file: /\/becomePatronButton/, sign: /\b(data-patreon-widget-type)/ },
