@@ -1,0 +1,1076 @@
+[
+ {
+  "repo": "AlexxIT/go2rtc",
+  "commit": "8d505ade6bcfcea618ed058e17149c21024bb82f",
+  "language": "Go",
+  "stars": 15084,
+  "pages": [
+   "www/config.html",
+   "www/hls.html",
+   "www/net.html"
+  ]
+ },
+ {
+  "repo": "halfrost/Halfrost-Field",
+  "commit": "50f43f0c99681d9bed5ac28a327fa744b0e7b43d",
+  "language": "Go",
+  "stars": 13266,
+  "pages": [
+   "website/layouts/_default/single.html",
+   "website/themes/cactus/layouts/posts/single.html"
+  ]
+ },
+ {
+  "repo": "vugu/vugu",
+  "commit": "c319906d97e9f4937def666e6b0e0927190ee3f9",
+  "language": "Go",
+  "stars": 5009,
+  "pages": [
+   "cmd/vugu/initialise/templates/index.html.tmpl",
+   "v2/cmd/vugu/initialise/templates/index.html.tmpl",
+   "v2/wasm-test-suite/test-001-simple/index.html.tmpl",
+   "v2/wasm-test-suite/test-002-click/index.html.tmpl",
+   "v2/wasm-test-suite/test-003-prop/index.html.tmpl",
+   "v2/wasm-test-suite/test-004-component-import-alias/index.html.tmpl",
+   "v2/wasm-test-suite/test-004-component-import/index.html.tmpl",
+   "v2/wasm-test-suite/test-004-component/index.html.tmpl",
+   "v2/wasm-test-suite/test-005-issue-80/index.html.tmpl",
+   "v2/wasm-test-suite/test-006-issue-81/index.html.tmpl",
+   "v2/wasm-test-suite/test-007-issue-85/index.html.tmpl",
+   "v2/wasm-test-suite/test-008-for-i/index.html.tmpl",
+   "v2/wasm-test-suite/test-008-for-keyvalue/index.html.tmpl",
+   "v2/wasm-test-suite/test-008-for-kv/index.html.tmpl",
+   "v2/wasm-test-suite/test-009-trim-unused/index.html.tmpl",
+   "v2/wasm-test-suite/test-010-listener-readd/index.html.tmpl",
+   "v2/wasm-test-suite/test-011-wire/index.html.tmpl",
+   "v2/wasm-test-suite/test-012-router/index.html.tmpl",
+   "v2/wasm-test-suite/test-013-issue-117/index.html.tmpl",
+   "v2/wasm-test-suite/test-014-attrintf/index.html.tmpl",
+   "v2/wasm-test-suite/test-015-attribute-lister/index.html.tmpl",
+   "v2/wasm-test-suite/test-016-svg/index.html.tmpl",
+   "v2/wasm-test-suite/test-017-nesting/index.html.tmpl",
+   "v2/wasm-test-suite/test-018-comp-events/index.html.tmpl",
+   "v2/wasm-test-suite/test-019-js-create-populate/index.html.tmpl",
+   "v2/wasm-test-suite/test-021-slots/index.html.tmpl",
+   "v2/wasm-test-suite/test-022-event-listener/index.html.tmpl",
+   "v2/wasm-test-suite/test-023-lifecycle-callbacks/index.html.tmpl",
+   "v2/wasm-test-suite/test-024-event-buffer-size/index.html.tmpl",
+   "v2/wasm-test-suite/test-025-valueof/index.html.tmpl",
+   "wasm-test-suite/test-001-simple/index.html.tmpl",
+   "wasm-test-suite/test-002-click/index.html.tmpl",
+   "wasm-test-suite/test-003-prop/index.html.tmpl",
+   "wasm-test-suite/test-004-component/index.html.tmpl",
+   "wasm-test-suite/test-005-issue-80/index.html.tmpl",
+   "wasm-test-suite/test-006-issue-81/index.html.tmpl",
+   "wasm-test-suite/test-007-issue-85/index.html.tmpl",
+   "wasm-test-suite/test-008-for-i/index.html.tmpl",
+   "wasm-test-suite/test-008-for-keyvalue/index.html.tmpl",
+   "wasm-test-suite/test-008-for-kv/index.html.tmpl",
+   "wasm-test-suite/test-009-trim-unused/index.html.tmpl",
+   "wasm-test-suite/test-010-listener-readd/index.html.tmpl",
+   "wasm-test-suite/test-011-wire/index.html.tmpl",
+   "wasm-test-suite/test-012-router/index.html.tmpl",
+   "wasm-test-suite/test-013-issue-117/index.html.tmpl",
+   "wasm-test-suite/test-014-attrintf/index.html.tmpl",
+   "wasm-test-suite/test-015-attribute-lister/index.html.tmpl",
+   "wasm-test-suite/test-016-svg/index.html.tmpl",
+   "wasm-test-suite/test-017-nesting/index.html.tmpl",
+   "wasm-test-suite/test-018-comp-events/index.html.tmpl",
+   "wasm-test-suite/test-019-js-create-populate/index.html.tmpl",
+   "wasm-test-suite/test-020-vgform/index.html.tmpl",
+   "wasm-test-suite/test-021-slots/index.html.tmpl",
+   "wasm-test-suite/test-022-event-listener/index.html.tmpl",
+   "wasm-test-suite/test-023-lifecycle-callbacks/index.html.tmpl",
+   "wasm-test-suite/test-024-event-buffer-size/index.html.tmpl",
+   "wasm-test-suite/test-025-valueof/index.html.tmpl"
+  ]
+ },
+ {
+  "repo": "autobrr/qui",
+  "commit": "87b9036779ef8e1a9e3727b44946d979ea42be35",
+  "language": "Go",
+  "stars": 4984,
+  "pages": [
+   "internal/web/swagger/index.html"
+  ]
+ },
+ {
+  "repo": "gin-gonic/examples",
+  "commit": "e50e4d2b0b18aca94cfe049cceb91e17f3dca264",
+  "language": "Go",
+  "stars": 4612,
+  "pages": [
+   "realtime-advanced/resources/room_login.templ.html",
+   "server-sent-event/public/index.html"
+  ]
+ },
+ {
+  "repo": "timelinize/timelinize",
+  "commit": "11ecc5af75a5b0e0250c6197eb213e2b2b7f7c7d",
+  "language": "Go",
+  "stars": 3739,
+  "pages": [
+   "frontend/index.html"
+  ]
+ },
+ {
+  "repo": "FairwindsOps/polaris",
+  "commit": "1c5119b362b1cd97900aa0605e8e17dfdd6bf163",
+  "language": "Go",
+  "stars": 3409,
+  "pages": [
+   "pkg/dashboard/templates/main.gohtml"
+  ]
+ },
+ {
+  "repo": "amalshaji/portr",
+  "commit": "87412edbcdc560afff42d77fe12269fdfdc28496",
+  "language": "Go",
+  "stars": 3203,
+  "pages": [
+   "internal/utils/error-templates/connection-lost.html",
+   "internal/utils/error-templates/local-server-not-online.html",
+   "internal/utils/error-templates/unregistered-subdomain.html"
+  ]
+ },
+ {
+  "repo": "go-eagle/eagle",
+  "commit": "b1301b093ebe53e2e12040e1c83f3a65e5b1ab4a",
+  "language": "Go",
+  "stars": 2419,
+  "pages": [
+   "internal/templates/layouts/footer.html"
+  ]
+ },
+ {
+  "repo": "ArtalkJS/Artalk",
+  "commit": "462bdfe0a31a30216c5d26651c6406a8b2ca8d76",
+  "language": "Go",
+  "stars": 2396,
+  "pages": [
+   "ui/artalk/index.html"
+  ]
+ },
+ {
+  "repo": "kubetail-org/kubetail",
+  "commit": "e42c9a41c6550b4358de6119dc583d359c1807b4",
+  "language": "Go",
+  "stars": 1820,
+  "pages": [
+   "cluster/api/static/graphiql.html",
+   "dashboard/static/graphiql.html"
+  ]
+ },
+ {
+  "repo": "wa8n/wblog",
+  "commit": "d96c11c1471f409520a989a99d22affc84a65c1a",
+  "language": "Go",
+  "stars": 1189,
+  "pages": [
+   "views/page/display.html",
+   "views/page/modify.html",
+   "views/page/new.html",
+   "views/post/display.html",
+   "views/post/modify.html",
+   "views/post/new.html"
+  ]
+ },
+ {
+  "repo": "zkep/my-geektime",
+  "commit": "a9bbb4a55ba4f662ebb244bdaf55252a227d360c",
+  "language": "Go",
+  "stars": 863,
+  "pages": [
+   "internal/service/docsite.html.tpl"
+  ]
+ },
+ {
+  "repo": "qingwave/weave",
+  "commit": "8bdbd37ba86bfaf57e93bbd22c0adc622512b4b8",
+  "language": "Go",
+  "stars": 602,
+  "pages": [
+   "static/terminal.html"
+  ]
+ },
+ {
+  "repo": "xiaogao67/gin-cloud-storage",
+  "commit": "c55c0f576ea8ff47fa4dae0fa973936a7de3f969",
+  "language": "Go",
+  "stars": 598,
+  "pages": [
+   "view/share.html"
+  ]
+ },
+ {
+  "repo": "jiajunhuang/blog",
+  "commit": "1f0b008152ed5f6710d080118b9dbef0ca9f1ed7",
+  "language": "Go",
+  "stars": 595,
+  "pages": [
+   "templates/footer.html",
+   "templates/header.html"
+  ]
+ },
+ {
+  "repo": "fesiong/anqicms",
+  "commit": "fad29cdf40b8b659a63fcbddb0a687d53ea73977",
+  "language": "Go",
+  "stars": 569,
+  "pages": [
+   "template/shop/base.html"
+  ]
+ },
+ {
+  "repo": "Gridea-Pro/gridea-pro",
+  "commit": "3d0d3da20e7d78aed53bcfea53d842a56ac5f9ed",
+  "language": "Go",
+  "stars": 480,
+  "pages": [
+   "frontend/public/default-files/themes/amore-jinja2/templates/partials/disqus.html",
+   "frontend/public/default-files/themes/amore-jinja2/templates/partials/gitalk.html",
+   "frontend/public/default-files/themes/amore-jinja2/templates/partials/valine.html",
+   "frontend/public/default-files/themes/flavor-theme/templates/partials/comment-gitalk.html",
+   "frontend/public/default-files/themes/flavor-theme/templates/partials/comment-twikoo.html",
+   "frontend/public/default-files/themes/flavor-theme/templates/partials/comment-valine.html",
+   "frontend/public/default-files/themes/inotes/templates/includes/disqus.html",
+   "frontend/public/default-files/themes/inotes/templates/includes/gitalk.html",
+   "frontend/public/default-files/themes/inotes/templates/post.html"
+  ]
+ },
+ {
+  "repo": "aceberg/ExerciseDiary",
+  "commit": "02b382a71aadf78083f4789640cac5e3054ab45c",
+  "language": "Go",
+  "stars": 476,
+  "pages": [
+   "internal/web/templates/header.html"
+  ]
+ },
+ {
+  "repo": "umputun/tg-spam",
+  "commit": "f2fef09c99dfe2dbfa82be885bfdc7d617007ad7",
+  "language": "Go",
+  "stars": 466,
+  "pages": [
+   "_examples/simplechat/web/assets/index.html",
+   "_examples/simplechat/web/assets/login.html"
+  ]
+ },
+ {
+  "repo": "izghua/go-blog",
+  "commit": "451fb611c990e26fb60e1e93f2830d52b550c427",
+  "language": "Go",
+  "stars": 462,
+  "pages": [
+   "template/home/detail.tmpl"
+  ]
+ },
+ {
+  "repo": "tx7do/kratos-transport",
+  "commit": "be3468faa9f4ffc0e8bb608f70785693f0c3a55b",
+  "language": "Go",
+  "stars": 456,
+  "pages": [
+   "transport/signalr/index.html",
+   "transport/socketio/index.html"
+  ]
+ },
+ {
+  "repo": "skerkour/markdown-ninja",
+  "commit": "927423872e2e0cbe6e16a22ddbd49b768b16cacb",
+  "language": "Go",
+  "stars": 420,
+  "pages": [
+   "stdx/objx/codegen/index.html"
+  ]
+ },
+ {
+  "repo": "lissy93/who-dat",
+  "commit": "b307ecbac101f66c7669cda41b2052cfcb427625",
+  "language": "Go",
+  "stars": 339,
+  "pages": [
+   "internal/web/static/docs.html",
+   "internal/web/static/index.html"
+  ]
+ },
+ {
+  "repo": "infercrane/infercrane",
+  "commit": "f0c263469744c67a15f5d939870d3ddd0c2db420",
+  "language": "Go",
+  "stars": 330,
+  "pages": [
+   "tools/poc-local/live.html",
+   "tools/poc-local/progress.html"
+  ]
+ },
+ {
+  "repo": "machinebox/remoto",
+  "commit": "eff21a7d321f7d4f0d1736eb43e1af34025d006b",
+  "language": "Go",
+  "stars": 303,
+  "pages": [
+   "console/www/templates/definition.plush.html"
+  ]
+ },
+ {
+  "repo": "dingoblog/dingo",
+  "commit": "6a7966f0394b9c61a281ce7615dba7053cfcc536",
+  "language": "Go",
+  "stars": 279,
+  "pages": [
+   "view/admin/default.html",
+   "view/admin/login.html",
+   "view/admin/signup.html",
+   "view/default/default.html"
+  ]
+ },
+ {
+  "repo": "aceberg/miniboard",
+  "commit": "8f456977beb7620a8e25b17a52705b2f873be4a6",
+  "language": "Go",
+  "stars": 241,
+  "pages": [
+   "internal/web/templates/header.html"
+  ]
+ },
+ {
+  "repo": "unblocked/chissl",
+  "commit": "dc7eb025752d85de82a611672bb061b8fe21948b",
+  "language": "Go",
+  "stars": 198,
+  "pages": [
+   "server/dashboard/templates/index.html",
+   "server/dashboard/templates/login.html"
+  ]
+ },
+ {
+  "repo": "softchris/golang-book",
+  "commit": "f9411a8145cbc1f72ff92e089a4c6b294a56a90b",
+  "language": "Go",
+  "stars": 177,
+  "pages": [
+   "index.html"
+  ]
+ },
+ {
+  "repo": "yehux/Coot",
+  "commit": "3d25f18171114f294fc22ce3f33def4fd0e02a67",
+  "language": "Go",
+  "stars": 171,
+  "pages": [
+   "static/libs/codes/mode/slim/index.html"
+  ]
+ },
+ {
+  "repo": "primecitizens/pcz",
+  "commit": "e00ae90b764455c5da0d49431a5cdd6a9aac5b9c",
+  "language": "Go",
+  "stars": 169,
+  "pages": [
+   "cmd/dev/web/serve.html"
+  ]
+ },
+ {
+  "repo": "auth0-samples/auth0-golang-web-app",
+  "commit": "c497850bb91f05f452572aac022945ba9d5ab857",
+  "language": "Go",
+  "stars": 158,
+  "pages": [
+   "01-Login/web/template/home.html",
+   "01-Login/web/template/user.html"
+  ]
+ },
+ {
+  "repo": "hhandhuan/ku-bbs",
+  "commit": "8d0275165c8e6368e31efa3c39be0eed40b7d4f4",
+  "language": "Go",
+  "stars": 155,
+  "pages": [
+   "web/templates/layouts/base.html"
+  ]
+ },
+ {
+  "repo": "aymanhs/nanotdb",
+  "commit": "da5d8025b2edd8e0345dab431aff5d6a58fc1721",
+  "language": "Go",
+  "stars": 141,
+  "pages": [
+   "internal/web/static/dashboard.html",
+   "internal/web/static/editor.html",
+   "internal/web/static/index.html"
+  ]
+ },
+ {
+  "repo": "gjovanovicst/golang-auth-api",
+  "commit": "c1fcbffd3358cbf550e5754bc3a883707dc093f2",
+  "language": "Go",
+  "stars": 128,
+  "pages": [
+   "web/templates/pages/email_template_editor_window.tmpl"
+  ]
+ },
+ {
+  "repo": "ewhal/Pastebin",
+  "commit": "7d2e1e2c2568aa1b569ad6926c1415e8316d2451",
+  "language": "Go",
+  "stars": 114,
+  "pages": [
+   "assets/index.html",
+   "assets/login.html",
+   "assets/pastes.html",
+   "assets/register.html",
+   "assets/syntax.html"
+  ]
+ },
+ {
+  "repo": "ehabterra/apispec",
+  "commit": "8f83f34b9e0c81797636cba38e0b27f235bb933a",
+  "language": "Go",
+  "stars": 109,
+  "pages": [
+   "cmd/apispecui/assets/redoc.html",
+   "cmd/apispecui/assets/scalar.html",
+   "cmd/apispecui/assets/swagger.html",
+   "internal/diagserver/server_ui.html",
+   "internal/spec/cytoscape_template.html",
+   "internal/spec/paginated_template.html",
+   "scripts/metrics_viewer.html"
+  ]
+ },
+ {
+  "repo": "Darkness4/auth-htmx",
+  "commit": "a720e77f655ed1d36c428effab82df24995ad195",
+  "language": "Go",
+  "stars": 106,
+  "pages": [
+   "base.html",
+   "pages/page.tmpl"
+  ]
+ },
+ {
+  "repo": "K0lin/loglynx",
+  "commit": "6237b5191b097aee8c63e6976ad2cbb6a53a339f",
+  "language": "Go",
+  "stars": 91,
+  "pages": [
+   "web/templates/layouts/_header.html",
+   "web/templates/pages/geographic.html",
+   "web/templates/pages/ip-detail.html"
+  ]
+ },
+ {
+  "repo": "aliml92/anor",
+  "commit": "3bb71205737187e35be4db9522437caf2c2db53e",
+  "language": "Go",
+  "stars": 90,
+  "pages": [
+   "html/templates/shared/bottom_scripts.gohtml",
+   "html/templates/shared/head_assets.gohtml"
+  ]
+ },
+ {
+  "repo": "nikhilnarayanan623/ecommerce-gin-clean-arch",
+  "commit": "7d8e645bf5377422c08f5d21c20b9d809535fd11",
+  "language": "Go",
+  "stars": 89,
+  "pages": [
+   "views/paymentForm.html"
+  ]
+ },
+ {
+  "repo": "tsawler/bookings-app",
+  "commit": "ef5fd361dc09d284f013de8fff082a127de53466",
+  "language": "Go",
+  "stars": 67,
+  "pages": [
+   "templates/base.layout.tmpl",
+   "working-html/about.html",
+   "working-html/contact.html",
+   "working-html/generals.html",
+   "working-html/index.html",
+   "working-html/majors.html",
+   "working-html/make-reservation.html",
+   "working-html/reservation.html"
+  ]
+ },
+ {
+  "repo": "Howard3/chia-goths",
+  "commit": "6ef1ab3edefaf4a8023232fa7591cca472d73873",
+  "language": "Go",
+  "stars": 62,
+  "pages": [
+   "templates/layouts/main.gohtml"
+  ]
+ },
+ {
+  "repo": "emarifer/go-echo-templ-project-structure",
+  "commit": "54d294b3e1b0151e3997bbc7814be46f359e6df8",
+  "language": "Go",
+  "stars": 62,
+  "pages": [
+   "views/404.html"
+  ]
+ },
+ {
+  "repo": "neosy/elengrab",
+  "commit": "6a8266d93330a7f8a5d5f481936ca9e34275388e",
+  "language": "Go",
+  "stars": 60,
+  "pages": [
+   "internal/api/rest/server/assets/templates/layouts/base.html"
+  ]
+ },
+ {
+  "repo": "Baiyuetribe/alist_fiber",
+  "commit": "270ea9f1013ff6be0d104095bf5776a17a336ac1",
+  "language": "Go",
+  "stars": 58,
+  "pages": [
+   "go-fiber/web/index.html",
+   "vue/public/index.html"
+  ]
+ },
+ {
+  "repo": "nunoOliveiraqwe/torii",
+  "commit": "2444280ba438ba14d0083a79e4a14c67857de700",
+  "language": "Go",
+  "stars": 58,
+  "pages": [
+   "api/ui/templates/base.html",
+   "api/ui/templates/dashboard.html"
+  ]
+ },
+ {
+  "repo": "romnn/ldap-manager",
+  "commit": "40b08027d55a3f16edc9a403868f0d288b656a72",
+  "language": "Go",
+  "stars": 58,
+  "pages": [
+   "website/index.html"
+  ]
+ },
+ {
+  "repo": "naiba/solitudes",
+  "commit": "d8a147094ab57780540564cea6e5d9b539389063",
+  "language": "Go",
+  "stars": 56,
+  "pages": [
+   "resource/themes/admin/default/templates/js.html",
+   "resource/themes/admin/default/templates/note.html",
+   "resource/themes/admin/default/templates/publish.html"
+  ]
+ },
+ {
+  "repo": "Canner/WrenAI",
+  "commit": "93af5d643d6e0c53c38e93969c0f9d7244d5b570",
+  "language": "Python",
+  "stars": 18667,
+  "pages": [
+   "core/wren/src/wren/templates/profile_form.html"
+  ]
+ },
+ {
+  "repo": "cookiecutter/cookiecutter-django",
+  "commit": "7f6f7e65cfe5274b917fd5b443b28af95262f1e5",
+  "language": "Python",
+  "stars": 13649,
+  "pages": [
+   "{{cookiecutter.project_slug}}/{{cookiecutter.project_slug}}/templates/base.html"
+  ]
+ },
+ {
+  "repo": "pennersr/django-allauth",
+  "commit": "0bd3884053b543a0b1c100f2c278a378a708506f",
+  "language": "Python",
+  "stars": 10391,
+  "pages": [
+   "allauth/headless/templates/headless/spec/redoc_cdn.html",
+   "allauth/headless/templates/headless/spec/swagger_cdn.html"
+  ]
+ },
+ {
+  "repo": "vitalik/django-ninja",
+  "commit": "c9dd485c63f08192823dba5ee8bbe5bdc0a032eb",
+  "language": "Python",
+  "stars": 9272,
+  "pages": [
+   "ninja/templates/ninja/redoc_cdn.html",
+   "ninja/templates/ninja/swagger_cdn.html"
+  ]
+ },
+ {
+  "repo": "jofpin/trape",
+  "commit": "6baae245691997742a51979767254d7da580eadd",
+  "language": "Python",
+  "stars": 9102,
+  "pages": [
+   "templates/home.html",
+   "templates/login.html"
+  ]
+ },
+ {
+  "repo": "Gozargah/Marzban",
+  "commit": "7f396db3e703d71a28060bc9ce4a532ec64cb1f4",
+  "language": "Python",
+  "stars": 7578,
+  "pages": [
+   "app/templates/subscription/index.html"
+  ]
+ },
+ {
+  "repo": "Anil-matcha/suparagent",
+  "commit": "f77900c335b28d28114cb9702ad101a6c27983fe",
+  "language": "Python",
+  "stars": 7469,
+  "pages": [
+   "desktop-image/motion/blocks/data-chart/data-chart.html"
+  ]
+ },
+ {
+  "repo": "mediacms-io/mediacms",
+  "commit": "2195cad79b84db8dd9c363eab8b05a262a7eb445",
+  "language": "Python",
+  "stars": 5222,
+  "pages": [
+   "templates/cms/add-media.html"
+  ]
+ },
+ {
+  "repo": "miguelgrinberg/microblog",
+  "commit": "a975ef64864354867c88e0ed3a17ba7d17dca752",
+  "language": "Python",
+  "stars": 4775,
+  "pages": [
+   "app/templates/base.html"
+  ]
+ },
+ {
+  "repo": "strawberry-graphql/strawberry",
+  "commit": "61f5843ca4b3f7c43c4fa31c47732c6fdd93d7fe",
+  "language": "Python",
+  "stars": 4730,
+  "pages": [
+   "strawberry/static/graphiql.html"
+  ]
+ },
+ {
+  "repo": "schenkd/nginx-ui",
+  "commit": "8c12f54d381aa6dee6e8bd683036beaaddc96eca",
+  "language": "Python",
+  "stars": 4460,
+  "pages": [
+   "app/templates/index.html"
+  ]
+ },
+ {
+  "repo": "graphql-python/graphene-django",
+  "commit": "0e6ef22a87dfaa3c22fce62ddcd7d91d6fe1a830",
+  "language": "Python",
+  "stars": 4395,
+  "pages": [
+   "graphene_django/templates/graphene/graphiql.html"
+  ]
+ },
+ {
+  "repo": "seanmorley15/AdventureLog",
+  "commit": "e17bc9a05e082b1fae6438107d0250205e55f3f8",
+  "language": "Python",
+  "stars": 4008,
+  "pages": [
+   "backend/server/templates/base.html"
+  ]
+ },
+ {
+  "repo": "fastapi-admin/fastapi-admin",
+  "commit": "26df1c4d2eea3866ff2171b850a7635a9c131742",
+  "language": "Python",
+  "stars": 3827,
+  "pages": [
+   "fastapi_admin/templates/base.html",
+   "fastapi_admin/templates/providers/login/login.html",
+   "fastapi_admin/templates/widgets/displays/json.html",
+   "fastapi_admin/templates/widgets/filters/datetime.html",
+   "fastapi_admin/templates/widgets/inputs/datetime.html",
+   "fastapi_admin/templates/widgets/inputs/json.html"
+  ]
+ },
+ {
+  "repo": "guohongze/adminset",
+  "commit": "6c122c2824e6553b09ebd16a1fa05a593198c5ec",
+  "language": "Python",
+  "stars": 3447,
+  "pages": [
+   "templates/cmdb/webssh.html"
+  ]
+ },
+ {
+  "repo": "nyaadevs/nyaa",
+  "commit": "4fe0ff5b1aa7ec7c9bb2667d97e10ce2a318c676",
+  "language": "Python",
+  "stars": 3407,
+  "pages": [
+   "nyaa/templates/layout.html"
+  ]
+ },
+ {
+  "repo": "my8100/scrapydweb",
+  "commit": "1341cf93561f4bbf3ca387e51f7569674453452b",
+  "language": "Python",
+  "stars": 3406,
+  "pages": [
+   "scrapydweb/templates/scrapydweb/schedule.html"
+  ]
+ },
+ {
+  "repo": "av/harbor",
+  "commit": "3d834d99c6bf40968992c7a31042e46d21f91049",
+  "language": "Python",
+  "stars": 3371,
+  "pages": [
+   "services/boost/src/custom_modules/artifacts/fluid.html",
+   "services/boost/src/custom_modules/artifacts/fluid_mini.html",
+   "services/landing/www/index.html"
+  ]
+ },
+ {
+  "repo": "brightbeanxyz/brightbean-studio",
+  "commit": "24eebade404db498e2e12175062e0822801bfb5c",
+  "language": "Python",
+  "stars": 2776,
+  "pages": [
+   "templates/base.html",
+   "templates/ninja/swagger_cdn.html"
+  ]
+ },
+ {
+  "repo": "TNT-Likely/PanWatch",
+  "commit": "59f9545bbcb197b38c5395a7df24e28673e3598c",
+  "language": "Python",
+  "stars": 2754,
+  "pages": [
+   "frontend/index.html"
+  ]
+ },
+ {
+  "repo": "decompiler-explorer/decompiler-explorer",
+  "commit": "02e4c0d5d7e71e676a3f75c9150e9b4a845547c0",
+  "language": "Python",
+  "stars": 2750,
+  "pages": [
+   "templates/explorer/faq.html",
+   "templates/explorer/index.html"
+  ]
+ },
+ {
+  "repo": "Django-CRM/Django-CRM",
+  "commit": "024523797cd856ad934222c7bdf5d4c557e40eea",
+  "language": "Python",
+  "stars": 2492,
+  "pages": [
+   "backend/common/swagger-ui.html"
+  ]
+ },
+ {
+  "repo": "wsvincent/lithium",
+  "commit": "063b54bd740750d5a46e2ede6c207eb93bd6e667",
+  "language": "Python",
+  "stars": 2459,
+  "pages": [
+   "templates/_base.html"
+  ]
+ },
+ {
+  "repo": "Tivix/django-rest-auth",
+  "commit": "cdd04aa9be7ad3da6b417380ee14b3ff4d5459ba",
+  "language": "Python",
+  "stars": 2408,
+  "pages": [
+   "demo/templates/base.html"
+  ]
+ },
+ {
+  "repo": "mirumee/ariadne",
+  "commit": "d713926b18dd1ce3066c2e85a1ac1bdaf349bfbb",
+  "language": "Python",
+  "stars": 2347,
+  "pages": [
+   "ariadne/explorer/templates/playground.html"
+  ]
+ },
+ {
+  "repo": "dot-agent/nextpy",
+  "commit": "e8cc331f724da378d4325e3c9035ff867bf9a522",
+  "language": "Python",
+  "stars": 2344,
+  "pages": [
+   "ai-notebooks/giftshop/app/templates/gifts copy.html",
+   "ai-notebooks/giftshop/app/templates/gifts.html",
+   "ai-notebooks/giftshop/app/templates/index.html"
+  ]
+ },
+ {
+  "repo": "wooey/Wooey",
+  "commit": "56370ae795b964a3be17cb84572495a1b493cc09",
+  "language": "Python",
+  "stars": 2257,
+  "pages": [
+   "wooey/templates/wooey/base.html",
+   "wooey/templates/wooey/jobs/job_view.html",
+   "wooey/templates/wooey/scrapbook.html"
+  ]
+ },
+ {
+  "repo": "widgetti/solara",
+  "commit": "5dc7268eed0b3e3980cb69ccff45f8ec4fa78355",
+  "language": "Python",
+  "stars": 2180,
+  "pages": [
+   "solara/server/templates/plain.html"
+  ]
+ },
+ {
+  "repo": "Gururagavendra/gmail-cleaner",
+  "commit": "5eb2cdde4f4c9b65d216a968cb3507c5b234f10f",
+  "language": "Python",
+  "stars": 2168,
+  "pages": [
+   "templates/index.html"
+  ]
+ },
+ {
+  "repo": "greyli/helloflask",
+  "commit": "e9aad919ed906c107a6daaef3dec6d78384693ea",
+  "language": "Python",
+  "stars": 2071,
+  "pages": [
+   "demos/assets/static/ckeditor/samples/old/jquery.html"
+  ]
+ },
+ {
+  "repo": "Cloud-CV/EvalAI",
+  "commit": "f357555b26d08307a8b7d7fe5410c244dc99e552",
+  "language": "Python",
+  "stars": 2058,
+  "pages": [
+   "frontend/base.html"
+  ]
+ },
+ {
+  "repo": "django-wiki/django-wiki",
+  "commit": "a5b10b19beac77270893fa878f0085567395f7a7",
+  "language": "Python",
+  "stars": 1942,
+  "pages": [
+   "src/wiki/plugins/images/static/wiki/colorbox/example1/index.html"
+  ]
+ },
+ {
+  "repo": "jazzband/django-two-factor-auth",
+  "commit": "2b9a34d05c9b2335321f299352cd73958652d148",
+  "language": "Python",
+  "stars": 1885,
+  "pages": [
+   "two_factor/templates/two_factor/_base.html"
+  ]
+ },
+ {
+  "repo": "iMerica/dj-rest-auth",
+  "commit": "3e3b22fdce7b99dca9ed28082591b0fe0fa22bd0",
+  "language": "Python",
+  "stars": 1880,
+  "pages": [
+   "demo/templates/base.html"
+  ]
+ },
+ {
+  "repo": "codingforentrepreneurs/eCommerce",
+  "commit": "80e38cb5319c8f470db00c469bebd7a5e9cdad38",
+  "language": "Python",
+  "stars": 1777,
+  "pages": [
+   "fasttracktojquery/index.html",
+   "src/templates/base/js.html",
+   "src/templates/bootstrap/example.html",
+   "src/templates/home_page.html"
+  ]
+ },
+ {
+  "repo": "karpathy/arxiv-sanity-lite",
+  "commit": "d7a303b410b0246fbd19087e37f1885f7ca8a9dc",
+  "language": "Python",
+  "stars": 1744,
+  "pages": [
+   "templates/base.html"
+  ]
+ },
+ {
+  "repo": "django-helpdesk/django-helpdesk",
+  "commit": "afbc9ca818b99307ed83ff2e7d5a901cdf1247e2",
+  "language": "Python",
+  "stars": 1701,
+  "pages": [
+   "src/helpdesk/templates/helpdesk/base_js.html",
+   "src/helpdesk/templates/helpdesk/checklist_form.html",
+   "src/helpdesk/templates/helpdesk/checklist_templates.html",
+   "src/helpdesk/templates/helpdesk/report_output.html"
+  ]
+ },
+ {
+  "repo": "stacklens/django_blog_tutorial",
+  "commit": "171b1c2bf47d6ea9f88d980ef1ba12827ce07832",
+  "language": "Python",
+  "stars": 1437,
+  "pages": [
+   "templates/base.html"
+  ]
+ },
+ {
+  "repo": "arrobalytics/django-ledger",
+  "commit": "a7d6a4aec5cf081ef33dbf15afb8f2e67eb7c9d6",
+  "language": "Python",
+  "stars": 1405,
+  "pages": [
+   "django_ledger/templates/django_ledger/data_import/import_job_txs.html"
+  ]
+ },
+ {
+  "repo": "emalderson/ThePhish",
+  "commit": "c8aedee18f1802e3adec008665ab220d1c632a23",
+  "language": "Python",
+  "stars": 1390,
+  "pages": [
+   "app/templates/index.html"
+  ]
+ },
+ {
+  "repo": "wsvincent/djangoforbeginners",
+  "commit": "41958e2c9e7c8f605c98dcb4542517c6964ab94c",
+  "language": "Python",
+  "stars": 1388,
+  "pages": [
+   "ch11-newspaper-bootstrap/templates/base.html",
+   "ch12-newspaper-password/templates/base.html",
+   "ch13-newspaper-articles/templates/base.html",
+   "ch14-newspaper-perms/templates/base.html",
+   "ch15-newspaper-comments/templates/base.html",
+   "ch16-performance/templates/base.html",
+   "ch17-deployment/templates/base.html",
+   "ch18-web-apis/templates/base.html"
+  ]
+ },
+ {
+  "repo": "dongweiming/web_develop",
+  "commit": "9e7b4f3716630c176aac680d9cb50038b4373432",
+  "language": "Python",
+  "stars": 1237,
+  "pages": [
+   "chapter12/section2/Untitled.html"
+  ]
+ },
+ {
+  "repo": "developmentseed/titiler",
+  "commit": "381a120b74cb07c7495b4ae2c53b11d1f67e0619",
+  "language": "Python",
+  "stars": 1222,
+  "pages": [
+   "src/titiler/application/titiler/application/templates/header.html",
+   "src/titiler/core/titiler/core/templates/base.html",
+   "src/titiler/core/titiler/core/templates/header.html",
+   "src/titiler/core/titiler/core/templates/map.html",
+   "src/titiler/extensions/titiler/extensions/templates/cog_viewer.html",
+   "src/titiler/extensions/titiler/extensions/templates/stac_viewer.html",
+   "src/titiler/xarray/titiler/xarray/templates/header.html"
+  ]
+ },
+ {
+  "repo": "PhialsBasement/LibreCrawl",
+  "commit": "20e08c2696f6e3e63d4583760e2d178d19d98698",
+  "language": "Python",
+  "stars": 1208,
+  "pages": [
+   "web/templates/index.html"
+  ]
+ },
+ {
+  "repo": "nitely/Spirit",
+  "commit": "b90fb47f4a7c034a25a784812d178f995d70591b",
+  "language": "Python",
+  "stars": 1186,
+  "pages": [
+   "spirit/core/templates/spirit/_footer.html"
+  ]
+ },
+ {
+  "repo": "nsupdate-info/nsupdate.info",
+  "commit": "3160cb1d8a6971b206c7a6bcbf7b9e1f951530c0",
+  "language": "Python",
+  "stars": 1139,
+  "pages": [
+   "src/nsupdate/templates/base.html"
+  ]
+ },
+ {
+  "repo": "marc-shade/world-intel-mcp",
+  "commit": "fdebf9a8de6e00ed688053dd647cafedc179708b",
+  "language": "Python",
+  "stars": 1134,
+  "pages": [
+   "src/world_intel_mcp/dashboard/index.html"
+  ]
+ },
+ {
+  "repo": "brettkromkamp/contextualise",
+  "commit": "79128cc0a9e58739f3985747fb812c5cf918f682",
+  "language": "Python",
+  "stars": 1114,
+  "pages": [
+   "src/contextualise/templates/image/index.html",
+   "src/contextualise/templates/index.html",
+   "src/contextualise/templates/layout.html",
+   "src/contextualise/templates/link/index.html",
+   "src/contextualise/templates/location/add.html",
+   "src/contextualise/templates/note/add.html",
+   "src/contextualise/templates/note/convert.html",
+   "src/contextualise/templates/note/edit.html",
+   "src/contextualise/templates/note/index.html",
+   "src/contextualise/templates/resources/images.html",
+   "src/contextualise/templates/resources/scenes.html",
+   "src/contextualise/templates/resources/videos.html",
+   "src/contextualise/templates/security/layout.html",
+   "src/contextualise/templates/tag/add.html",
+   "src/contextualise/templates/temporal/add.html",
+   "src/contextualise/templates/three_d/index.html",
+   "src/contextualise/templates/three_d/view.html",
+   "src/contextualise/templates/topic/add_note.html",
+   "src/contextualise/templates/topic/create.html",
+   "src/contextualise/templates/topic/edit.html",
+   "src/contextualise/templates/topic/edit_note.html",
+   "src/contextualise/templates/topic/view.html",
+   "src/contextualise/templates/video/index.html",
+   "src/contextualise/templates/visualisation/geographic_map.html",
+   "src/contextualise/templates/visualisation/network.html",
+   "src/contextualise/templates/visualisation/timeline.html"
+  ]
+ },
+ {
+  "repo": "burness/tensorflow-101",
+  "commit": "c775a54af86542940e6e69b7d90d8d7e8aa9aeb9",
+  "language": "Python",
+  "stars": 1107,
+  "pages": [
+   "deepcolor/web/draw.html",
+   "deepcolor/web/index.html"
+  ]
+ },
+ {
+  "repo": "open-net-worth-ai/open-net-worth",
+  "commit": "67f88e6dbf7c4f2f81f350677719e66a040491c6",
+  "language": "Python",
+  "stars": 1095,
+  "pages": [
+   "design/cashflow-sankey/mockup.html"
+  ]
+ }
+]
