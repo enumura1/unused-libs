@@ -11,12 +11,16 @@ out.push(`- Time per project: median ${ms[ms.length >> 1]} ms, slowest ${ms.at(-
 out.push('| | Go | Python |', '|---|---|---|');
 const line = (name, get) => out.push(`| ${name} | ${['Go', 'Python'].map((l) => show(count(rows.filter((r) => r.language === l).flatMap(get)))).join(' | ')} |`);
 line('Libraries found as they are', (r) => (r.real ?? []).map((l) => l.verdict));
+for (const way of ['not used: Bootstrap', 'not used: jQuery plugin'])
+  line(`Added, **${way}**`, (r) => (r.added?.[way] ? [r.added[way].verdict] : []));
+for (const way of ['used: Bootstrap by attribute', 'used: jQuery plugin', 'used: jQuery through a plugin'])
+  line(`Added, ${way}`, (r) => (r.added?.[way] ? [r.added[way].verdict] : []));
 line('Added, **not used**', (r) => (r.added?.unused ? [r.added.unused.verdict] : []));
 for (const way of ['direct call', 'onclick', 'event listener', 'window alias', 'template branch', 'own script file'])
   line(`Added, used: ${way}`, (r) => (r.added?.[way] ? [r.added[way].verdict] : []));
 out.push('', '### Called UNUSED in the projects as they are', '');
 for (const r of rows) for (const l of r.real ?? []) if (l.verdict === 'unused') out.push(`- ${r.repo} ${l.file}:${l.line} ${l.url} (${l.reasons[0]})`);
 out.push('', '### Used, but called UNUSED (must be empty)', '');
-for (const r of rows) for (const [way, a] of Object.entries(r.added ?? {})) if (way !== 'unused' && ['unused', 'missing'].includes(a.verdict)) out.push(`- ${r.repo}: ${way}, ${a.lib} ${a.verdict}`);
+for (const r of rows) for (const [way, a] of Object.entries(r.added ?? {})) if (way !== 'unused' && !way.startsWith('not used') && ['unused', 'missing'].includes(a.verdict)) out.push(`- ${r.repo}: ${way}, ${a.lib} ${a.verdict}`);
 out.push('', '### Errors', '', ...rows.filter((r) => r.error || r.skipped).map((r) => `- ${r.repo}: ${(r.error ?? r.skipped).split('\n')[0]}`));
 console.log(out.join('\n'));
