@@ -13,7 +13,12 @@ import { findPython } from './pythoncode.js';
 import { lineAt } from './server.js';
 import { composition, hasForeignSyntax, isBalanced, scriptVariants, tokenize, type Dialect } from './template.js';
 
-export type Verdict = 'used' | 'unused' | 'review' | 'service';
+/**
+ * `unused`: no use found, and everything on the page could be read.
+ * `likely`: no use found, but `checks` lists places that could hide one.
+ * `review`: not called, but it may work by itself or through another library.
+ */
+export type Verdict = 'used' | 'unused' | 'likely' | 'review' | 'service';
 
 export interface LibraryResult {
   url: string;
@@ -96,6 +101,7 @@ interface Lib {
   line: number;
   facts?: ScriptFacts;
   exports: Set<string>;
+  code?: string;
   size?: number;
   sha256?: string;
   problem?: string;
@@ -314,6 +320,7 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
               continue;
             }
           }
+          lib.code = got.code;
           lib.size = gzipSync(got.code).length;
           lib.sha256 = createHash('sha256').update(got.code).digest('hex');
           if (got.facts) lib.facts = got.facts;
@@ -357,10 +364,10 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
     ...allFacts.filter((x) => x.kind === 'write').map((x) => x.name),
     ...libs.flatMap((l) => [...l.exports]),
   ]);
-  for (const x of allFacts) if (x.kind === 'read' && x.name && !BUILTINS.has(x.name) && !defined.has(x.name))
-    doubts.add(`page code uses \`${x.name}\`, and nothing found defines it`);
+  const unknown = new Set(allFacts.filter((x) => x.kind === 'read' && x.name && !BUILTINS.has(x.name) && !defined.has(x.name)).map((x) => x.name));
 
   const calls = new Set(live.filter((x) => x.kind === 'read' || x.kind === 'prop').map((x) => x.name));
+  const called = new Set(live.filter((x) => x.kind === 'read' || (x.kind === 'prop' && x.direct !== false)).map((x) => x.name));
   const text = new Set(live.filter((x) => x.kind === 'text').map((x) => x.name));
   const reads = (a: Lib, b: Lib): boolean =>
     a !== b && !!a.facts?.facts.some((x) => (x.kind === 'read' || x.kind === 'extend') && b.exports.has(x.kind === 'extend' ? x.target! : x.name));
@@ -373,7 +380,7 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
   for (const l of libs) {
     if (l.service) { verdicts.set(l, { verdict: 'service', reasons: ['hosted service, not checked'] }); continue; }
     if (l.problem) { verdicts.set(l, { verdict: 'review', reasons: [l.problem] }); continue; }
-    const hit = [...l.exports].find((n) => calls.has(n)) ?? [...members(l)].find((n) => calls.has(n));
+    const hit = [...l.exports].find((n) => calls.has(n)) ?? [...members(l)].find((n) => called.has(n));
     if (hit) verdicts.set(l, { verdict: 'used', reasons: [`page code uses \`${hit}\``] });
   }
   for (const l of libs) {
@@ -417,10 +424,12 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
       if (reason) { verdicts.set(l, { verdict: 'review', reasons: [reason] }); more = true; }
     }
   }
-  const checks = [...doubts];
   for (const l of libs) {
     if (verdicts.has(l)) continue;
-    if (doubts.size) { verdicts.set(l, { verdict: 'review', checks, reasons: ['no use found, but these could hide one:', ...checks.slice(0, 5), ...(checks.length > 5 ? [`and ${checks.length - 5} more, listed by --json`] : [])] }); continue; }
+    // To create a global, a library has to spell its name somewhere.
+    const spelled = unknown.size ? new Set(words(l.code ?? '')) : new Set<string>();
+    const checks = [...doubts, ...[...unknown].filter((n) => spelled.has(n)).map((n) => `page code uses \`${n}\`, and nothing found defines it`)];
+    if (checks.length) { verdicts.set(l, { verdict: 'likely', checks, reasons: ['no use found, but these could hide one:', ...checks.slice(0, 5), ...(checks.length > 5 ? [`and ${checks.length - 5} more, listed by --json`] : [])] }); continue; }
     const holder = dead.find((f) => f.facts.some((x) => l.exports.has(x.name) && (x.kind === 'read' || x.kind === 'prop')));
     const list = [...l.exports].slice(0, 3).map((n) => `\`${n}\``).join(', ');
     verdicts.set(l, {

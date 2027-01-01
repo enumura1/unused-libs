@@ -15,6 +15,7 @@ export const fetchScript = async (url: string): Promise<string> => {
 export const custom: Record<string, string> = {
   'https://unpkg.com/auto': 'window.Auto = {}; document.querySelectorAll(".auto").forEach(function (e) { e.hidden = true })',
   'https://unpkg.com/patch': 'window.Fmt = {}; Date.prototype.format = function () {}',
+  'https://unpkg.com/parse': '(function ($) { $.fn.parse = function () {} })(jQuery)',
   'https://unpkg.com/pick': '(function ($) { $.fn.pick = function () {} })(jQuery)',
 };
 

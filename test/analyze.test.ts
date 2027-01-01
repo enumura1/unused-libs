@@ -37,7 +37,6 @@ describe('must never be called unused', () => {
     ['named in a string', 'const lib = "Chart"'],
     ['used after a syntax we cannot parse', 'var a = ; new Chart()'],
     ['next to a script loader', 'const s = document.createElement("script"); s.src = "/more.js"; document.body.append(s)'],
-    ['next to an unknown global', 'mystery()'],
     ['used only in the else branch', '{{if .A}}var a{{else}}new Chart(){{end}}'],
   ])('%s', async (_, script) => expect(await verdict(script)).not.toBe('unused'));
 
@@ -69,7 +68,7 @@ describe('must never be called unused', () => {
 
   test('anything next to a script we cannot read', async () => {
     const r = await run({ 'a.html': page(tag(CHART, 'https://unpkg.com/missing', '/js/gone.js', '{{.CDN}}/x.js')) });
-    expect(r.report.pages[0]!.libraries.map((l) => l.verdict)).toEqual(['review', 'review', 'review', 'review']);
+    expect(r.report.pages[0]!.libraries.map((l) => l.verdict)).toEqual(['likely', 'review', 'review', 'review']);
   });
 
   test('used by the project\'s own script file', async () => {
@@ -86,7 +85,7 @@ describe('must never be called unused', () => {
   });
   test('loaded in a layout whose page we were not given', async () => {
     const r = await run({ 'layout.html': `<html>${tag(CHART)}{{template "content" .}}</html>` });
-    expect(r.of('chart.js').verdict).toBe('review');
+    expect(r.of('chart.js').verdict).toBe('likely');
   });
   test('mentioned in a fragment that Go code may insert', async () => {
     const r = await run({ ...GO, 'a.html': page(tag(CHART) + '{{.Body}}'), 'part.html': '<script>new Chart()</script>' });
@@ -100,19 +99,19 @@ describe('must never be called unused', () => {
 
     test('without Go code to check', async () => {
       const l = await of({ 'a.html': html });
-      expect(l.verdict).toBe('review');
+      expect(l.verdict).toBe('likely');
       expect(l.reasons.join()).toContain('no Go or Python code was found');
     });
     test('from template.HTML in page text', async () => {
       const l = await of({ 'a.html': html, ...goWith('func f(s string) any { return template.HTML(s) }') });
-      expect(l.verdict).toBe('review');
+      expect(l.verdict).toBe('likely');
       expect(l.reasons.join()).toContain('main.go:5 makes unescaped template.HTML');
     });
     test('from template.JS in a script', async () => {
-      expect((await of({ 'a.html': js, ...goWith('func f(s string) any { return template.JS(s) }') })).verdict).toBe('review');
+      expect((await of({ 'a.html': js, ...goWith('func f(s string) any { return template.JS(s) }') })).verdict).toBe('likely');
     });
     test('from text/template', async () => {
-      expect((await of({ 'a.html': html, ...goWith('', 'text') })).verdict).toBe('review');
+      expect((await of({ 'a.html': html, ...goWith('', 'text') })).verdict).toBe('likely');
     });
     test('when Go code writes the call itself', async () => {
       const l = await of({ 'a.html': page(tag(CHART)), ...goWith('const s = `<script>new Chart(x)</script>`') });
@@ -122,7 +121,7 @@ describe('must never be called unused', () => {
   });
 
   test('pages written for another template engine', async () => {
-    expect(await verdict('', '<%= render "charts" %>')).toBe('review');
+    expect(await verdict('', '<%= render "charts" %>')).toBe('likely');
   });
 });
 
@@ -171,4 +170,17 @@ test('a Go block filled in elsewhere with script code', async () => {
     'page.html': '{{define "js"}}new Chart(){{end}}',
   });
   expect(r.of('chart.js').verdict).not.toBe('unused');
+});
+
+test('an unknown name only matters if the library spells it', async () => {
+  const files = (script: string) => ({ 'a.html': page(tag(CHART), script) });
+  expect((await run(files('mystery()'))).of('chart.js').verdict).toBe('unused');
+  const l = (await run(files('Ticks()'))).of('chart.js'); // a word inside Chart.js
+  expect(l.verdict).toBe('likely');
+  expect(l.checks).toEqual(['page code uses `Ticks`, and nothing found defines it']);
+});
+
+test('JSON.parse is not a use of a jQuery plugin called parse', async () => {
+  const r = await run({ 'a.html': page(tag(`${CDN}jquery@3`, 'https://unpkg.com/parse'), '$("a").hide(); JSON.parse("1")') });
+  expect(r.of('parse').verdict).toBe('review');
 });

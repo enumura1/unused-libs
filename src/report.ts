@@ -3,17 +3,18 @@ import type { LibraryResult, Report } from './analyze.js';
 import { VERSION } from './version.js';
 
 const kb = (n: number): string => `${(n / 1024).toFixed(1)} KB`;
-const LABEL = { unused: 'UNUSED', review: 'REVIEW', used: 'used', service: 'skipped' } as const;
-const COLOR = { unused: 'red', review: 'yellow', used: 'green', service: 'gray' } as const;
+const LABEL = { unused: 'UNUSED', likely: 'LIKELY', review: 'REVIEW', used: 'used', service: 'skipped' } as const;
+const COLOR = { unused: 'red', likely: 'magenta', review: 'yellow', used: 'green', service: 'gray' } as const;
 
 /** URLs come from the scanned files, so do not let them control the terminal. */
 const clean = (s: string): string => s.replace(/[\u0000-\u001f\u007f-\u009f]/g, '?');
 
-interface Totals { unused: LibraryResult[]; review: number }
+interface Totals { unused: LibraryResult[]; likely: number; review: number }
 
 function totals(libraries: LibraryResult[]): Totals {
   return {
     unused: libraries.filter((l) => l.verdict === 'unused'),
+    likely: libraries.filter((l) => l.verdict === 'likely').length,
     review: libraries.filter((l) => l.verdict === 'review').length,
   };
 }
@@ -29,7 +30,7 @@ const heading = (files: string[]): string =>
 
 const summary = (report: Report): string => {
   const t = totals(report.pages.flatMap((p) => p.libraries));
-  return `${report.scannedFiles} file(s) scanned: ${t.unused.length} unused, ${t.review} to review.`;
+  return `${report.scannedFiles} file(s) scanned: ${t.unused.length} unused, ${t.likely} likely unused, ${t.review} to review.`;
 };
 
 export function formatReport(report: Report, options: { color?: boolean } = {}): string {
@@ -41,7 +42,7 @@ export function formatReport(report: Report, options: { color?: boolean } = {}):
     for (const l of p.libraries) {
       const size = l.gzipBytes === undefined ? '' : `  ${kb(l.gzipBytes)}`;
       out.push(`  ${paint(COLOR[l.verdict], LABEL[l.verdict].padEnd(8))}${clean(l.url)}${paint('gray', size)}`);
-      if (l.verdict === 'unused' || l.verdict === 'review')
+      if (l.verdict !== 'used' && l.verdict !== 'service')
         l.reasons.forEach((r, i) => out.push(paint('gray', `          ${clean(i ? `  - ${r}` : `${l.file}:${l.line}  ${r}`)}`)));
     }
     const { unused } = totals(p.libraries);
@@ -58,7 +59,7 @@ export function formatMarkdown(report: Report): string {
   const code = (s: string) => `\`${clean(s).replace(/`/g, '').replace(/\|/g, '\\|')}\``;
   const out: string[] = ['## Unused libraries', ''];
   for (const p of report.pages) {
-    const rows = p.libraries.filter((l) => l.verdict === 'unused' || l.verdict === 'review');
+    const rows = p.libraries.filter((l) => l.verdict !== 'used' && l.verdict !== 'service');
     if (!rows.length) continue;
     out.push(`### ${text(heading(p.files))}`, '', '| Result | Library | Size (gzip) | Why | File checked |', '|---|---|---:|---|---|');
     for (const l of rows)
