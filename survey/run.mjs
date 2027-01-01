@@ -62,7 +62,7 @@ for (const p of projects) {
     // 2. With known answers. Add them next to a library the page already loads.
     const target = path.join(dir, p.pages[0]);
     const before = fs.readFileSync(target, 'utf8');
-    const visible = before.replace(/<!--[\s\S]*?-->|\{#[\s\S]*?#\}/g, (c) => ' '.repeat(c.length));
+    const visible = before.replace(/<!--[\s\S]*?-->|\{#[\s\S]*?#\}|\{\{-?\s*\/\*[\s\S]*?\*\/\s*-?\}\}/g, (c) => ' '.repeat(c.length));
     const spot = /<script\b[^>]*\bsrc\s*=\s*["']?\s*(?:https?:)?\/\/[^>]*>[\s\S]*?<\/script\s*>/i.exec(visible);
     const words = new Set();
     for (const f of git(dir, 'ls-files').split('\n').filter((f) => /\.(html?|js|go|py|tmpl|tpl|gohtml|jinja2?|j2|ts|vue)$/.test(f))) {
