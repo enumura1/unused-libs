@@ -6,7 +6,7 @@ import globals from 'globals';
 import { findGo } from './gocode.js';
 import { parsePage } from './html.js';
 import { insertionDoubts, namedScript, staticPath, type Server } from './insertions.js';
-import { isLegacy, isPassive, isSelfActivating, isService } from './known.js';
+import { COMMON_FILL_INS, HOSTS, isLegacy, isPassive, isSelfActivating, isService, SERVICE_GLOBALS } from './known.js';
 import type { FetchScript } from './loader.js';
 import { analyzeScript, words, type Fact, type ScriptFacts } from './script.js';
 import { findPython } from './pythoncode.js';
@@ -115,6 +115,8 @@ interface Lib {
   sha256?: string;
   problem?: string;
   service?: boolean;
+  /** `facts` come from another version, so they can show a use but not that there is none. */
+  standIn?: boolean;
 }
 
 export async function analyze(targets: string[], options: Options): Promise<Report> {
@@ -321,8 +323,10 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
   const fns: Fn[] = [];
   /** Reasons why nothing on this page can be called unused. */
   const doubts = new Set<string>();
+  const pageCode: { where: string; code: string }[] = [];
 
   const addPageCode = (code: string, file: string, lineOf: (o: number) => number, module: boolean, where: string, dialect?: Dialect) => {
+    pageCode.push({ where: file, code });
     // `{{` can also be ordinary JavaScript, so read the script both ways if both work.
     const plain = scriptFacts(code, module);
     const tagged = dialect && tokenize(code, dialect).length > 0;
@@ -390,6 +394,12 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
       } else if (!url || /\{[{%]/.test(local ? url.split('?')[0]! : url)) {
         // For a local file, `app.js?v={{ version }}` still names the file.
         lib.problem = 'the URL is built by the template';
+        // `bootstrap@{{ version }}`: the newest version shows which names to look for.
+        const any = /^https?:\/\/(?:cdn\.jsdelivr\.net\/npm|unpkg\.com)\/(?:@[\w.-]+\/)?[\w.-]+@\{[{%][^}]*[}%]\}(?:\/[\w./-]+)?$/.test(url) ? url.replace(/@\{[{%][^}]*[}%]\}/, '') : null;
+        if (any) try {
+          const got = await load(any, () => ctx.fetchScript(any));
+          if (got.facts) { lib.code = got.code; lib.facts = got.facts; lib.markup = markupFor(any, got.code); lib.standIn = true; }
+        } catch { /* stays unread */ }
         // We cannot be sure which file it is, but a likely one may show a use.
         const guess = namedScript(url);
         const p = guess && resolveLocal(guess, f.path, ctx.localScripts);
@@ -471,6 +481,7 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
   const looksUp = (l: Lib) => !!l.facts?.facts.some((x) => x.kind === 'dynamic-read');
   const lookups = allFacts.some((x) => x.kind === 'dynamic-read');
   const codeText = new Set(live.filter((x) => x.kind === 'text' && x.code).map((x) => x.name));
+  const wholeText = new Set(live.filter((x) => x.kind === 'text' && (x.whole || x.code)).map((x) => x.name));
   const allText = new Set(live.filter((x) => x.kind === 'text').map((x) => x.name));
   const textFor = (l: Lib) => (lookups || libs.some((o) => o !== l && looksUp(o)) ? allText : codeText);
   const spoken = new Set(live.filter((x) => x.kind === 'text' || x.kind === 'key').map((x) => x.name.toLowerCase()));
@@ -493,7 +504,9 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
   const extendsOf = (a: Lib, b: Lib) => (a.facts?.facts ?? []).filter((x) => x.kind === 'extend' && b.exports.has(x.target!) && !a.exports.has(x.target!));
 
   const verdicts = new Map<Lib, { verdict: Verdict; reasons: string[]; checks?: string[] }>();
-  const members = (l: Lib): Set<string> => new Set(libs.flatMap((o) => (o === l ? [] : extendsOf(l, o)))
+  // jQuery may come from a bundle or from another template, so plugins count even without it.
+  const hosted = (l: Lib) => (l.facts?.facts ?? []).filter((x) => x.kind === 'extend' && HOSTS.has(x.target!) && !l.exports.has(x.target!));
+  const members = (l: Lib): Set<string> => new Set([...libs.flatMap((o) => (o === l ? [] : extendsOf(l, o))), ...hosted(l)]
     .filter((x) => x.direct && !IGNORED_MEMBERS.has(x.name)).map((x) => x.name));
   /** A plugin that only adds named members, so without a use of them it does nothing. */
   const onlyAdds = (l: Lib, host: Lib): boolean => {
@@ -515,6 +528,13 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
 
   const setByPage = new Set(allFacts.filter((x) => x.kind === 'write' && !BUILTINS.has(x.name) && !DOM_PROPERTIES.has(x.name) && (x.name.length > 2 || /\W|\$/.test(x.name))).map((x) => x.name));
 
+  /** All it does to the other library at load is to register a plugin object. */
+  const onlyRegisters = (l: Lib, host: Lib): boolean => {
+    const facts = l.facts!.facts;
+    const acts = facts.filter((x) => x.kind === 'host-call' && host.exports.has(x.target!));
+    return acts.length > 0 && acts.every((x) => REGISTERS.test(x.name)) && !extendsOf(l, host).length && !l.facts!.incomplete && !actsAtLoad(facts) &&
+      !facts.some((x) => x.kind === 'patch' || x.kind === 'dynamic-write');
+  };
   const markupIn = (m: Markup, source: string): { name: string; offset: number } | null => {
     const hit = m.attribute.exec(source);
     return hit && { name: hit[1] ?? hit[2]!, offset: hit.index };
@@ -522,7 +542,7 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
 
   for (const l of libs) {
     if (l.service) { verdicts.set(l, { verdict: 'service', reasons: ['hosted service, not checked'] }); continue; }
-    if (l.problem) { verdicts.set(l, { verdict: 'review', reasons: [l.problem] }); continue; }
+    if (l.problem && !l.standIn) { verdicts.set(l, { verdict: 'review', reasons: [l.problem] }); continue; }
     const hit = [...l.exports].find((n) => calls.has(n)) ?? [...members(l)].find((n) => methods.has(n) || (called.has(n) && !DOM_PROPERTIES.has(n))) ??
       // Another plugin may offer a method of the same name.
       l.markup?.methods.find((n) => methods.has(n) && !libs.some((o) => o !== l && o.facts && members(o).has(n))) ?? fills(l).find((n) => calls.has(n));
@@ -563,6 +583,8 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
     }
   }
 
+  for (const l of libs) if (l.standIn && !verdicts.has(l)) verdicts.set(l, { verdict: 'review', reasons: [`${l.problem}, and no use was found`] });
+
   // Uses through other libraries. Each one found can lead to more.
   const keys = new Set(live.filter((x) => x.kind === 'key').map((x) => x.name.toLowerCase()));
   const spoken2 = (n: string) => n.length > 2 && (methods.has(n) || spoken.has(n.toLowerCase()));
@@ -570,7 +592,7 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
     for (let more = true; more;) {
       more = false;
       for (const l of libs) {
-        if (l.problem || l.service || ['used', 'unused'].includes(verdicts.get(l)?.verdict ?? '')) continue;
+        if ((l.problem && !l.standIn) || l.service || ['used', 'unused'].includes(verdicts.get(l)?.verdict ?? '')) continue;
         const reason = throughOthers(l);
         if (reason) { use(l, reason); more = true; }
       }
@@ -593,11 +615,17 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
       (setByPage.has(x.target!) || inUse.some((o) => o.facts!.facts.some((y) => y.kind === 'read' && y.name === x.target))));
     if (joined) return `it adds itself to \`${joined.target}\`, which the page uses`;
     for (const o of inUse) {
+      // `Chart._adapters._date.override({...})`
+      const tunes = facts.find((x) => x.kind === 'host-call' && o.exports.has(x.target!) && /^(override|set\w*|config\w*|mergeOptions)$/.test(x.name) && x.members?.some((m) => looksAt(o.code!, m)));
+      if (tunes) return `it changes \`${tunes.members![0]}\` of a library in use`;
       // `$.widget('ui.sortable')`, `cytoscape('layout', 'dagre')`, `CodeMirror.defineMode('xml')`
       for (const x of facts) if (x.kind === 'host-call' && o.exports.has(x.target!) &&
         (REGISTERS.test(x.name) || ((x.name === '' || x.name === x.target) && (x.strings?.length ?? 0) > 1))) {
         const name = [...(x.strings ?? []).flatMap((t) => t.split(/[^\w$-]+/)), ...(x.keys ?? [])].find(spoken2);
         if (name) return `it registers \`${name}\` with ${short(o.url)}, and the page uses that name`;
+        // `chartjs-plugin-zoom` waits for `zoom: {...}`.
+        const option = packageOf(l.url).split(/[-.]/).find((w) => w.length > 2 && !/^(plugin|chart|chartjs|adapter|js|jquery|vue|plugins|umd)$/.test(w) && keys.has(w));
+        if (option) return `it registers itself with ${short(o.url)}, and the page sets the option \`${option}\``;
       }
       for (const x of extendsOf(l, o)) {
         // Options such as `buttons: [...]` switch on `DataTable.Buttons`.
@@ -655,9 +683,11 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
       if (l.markup && /<\w/.test(t.text) && markupIn(l.markup, t.text)) return { sure: true, reason: `server code writes its attributes at ${t.at()}` };
       if ([...provided].some((n) => usesName(t.text, n))) return { sure: /<\w|[;{}]/.test(t.text), reason: `server code writes a call to it at ${t.at()}` };
     }
-    if (l.markup) {
+    const writer = l.markup && pageCode.find((c) => markupIn(l.markup!, c.code));
+    if (writer) return { sure: true, reason: `${writer.where} writes its attributes` };
+    if (l.markup && unclear) {
       const script = await sourceWith((t) => markupIn(l.markup!, t) !== null, ctx);
-      if (script) return { sure: unclear, reason: `${script} writes its attributes` };
+      if (script) return { sure: true, reason: `${script} writes its attributes` };
     }
     if (!unclear) return null;
     const other = await mentionedIn(provided, own, ctx);
@@ -669,8 +699,10 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
     if (found) verdicts.set(l, { verdict: found.sure ? 'used' : 'review', reasons: [found.reason] });
     // The page relies on a script that we could not read, and that script may rely on this library.
     const lost = libs.find((o) => o.problem && !/^https?:/.test(o.url)) ?? libs.find((o) => o.problem);
-    const name = [...liveUnknown].find((n) => !isPassiveName(n));
-    if (!found && lost && name) verdicts.set(l, { verdict: 'review', reasons: [`the page uses \`${name}\`, probably from ${short(lost.url)}, which could not be read and may need it`] });
+    const name = [...liveUnknown].find((n) => !isPassiveName(n) && !SERVICE_GLOBALS.has(n));
+    // If the project has the source of it, `elsewhere` has already searched that.
+    const inSource = !found && lost && name ? await sourceWith((t) => new RegExp(`(function|class|const|let|var|window\\.|exports\\.)\\s*${name.replace(/\$/g, '\\$')}\\b`).test(t), ctx) : null;
+    if (!found && lost && name && !inSource) verdicts.set(l, { verdict: 'review', reasons: [`the page uses \`${name}\`, probably from ${short(lost.url)}, which could not be read and may need it`] });
   }
   settle();
 
@@ -678,11 +710,12 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
     if (verdicts.has(l)) continue;
     const why: string[] = [];
     const facts = l.facts!.facts;
-    if (!l.exports.size && !members(l).size && !l.markup && !fills(l).length) why.push('found no global name that it creates');
+    const registers = libs.some((o) => o.exports.size && verdicts.get(o)?.verdict !== 'review' && onlyRegisters(l, o));
+    if (!l.exports.size && !members(l).size && !l.markup && !fills(l).length && !registers) why.push('found no global name that it creates');
     // `$(x)[action]()` can call any method by its name.
-    const mention = [...l.exports].find((n) => n.length > 2 && textFor(l).has(n)) ?? [...members(l)].find((n) => n.length > 2 && allText.has(n));
+    const mention = [...l.exports].find((n) => n.length > 2 && textFor(l).has(n)) ?? (l.markup ? undefined : [...members(l)].find((n) => n.length > 2 && wholeText.has(n)));
     if (mention) why.push(`\`${mention}\` appears inside a string or attribute`);
-    const foreign = facts.find((x) => x.kind === 'extend' && !BUILTINS.has(x.target!) && !l.exports.has(x.target!) && !libs.some((o) => o.exports.has(x.target!)));
+    const foreign = facts.find((x) => x.kind === 'extend' && !BUILTINS.has(x.target!) && !l.exports.has(x.target!) && !HOSTS.has(x.target!) && !libs.some((o) => o.exports.has(x.target!)));
     if (foreign) why.push(`adds to \`${foreign.target}\`, which is not its own`);
     for (const f of l.markup?.otherVersion ? group : []) {
       const old = l.markup!.otherVersion!.exec(withoutComments(f.source));
@@ -691,7 +724,7 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
     if (l.markup?.inText && group.some((f) => tokenize(f.source, f.dialect).some((t) => t.kind === 'value'))) why.push('what it looks for may be in text that the template prints');
     if (!l.markup) {
       if (isSelfActivating(l.url)) why.push('this library works without being called');
-      const patched = facts.find((x) => x.atLoad && !x.guarded && (x.kind === 'patch' || (x.kind === 'write' && BUILTINS.has(x.name) && !/^onmessage$|^(window|self|global|console|document)$/.test(x.name) && x.offset > 0 && !fills(l).includes(x.name))));
+      const patched = facts.find((x) => x.atLoad && !x.guarded && (x.kind === 'patch' || (x.kind === 'write' && BUILTINS.has(x.name) && !/^onmessage$|^(window|self|global|console|document)$/.test(x.name) && !(l.exports.size && COMMON_FILL_INS.has(x.name)) && x.offset > 0 && !fills(l).includes(x.name))));
       if (patched) why.push(`changes the built-in \`${patched.name}\``);
       if (!isPassive(l.url)) {
         if (!l.exports.size && facts.some((x) => x.kind === 'dynamic-write')) why.push('creates globals under computed names');
@@ -712,7 +745,7 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
     for (const l of libs) {
       if (verdicts.has(l)) continue;
       const user = libs.find((o) => verdicts.has(o) && reads(o, l) === 'needs');
-      const host = libs.find((o) => verdicts.has(o) && (reads(l, o) || extendsOf(l, o).length) && !onlyAdds(l, o) && !l.markup);
+      const host = libs.find((o) => verdicts.has(o) && (reads(l, o) || extendsOf(l, o).length) && !onlyAdds(l, o) && !l.markup && !onlyRegisters(l, o));
       // Bootstrap 5 only offers jQuery methods if jQuery is there. Others may lose a feature.
       const maybe = libs.find((o) => verdicts.has(o) && reads(o, l) === 'optional' && !(o.markup && l.exports.has('jQuery')));
       const reason = user ? `${short(user.url)} refers to it` : maybe ? `${short(maybe.url)} uses it if it is there` : host ? `never called, but it extends ${short(host.url)}` : null;
@@ -725,7 +758,9 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
     const spelled = unknown.size ? new Set(words(l.code ?? '')) : new Set<string>();
     const filled = [...new Set(l.facts!.facts.filter((x) => x.kind === 'patch' && x.atLoad && x.guarded).flatMap((x) => x.members ?? []))]
       .filter((n) => methods.has(n) || libs.some((o) => o !== l && o.facts?.facts.some((x) => x.kind === 'prop' && x.call && x.name === n)));
-    const checks = [...doubts, ...filled.slice(0, 3).map((n) => `it adds \`${n}\` to browsers that lack it, and the page calls that`), ...[...unknown].filter((n) => spelled.has(n)).map((n) => `page code uses \`${n}\`, and nothing found defines it`),
+    // `Chart.register(plugin)`: it is active, but most such plugins wait for an option of their name.
+    const host = libs.find((o) => verdicts.get(o)?.verdict === 'used' && l.facts!.facts.some((x) => x.kind === 'host-call' && REGISTERS.test(x.name) && o.exports.has(x.target!)));
+    const checks = [...doubts, ...(host ? [`it registers itself with ${short(host.url)}, so look for an option of its name`] : []), ...filled.slice(0, 3).map((n) => `it adds \`${n}\` to browsers that lack it, and the page calls that`), ...[...unknown].filter((n) => spelled.has(n)).map((n) => `page code uses \`${n}\`, and nothing found defines it`),
       ...libs.filter((o) => ['used', 'review'].includes(verdicts.get(o)?.verdict ?? '') && reads(o, l) === 'optional').map((o) => `${short(o.url)} uses it if it is there`)];
     if (checks.length > doubts.size) {
       const other = await mentionedIn(provides.get(l)!, members(l), ctx);
@@ -738,8 +773,20 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
     verdicts.set(l, {
       verdict: 'unused',
       reasons: [holder ? `${list} is only used in ${holder.name}() (${holder.file}:${holder.line}), which nothing calls`
-        : l.markup ? `no page that loads it has any of its attributes, and nothing calls it` : `nothing uses ${list}`],
+        : l.markup ? `no page that loads it has any of its attributes, and nothing calls it` : list ? `nothing uses ${list}` : 'it only registers itself with a library that nothing uses'],
     });
+  }
+  // What a LIKELY library needs is not more certain than that library.
+  for (let more = true; more;) {
+    more = false;
+    for (const l of libs) {
+      if (verdicts.get(l)?.verdict !== 'unused') continue;
+      const user = libs.find((o) => verdicts.get(o)?.verdict === 'likely' && reads(o, l));
+      if (!user) continue;
+      const check = `${short(user.url)} refers to it, so remove both or neither`;
+      verdicts.set(l, { verdict: 'likely', checks: [check], reasons: ['no use found, but these could hide one:', check] });
+      more = true;
+    }
   }
 
   return {

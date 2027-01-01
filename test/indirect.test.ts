@@ -197,3 +197,31 @@ test('a library next to a missing script that the page relies on', async () => {
   const l = await of({ 'a.html': page(tag(CHART, '/js/gone.js'), 'new LDAvis("#a")') }, 'chart.js');
   expect([l.verdict, l.reasons[0]]).toEqual(['review', 'the page uses `LDAvis`, probably from /js/gone.js, which could not be read and may need it']);
 });
+
+describe('what the fourth set showed', () => {
+  Object.assign(custom, {
+    'https://cdn.jsdelivr.net/npm/docsify@4': 'window.$docsify = window.$docsify || {}; window.emojify && window.emojify(); document.querySelector("#app")',
+    'https://unpkg.com/emoji': 'window.emojify = function () {}',
+    'https://unpkg.com/prismjs/components/prism-bash.min.js': 'Prism.languages.bash = {}',
+    'https://unpkg.com/chartjs-plugin-fade': '(function (C) { C.register({ id: "x" }) })(window.Chart)',
+    'https://cdn.jsdelivr.net/npm/vlib': 'window.Vlib = function () {}',
+  });
+  test('docsify and what it picks up by itself', async () => {
+    const files = { 'a.html': page('<script>window.$docsify = {}</script>' + tag('https://cdn.jsdelivr.net/npm/docsify@4', 'https://unpkg.com/emoji', 'https://unpkg.com/prismjs/components/prism-bash.min.js'), '', '<div id="app"></div>') };
+    for (const l of ['docsify', 'emoji', 'prism-bash']) expect((await of(files, l)).verdict, l).toBe('used');
+  });
+  test('a plugin that registers itself', async () => {
+    const files = (options: string) => ({ 'a.html': page(tag(CHART, 'https://unpkg.com/chartjs-plugin-fade'), `new Chart(x, { ${options} })`) });
+    expect((await of(files('plugins: { fade: {} }'), 'fade')).verdict).toBe('used');
+    const idle = await of(files('type: "bar"'), 'fade');
+    expect([idle.verdict, idle.checks?.[0]]).toEqual(['likely', expect.stringContaining('it registers itself with')]);
+  });
+  test('a version chosen by the template', async () => {
+    const files = (script: string) => ({ ...GO, 'a.html': page(tag('https://cdn.jsdelivr.net/npm/vlib@{{.V}}'), script) });
+    expect((await of(files('new Vlib()'), 'vlib')).verdict).toBe('used');
+    expect((await of(files('go()'), 'vlib')).verdict).toBe('review');
+  });
+  test('a jQuery plugin when jQuery itself is not visible', async () => {
+    expect((await of({ 'a.html': page(tag('https://unpkg.com/pick'), '$("a").pick()') }, 'pick')).verdict).toBe('used');
+  });
+});

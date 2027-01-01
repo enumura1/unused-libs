@@ -64,8 +64,9 @@ describe('must never be called unused', () => {
 
   test('a library another kept library needs', async () => {
     const r = await run({ 'a.html': page(tag(CHART, `${CDN}hammerjs@2.0.8`, `${CDN}chartjs-plugin-zoom@2.0.1`), 'new Chart()') });
-    expect(r.of('hammerjs').verdict).toBe('review');
-    expect(r.of('plugin-zoom').verdict).toBe('review');
+    // The plugin waits for an option, so both are only probably unused.
+    expect(r.of('hammerjs').verdict).toBe('likely');
+    expect(r.of('plugin-zoom').verdict).toBe('likely');
   });
 
   test('anything next to a script we cannot read', async () => {
