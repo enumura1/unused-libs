@@ -58,3 +58,7 @@ test('says so when it stops before the facts settle', () => {
   expect(analyzeScript(code, { builtins })!.incomplete).toBe(false);
   expect(names(code, 'write')).toContain('Foo');
 });
+
+test('a function that calls itself does not stop the analysis', () => {
+  expect(names('const f = (n) => f(n - 1); const g = () => h(), h = () => g(); f(1).x; window.Foo = g()', 'write')).toContain('Foo');
+});

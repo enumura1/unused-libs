@@ -42,7 +42,7 @@ export interface Fact {
   name: string;
   /** For `extend`: the global being extended. */
   target?: string;
-  /** For `extend`: set on the global itself (or `$.fn`), not deeper inside it. */
+  /** For `extend`: set on the global itself (or `$.fn`), not deeper inside it. For `prop`: false on a built-in object. */
   direct?: boolean;
   offset: number;
 }
@@ -188,6 +188,7 @@ export function analyzeScript(
   // ---- pass 2: what can each variable hold?
   const globalThisFns = new Set<Node>(); // functions called with this === window
 
+  const entered = new Set<Node>();
   const isGlobal = (n: Node): boolean => {
     switch (n?.type) {
       case 'Identifier': { const b = lookup(n); return b ? b.global : GLOBAL_OBJECTS.has(n.name); }
@@ -202,7 +203,11 @@ export function analyzeScript(
         const c = n.callee;
         const inner = c?.type === 'CallExpression' || c?.type === 'NewExpression' ? c : null;
         if (inner && inner.callee.type === 'Identifier' && inner.callee.name === 'Function') return true;
-        return [...fnsOf(c)].some((f) => f.type === 'ArrowFunctionExpression' && f.body.type !== 'BlockStatement' && isGlobal(f.body));
+        return [...fnsOf(c)].some((f) => {
+          if (f.type !== 'ArrowFunctionExpression' || f.body.type === 'BlockStatement' || entered.has(f)) return false;
+          entered.add(f); // a function may call itself
+          try { return isGlobal(f.body); } finally { entered.delete(f); }
+        });
       }
     }
     return false;
@@ -345,6 +350,9 @@ export function analyzeScript(
   const memberPath = (n: Node): string =>
     n.type === 'MemberExpression' && !n.computed ? `${memberPath(n.object)}.${n.property.name}` : n.type === 'Identifier' ? n.name : '?';
 
+  /** `JSON.parse`: a member of a built-in, so not something a plugin added. */
+  const ofBuiltin = (n: Node): boolean => n.type === 'Identifier' && !lookup(n) && opts.builtins.has(n.name);
+
   const writeOnly = new Set<Node>();
   for (const n of nodes) {
     if (n.type === 'AssignmentExpression') {
@@ -365,7 +373,7 @@ export function analyzeScript(
           if (writeOnly.has(n)) break;
           if (props.length) for (const p of props) emit('read', p, n);
           else emit('dynamic-read', '', n);
-        } else for (const p of props) emit('prop', p, n);
+        } else for (const p of props) facts.push({ kind: 'prop', name: p, offset: n.start, ...(ofBuiltin(n.object) ? { direct: false } : {}) });
         break;
       }
       case 'VariableDeclarator':
