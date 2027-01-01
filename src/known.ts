@@ -9,14 +9,14 @@ const SELF_ACTIVATING =
 
 /** Do nothing visible until called, even though their code looks active. */
 const PASSIVE =
-  /(^|[/@])(jquery(-\d[\d.]*)?|jquery-ui|jqueryui|sortable|dat\.gui|dat-gui|jshint|highlight(\.js)?|jszip|lightweight-charts|lodash|underscore|moment|dayjs|luxon|axios|d3|chart\.js|leaflet|three|sortablejs|handlebars|mustache|hammerjs|choices(\.js)?|tippy(\.js)?|dompurify|purify|echarts|apexcharts|cytoscape|vue|gsap|quill|sweetalert2?|swal)(@|\/|(\.slim)?(\.min)?\.js|$)/i;
+  /(^|[/@])(jquery(-\d[\d.]*)?|jquery-ui|jqueryui|sortable|dat\.gui|dat-gui|jshint|highlight(\.js)?|jszip|lightweight-charts|lodash|underscore|moment|dayjs|luxon|axios|d3|chart\.js|leaflet|three|sortablejs|handlebars|mustache|hammerjs|choices(\.js)?|tippy(\.js)?|dompurify|purify|echarts|apexcharts|cytoscape|vue|gsap|quill|sweetalert2?|swal|raphael|highcharts|vue-router|vuex)(@|\/|(\.slim)?(\.min)?\.js|$)/i;
 
 /** Fixes for Internet Explorer 8 and older. Newer browsers ignore them. */
 const LEGACY = /(^|[/@])(html5shiv|html5shiv-printshiv|respond(\.js)?|selectivizr|excanvas|ie8-responsive[\w-]*|css3-mediaqueries)(@|\/|(\.min)?\.js|$)/i;
 
 /** Hosted services that keep to themselves and are not libraries. */
 const SERVICES =
-  /^https?:\/\/(www\.googletagmanager\.com\/gtag\/|www\.google-analytics\.com\/|static\.cloudflareinsights\.com\/|plausible\.io\/|js\.stripe\.com\/|checkout\.razorpay\.com\/|cloud\.umami\.is\/|kit\.fontawesome\.com\/|browser\.sentry-cdn\.com\/|js\.sentry-cdn\.com\/|www\.google\.com\/recaptcha\/|challenges\.cloudflare\.com\/|js\.hcaptcha\.com\/|maps\.googleapis\.com\/|s\d*\.cnzz\.com\/|api\.nepcha\.com\/|hm\.baidu\.com\/|connect\.facebook\.net\/|apis\.google\.com\/|accounts\.google\.com\/|www\.googletagmanager\.com\/gtag|static\.hotjar\.com\/|www\.clarity\.ms\/|scripts\.simpleanalyticscdn\.com\/|gc\.zgo\.at\/|www\.gstatic\.com\/recaptcha\/|www\.recaptcha\.net\/|js\.sentry-cdn\.com\/|www\.paypal\.com\/sdk\/|static\.addtoany\.com\/|s7\.addthis\.com\/|cdn\.iubenda\.com\/|cdn\.usefathom\.com\/)/i;
+  /^https?:\/\/(www\.googletagmanager\.com\/gtag\/|www\.google-analytics\.com\/|static\.cloudflareinsights\.com\/|plausible\.io\/|js\.stripe\.com\/|checkout\.razorpay\.com\/|cloud\.umami\.is\/|kit\.fontawesome\.com\/|browser\.sentry-cdn\.com\/|js\.sentry-cdn\.com\/|www\.google\.com\/recaptcha\/|challenges\.cloudflare\.com\/|js\.hcaptcha\.com\/|maps\.googleapis\.com\/|s\d*\.cnzz\.com\/|api\.nepcha\.com\/|hm\.baidu\.com\/|connect\.facebook\.net\/|apis\.google\.com\/|accounts\.google\.com\/|www\.googletagmanager\.com\/gtag|static\.hotjar\.com\/|www\.clarity\.ms\/|scripts\.simpleanalyticscdn\.com\/|gc\.zgo\.at\/|www\.gstatic\.com\/recaptcha\/|www\.recaptcha\.net\/|js\.sentry-cdn\.com\/|www\.paypal\.com\/sdk\/|static\.addtoany\.com\/|s7\.addthis\.com\/|cdn\.iubenda\.com\/|cdn\.usefathom\.com\/|use\.fontawesome\.com\/[0-9a-f]+\.js|pagead2\.googlesyndication\.com\/|platform-api\.sharethis\.com\/|cdn\.counter\.dev\/|api\.map\.baidu\.com\/|[\w{}.\s$-]+\.disqus\.com\/)/i;
 
 const pathOf = (url: string): string => url.replace(/^(https?:)?\/\/[^/]+/, '').split(/[?#]/)[0]!;
 

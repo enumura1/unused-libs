@@ -33,11 +33,18 @@ export function markupFor(url: string, code: string): Markup | null {
   if (/^htmx(\.min)?\.js$/.test(file) || pkg === 'htmx.org') return { attribute: /(?<![\w-])((?:data-)?hx-[a-z][a-z:-]*)/, methods: [] };
   const extension = /htmx(?:\.org\/dist\/ext\/|-ext-)([a-z-]+)/.exec(url)?.[1];
   if (extension) return { attribute: new RegExp(`\\b(hx-ext)\\s*=\\s*["'][^"']*\\b${extension}\\b`), methods: [] };
-  if (/^alpine(\.min)?\.js$/.test(file) || pkg === 'alpinejs' || /\/alpinejs@[^/]*\/dist\/cdn(\.min)?\.js/.test(url)) return { attribute: /(?<![\w-])(x-(?:data|init))\b/, methods: [] };
+  if (/^alpine(\.min)?\.js$/.test(file) || pkg === 'alpinejs' || /\/alpinejs[@/][^/]*\/(dist\/)?(cdn|alpine-ie11)(\.min)?\.js/.test(url) || /\/alpine@[^/]*\/dist\/alpine/.test(url)) return { attribute: /(?<![\w-])(x-(?:data|init))\b/, methods: [] };
   if (/^_hyperscript(\.min)?\.js$/.test(file) || pkg === 'hyperscript.org') return { attribute: /\s(_|script|data-script)\s*=\s*["']|type=["'](text\/hyperscript)/, methods: [] };
+  const addon = /@alpinejs\/([a-z]+)/.exec(url)?.[1];
+  if (addon && ALPINE[addon]) return { attribute: ALPINE[addon]!, methods: [] };
   const simple = SIMPLE.find((s) => s.file.test(url.split(/[?#]/)[0]!));
   return simple ? { attribute: simple.sign, methods: simple.methods ?? [], ...(simple.inText ? { inText: true } : {}) } : null;
 }
+
+const ALPINE: Record<string, RegExp> = {
+  collapse: /(x-collapse)\b/, focus: /(x-trap|\$focus)\b/, trap: /(x-trap)\b/, intersect: /(x-intersect)\b/, mask: /(x-mask)\b/, persist: /(\$persist)\b/, anchor: /(x-anchor)\b/,
+  morph: /(x-morph|Alpine\.morph|hx-ext)\b/, sort: /(x-sort)\b/, resize: /(x-resize)\b/, ui: /(x-(?:dialog|disclosure|listbox|menu|popover|radio|switch|tabs|combobox))\b/,
+};
 
 /**
  * Libraries that work on certain markup and nothing else. `sign` is what they
@@ -56,6 +63,9 @@ const SIMPLE: { file: RegExp; sign: RegExp; methods?: string[]; inText?: boolean
   { file: /\/htmx[^?]*\/ext\/[\w-]+(\.min)?\.js$|\/htmx-ext-/, sign: /\b(hx-ext)\b/ },
   { file: /\/masonry(\.pkgd)?(\.min)?\.js$/, sign: /\b(data-masonry)\b/, methods: ['masonry'] },
   { file: /\/adminlte(\.min)?\.js$/, sign: /\b(data-widget|data-lte-toggle|data-card-widget|data-controlsidebar)\b/ },
+  { file: /\/parsley(js)?(\.min)?\.js$/, sign: /\b(data-parsley-[\w-]+)/, methods: ['parsley'] },
+  { file: /\/swiffy-slider(\.min)?\.js$/, sign: /\b(swiffy-slider)\b(?!@|\/|[^"']*\.(?:css|js))/ },
+  { file: /\/theme-change[@/]/, sign: /\b(data-(?:toggle-theme|set-theme|choose-theme|act-class))\b/ },
   { file: /\/holder(\.min)?\.js$/, sign: /\b(holder\.js)\// },
   { file: /\/parallax(\.min)?\.js$/, sign: /\b(data-parallax|parallax-window|data-depth)\b/, methods: ['parallax'] },
   { file: /\/ionicons(\.esm)?\.js$/, sign: /<(ion-icon)\b/ },
