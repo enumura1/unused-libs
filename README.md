@@ -19,12 +19,10 @@
 Run it in your project, with the folder that holds your HTML or templates:
 
 ```bash
-npx github:enumura1/unused-libs path/to/templates
+npx unused-libs path/to/templates
 ```
 
-Nothing to install or configure, and your project is not changed. You need Node 20.19+ or 22.12+ and Git.
-
-> **Not released yet.** This runs the current code from GitHub. After the first npm release, the command will be `npx unused-libs`.
+Nothing to install or configure, and your project is not changed. You need Node 20.19+ or 22.12+.
 
 ## Why
 
@@ -57,10 +55,10 @@ A wrong UNUSED can break a site, so any doubt becomes LIKELY or REVIEW: a plugin
 
 ```bash
 # a table to paste into a pull request
-npx github:enumura1/unused-libs path/to/templates --markdown
+npx unused-libs path/to/templates --markdown
 
 # exit code 1 if something is unused
-npx github:enumura1/unused-libs path/to/templates --fail
+npx unused-libs path/to/templates --fail
 ```
 
 | Option | |
