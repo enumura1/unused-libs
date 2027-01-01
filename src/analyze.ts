@@ -828,7 +828,8 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
     if (checks.length) { verdicts.set(l, { verdict: 'likely', checks, reasons: ['no use found, but these could hide one:', ...checks.slice(0, 5), ...(checks.length > 5 ? [`and ${checks.length - 5} more, listed by --json`] : [])] }); continue; }
     const names = provides.get(l)!.size ? provides.get(l)! : members(l);
     const holder = dead.find((f) => f.facts.some((x) => names.has(x.name) && (x.kind === 'read' || (x.kind === 'prop' && (x.call || l.exports.has(x.name))))));
-    const list = [...names].slice(0, 3).map((n) => `\`${n}\``).join(', ');
+    // What it adds to another library says more than the name it exports.
+    const list = [...new Set([...members(l), ...names])].slice(0, 3).map((n) => `\`${n}\``).join(', ');
     verdicts.set(l, {
       verdict: 'unused',
       reasons: [holder ? `${list} is only used in ${holder.name}() (${holder.file}:${holder.line}), which nothing calls`
