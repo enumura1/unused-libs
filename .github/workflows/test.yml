@@ -58,6 +58,13 @@ jobs:
           "$cli" examples --markdown | tee -a "$GITHUB_STEP_SUMMARY"
           "$cli" examples --json > "$RUNNER_TEMP/report.json"
           node .github/check-example.mjs "$RUNNER_TEMP/report.json"
+      - name: Run the command from the README
+        env:
+          SOURCE: github:${{ github.event.pull_request.head.repo.full_name || github.repository }}#${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          cp -r examples "$RUNNER_TEMP/site" && cd "$RUNNER_TEMP"
+          npx --yes "$SOURCE" site --json > npx.json
+          node "$GITHUB_WORKSPACE/.github/check-example.mjs" npx.json
 
   # The one check that branch rules need to require.
   ci-ok:
