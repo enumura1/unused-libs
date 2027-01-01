@@ -22,6 +22,8 @@ npm run build && node dist/cli.js examples
 | `src/script.ts` | Reads a script without running it |
 | `src/gocode.ts`, `src/pythoncode.ts` | What server code can insert into a page |
 | `src/insertions.ts` | Which printed values cannot be checked |
+| `src/markup.ts` | Libraries that are used from attributes, such as Bootstrap and htmx |
+| `src/selectors.ts` | Whether a page has what a selector looks for |
 | `src/known.ts` | Libraries that need special treatment |
 | `src/analyze.ts` | Decides used, UNUSED, LIKELY or REVIEW |
 
