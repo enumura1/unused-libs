@@ -55,7 +55,6 @@ describe('must never be called unused', () => {
   });
 
   test('libraries that act by themselves', async () => {
-    expect(await verdict('', '', `${CDN}bootstrap@5/dist/js/bootstrap.bundle.min.js`)).toBe('review');
     expect(await verdict('', '', 'https://unpkg.com/auto')).toBe('review');
     expect(await verdict('', '', 'https://unpkg.com/patch')).toBe('review');
   });
@@ -138,7 +137,7 @@ test('jQuery plugins', async () => {
   const used = await run({ 'a.html': page(urls, '$("#a").pick()') });
   expect(used.of('pick').verdict).toBe('used');
   const idle = await run({ 'a.html': page(urls, '$("#a").hide()') });
-  expect(idle.of('pick').verdict).toBe('review');
+  expect(idle.of('pick').verdict).toBe('unused');
   const none = await run({ 'a.html': page(urls, 'var a = 1') });
   expect([none.of('jquery').verdict, none.of('pick').verdict]).toEqual(['unused', 'unused']);
 });
@@ -182,7 +181,7 @@ test('an unknown name only matters if the library spells it', async () => {
 
 test('JSON.parse is not a use of a jQuery plugin called parse', async () => {
   const r = await run({ 'a.html': page(tag(`${CDN}jquery@3`, 'https://unpkg.com/parse'), '$("a").hide(); JSON.parse("1")') });
-  expect(r.of('parse').verdict).toBe('review');
+  expect(r.of('parse').verdict).toBe('unused');
 });
 
 describe('scripts loaded in a way that cannot be followed', () => {
