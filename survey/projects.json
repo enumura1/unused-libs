@@ -1678,5 +1678,491 @@
    "Todo/todo.html"
   ],
   "set": "second"
+ },
+ {
+  "repo": "sansan0/bilibili-comment-analyzer",
+  "commit": "4bad953826dc0ba2173fec647936fed3bb197fc7",
+  "language": "Python",
+  "stars": 542,
+  "pages": [
+   "assets/map_template.html",
+   "assets/wordcloud_template.html"
+  ],
+  "set": "third"
+ },
+ {
+  "repo": "talkpython/data-driven-web-apps-with-flask",
+  "commit": "16013e369c68a214da841cba3db8feb040804533",
+  "language": "Python",
+  "stars": 539,
+  "pages": [
+   "app/ch05_jinja_templates/final/pypi_org/templates/shared/_layout.html",
+   "app/ch06_routing/final/pypi_org/templates/shared/_layout.html",
+   "app/ch06_routing/starter/pypi_org/templates/shared/_layout.html",
+   "app/ch08_adding_our_design/final/pypi_org/templates/shared/_layout.html",
+   "app/ch08_adding_our_design/starter/pypi_org/templates/shared/_layout.html",
+   "app/ch09_sqlalchemy/final/pypi_org/templates/shared/_layout.html",
+   "app/ch09_sqlalchemy/starter/pypi_org/templates/shared/_layout.html",
+   "app/ch10_using_sqlachemy/final/pypi_org/templates/shared/_layout.html",
+   "app/ch10_using_sqlachemy/starter/pypi_org/templates/shared/_layout.html",
+   "app/ch11_migrations/final/pypi_org/templates/shared/_layout.html",
+   "app/ch11_migrations/starter/pypi_org/templates/shared/_layout.html",
+   "app/ch12-forms/final/pypi_org/templates/shared/_layout.html",
+   "app/ch12-forms/starter/pypi_org/templates/shared/_layout.html",
+   "app/ch13-validation/final/pypi_org/templates/shared/_layout.html",
+   "app/ch13-validation/starter/pypi_org/templates/shared/_layout.html",
+   "app/ch14_testing/final/pypi_org/templates/shared/_layout.html",
+   "app/ch14_testing/starter/pypi_org/templates/shared/_layout.html",
+   "app/ch15_deploy/final/pypi_org/templates/shared/_layout.html",
+   "app/ch15_deploy/starter/pypi_org/templates/shared/_layout.html",
+   "app/ch16_mongodb/final/pypi_org/templates/shared/_layout.html",
+   "app/ch16_mongodb/starter/pypi_org/templates/shared/_layout.html"
+  ],
+  "set": "third"
+ },
+ {
+  "repo": "GACWR/OpenUBA",
+  "commit": "6d7b9cf85d6bff3e16eb5230791252ff2a3bd0ec",
+  "language": "Python",
+  "stars": 535,
+  "pages": [
+   "interface/html/anomalies.html",
+   "interface/html/cases.html",
+   "interface/html/data.html",
+   "interface/html/index.html",
+   "interface/html/modeling.html",
+   "interface/html/settings.html"
+  ],
+  "set": "third"
+ },
+ {
+  "repo": "codelucas/flask_reddit",
+  "commit": "85bc5c9868e47770a4a89dd43191736a8004816b",
+  "language": "Python",
+  "stars": 532,
+  "pages": [
+   "flask_reddit/templates/base.html"
+  ],
+  "set": "third"
+ },
+ {
+  "repo": "weijiang1994/Blogin",
+  "commit": "e0448921ca80ef5d31f1472b6f2258689bdaa64d",
+  "language": "Python",
+  "stars": 523,
+  "pages": [
+   "blogin/templates/backend/base.html",
+   "blogin/templates/backend/index.html",
+   "blogin/templates/main/api/api-introduce.html"
+  ],
+  "set": "third"
+ },
+ {
+  "repo": "chaijunit/beibq",
+  "commit": "cccfe805a7f9c6ea0e63d6bfad9847c8546e06d3",
+  "language": "Python",
+  "stars": 516,
+  "pages": [
+   "app/static/asserts/bookeditor/plugins/codemirror/demo/lint.html",
+   "app/static/asserts/bookeditor/plugins/codemirror/demo/merge.html",
+   "app/static/asserts/bookeditor/plugins/codemirror/demo/requirejs.html",
+   "app/static/asserts/bookeditor/plugins/codemirror/demo/widget.html",
+   "app/static/asserts/bookeditor/plugins/codemirror/mode/slim/index.html",
+   "app/static/asserts/bookeditor/plugins/sortable/index.html",
+   "app/static/asserts/cropit/demo/basic.html",
+   "app/static/asserts/cropit/demo/form.html",
+   "app/static/asserts/cropit/demo/image-background.html",
+   "app/static/asserts/cropit/demo/pica.html",
+   "app/static/asserts/jquery-file-upload/angularjs.html",
+   "app/static/asserts/jquery-file-upload/basic-plus.html",
+   "app/static/asserts/jquery-file-upload/basic.html",
+   "app/static/asserts/jquery-file-upload/cors/postmessage.html",
+   "app/static/asserts/jquery-file-upload/index.html",
+   "app/static/asserts/jquery-file-upload/jquery-ui.html"
+  ],
+  "set": "third"
+ },
+ {
+  "repo": "miguelgrinberg/flack",
+  "commit": "57ad5d2f47e8de7be84738d54f521e59406feaaa",
+  "language": "Python",
+  "stars": 510,
+  "pages": [
+   "flack/templates/index.html"
+  ],
+  "set": "third"
+ },
+ {
+  "repo": "fe80Grau/ytdlp2STRM",
+  "commit": "7d4a047b6b20b912ba58b928cf066ae2e880a1db",
+  "language": "Python",
+  "stars": 505,
+  "pages": [
+   "ui/html/index.html"
+  ],
+  "set": "third"
+ },
+ {
+  "repo": "smahesh29/Django-WebApp",
+  "commit": "ec43883a5351989366ed88cc002ae26794df9bab",
+  "language": "Python",
+  "stars": 504,
+  "pages": [
+   "django_web_app/blog/templates/blog/base.html"
+  ],
+  "set": "third"
+ },
+ {
+  "repo": "LiangYang666/ChatGPT-Web",
+  "commit": "e5f69e29b9d322df6789628a65e09fa15f16f3e3",
+  "language": "Python",
+  "stars": 488,
+  "pages": [
+   "templates/index.html"
+  ],
+  "set": "third"
+ },
+ {
+  "repo": "miqdadbadjuber/luna",
+  "commit": "f503e1ebc459cedf31d3af671386022c457d8047",
+  "language": "Python",
+  "stars": 482,
+  "pages": [
+   "luna/templates/index.html",
+   "luna/templates/studio.html"
+  ],
+  "set": "third"
+ },
+ {
+  "repo": "honmaple/maple-bbs",
+  "commit": "25a2282225b86993023b7199bcb019c1f277f66c",
+  "language": "Python",
+  "stars": 477,
+  "pages": [
+   "templates/board/chat.html"
+  ],
+  "set": "third"
+ },
+ {
+  "repo": "KLR-Pattern/fastapi-voyager",
+  "commit": "98957a4c0b685381e448a3eac8a8f9561a001955",
+  "language": "Python",
+  "stars": 447,
+  "pages": [
+   "src/fastapi_voyager/web/index.html"
+  ],
+  "set": "third"
+ },
+ {
+  "repo": "Lyellr88/marm-memory",
+  "commit": "a8534dd2a3692947ba3089f810ff335f3f765f53",
+  "language": "Python",
+  "stars": 442,
+  "pages": [
+   "docs-site/index.html"
+  ],
+  "set": "third"
+ },
+ {
+  "repo": "otahina/PowerPoint-Generator-Python-Project",
+  "commit": "50a8f194678d07d2e2d057a089f6b746e62c42c8",
+  "language": "Python",
+  "stars": 420,
+  "pages": [
+   "myapp/templates/generator.html",
+   "myapp/templates/home.html",
+   "myapp/templates/layout.html"
+  ],
+  "set": "third"
+ },
+ {
+  "repo": "hashview/hashview",
+  "commit": "5c05a6e3bc4fe9f2b5825da3834d1fb6b53f407b",
+  "language": "Python",
+  "stars": 400,
+  "pages": [
+   "hashview/templates/analytics.html.j2",
+   "hashview/templates/home.html.j2",
+   "hashview/templates/layout.html.j2",
+   "hashview/templates/setup_base.html.j2",
+   "hashview/templates/wrapped.html.j2"
+  ],
+  "set": "third"
+ },
+ {
+  "repo": "cs01/pyxtermjs",
+  "commit": "048d6b64872bd09b9fad5067afd750ab83a0e447",
+  "language": "Python",
+  "stars": 397,
+  "pages": [
+   "pyxtermjs/index.html"
+  ],
+  "set": "third"
+ },
+ {
+  "repo": "Dodelidoo-Labs/sonobarr",
+  "commit": "830ed8d170b2a2427043858d70e9ac5fbd71b984",
+  "language": "Python",
+  "stars": 383,
+  "pages": [
+   "src/templates/base.html",
+   "src/templates/layout.html"
+  ],
+  "set": "third"
+ },
+ {
+  "repo": "barseghyanartur/django-dash",
+  "commit": "f8bf7003286212755e806cccf0f5fd386a68ea97",
+  "language": "Python",
+  "stars": 383,
+  "pages": [
+   "src/dash/static/colorbox/index.html"
+  ],
+  "set": "third"
+ },
+ {
+  "repo": "navassherif98/Recipe-Generation-from-Food-Image",
+  "commit": "e4ec3107c0ce44af12fad114187f28785cccee1c",
+  "language": "Python",
+  "stars": 383,
+  "pages": [
+   "Foodimg2Ing/Templates/header.html"
+  ],
+  "set": "third"
+ },
+ {
+  "repo": "okpy/ok",
+  "commit": "f5610a712605cc9f7a01c92c7fbaf37726b93dfe",
+  "language": "Python",
+  "stars": 370,
+  "pages": [
+   "server/templates/errors/404.html",
+   "server/templates/errors/500.html",
+   "server/templates/errors/generic.html",
+   "server/templates/errors/maintenance.html"
+  ],
+  "set": "third"
+ },
+ {
+  "repo": "volotat/Anagnorisis",
+  "commit": "054b1117dfa7b8fd1c3853d8109741a1bb476520",
+  "language": "Python",
+  "stars": 366,
+  "pages": [
+   "modules/base.html"
+  ],
+  "set": "third"
+ },
+ {
+  "repo": "Scottcjn/bottube",
+  "commit": "7c0c48a27c5e911e3da46ff5836988cbec30a29a",
+  "language": "Python",
+  "stars": 365,
+  "pages": [
+   "bottube_templates/analytics.html",
+   "bottube_templates/beacon_atlas.html",
+   "bottube_templates/forge3d_models.html",
+   "bottube_templates/studio.html",
+   "templates/chat.html"
+  ],
+  "set": "third"
+ },
+ {
+  "repo": "hjlarry/flask-shop",
+  "commit": "3c255c5f2f8bb94e7528a1d420cc369ab1bc43e9",
+  "language": "Python",
+  "stars": 358,
+  "pages": [
+   "flaskshop/templates/dashboard/layout.html"
+  ],
+  "set": "third"
+ },
+ {
+  "repo": "rictom/rede-cnpj",
+  "commit": "97d0737e2b4df7aae85987ee8a188322782402c6",
+  "language": "Python",
+  "stars": 352,
+  "pages": [
+   "rede/templates/texto2grafo.html"
+  ],
+  "set": "third"
+ },
+ {
+  "repo": "saadmk11/banking-system",
+  "commit": "9c3ee3eea75030280405506c62d968d646981c05",
+  "language": "Python",
+  "stars": 350,
+  "pages": [
+   "templates/transactions/transaction_report.html"
+  ],
+  "set": "third"
+ },
+ {
+  "repo": "no13bus/baymax",
+  "commit": "5fa88b5da21542bfacb3013bc1de1c6b9a9edab2",
+  "language": "Python",
+  "stars": 344,
+  "pages": [
+   "baymax/templates/errors/layout.html"
+  ],
+  "set": "third"
+ },
+ {
+  "repo": "stevezau/media_preview_generator",
+  "commit": "a1c7f07eeb54371ce4d2a2db74480fbe2b2a39c1",
+  "language": "Python",
+  "stars": 344,
+  "pages": [
+   "media_preview_generator/web/templates/base.html"
+  ],
+  "set": "third"
+ },
+ {
+  "repo": "TitanEmbeds/Titan",
+  "commit": "c4be0271474c368de370aa2a939c9fa3a935b9b5",
+  "language": "Python",
+  "stars": 342,
+  "pages": [
+   "webapp/titanembeds/templates/about.html.j2",
+   "webapp/titanembeds/templates/admin_voting.html.j2",
+   "webapp/titanembeds/templates/embed.html.j2",
+   "webapp/titanembeds/templates/signin_complete.html.j2",
+   "webapp/titanembeds/templates/site_layout.html.j2",
+   "webapp/titanembeds/templates/usercss.html.j2"
+  ],
+  "set": "third"
+ },
+ {
+  "repo": "damyanbogoev/flask-bookshelf",
+  "commit": "1ef3a27170a9c3c1a1fe1f9373a4576a1680a6cc",
+  "language": "Python",
+  "stars": 341,
+  "pages": [
+   "bookshelf/templates/layout.htm"
+  ],
+  "set": "third"
+ },
+ {
+  "repo": "krypton-byte/tiktok-downloader",
+  "commit": "7830652957e8ec4d22a80a7ea3bac89d713ddda1",
+  "language": "Python",
+  "stars": 338,
+  "pages": [
+   "tiktok_downloader/templates/index.html"
+  ],
+  "set": "third"
+ },
+ {
+  "repo": "allaboutduncan/clu-comics",
+  "commit": "fb83a58b5c991e9d870f452a39ea5dd97f563c7b",
+  "language": "Python",
+  "stars": 331,
+  "pages": [
+   "templates/base.html",
+   "templates/collection.html",
+   "templates/insights.html",
+   "templates/metadata_browser.html",
+   "templates/partials/modal_cbz_edit.html",
+   "templates/partials/modal_cbz_merge.html",
+   "templates/reading_list_view.html",
+   "templates/recent.html",
+   "templates/source_wall.html",
+   "templates/timeline.html"
+  ],
+  "set": "third"
+ },
+ {
+  "repo": "kershner/screenBloom",
+  "commit": "f2e14c865138840f4039aebd456b6d2f3f0a04a7",
+  "language": "Python",
+  "stars": 331,
+  "pages": [
+   "website/templates/analytics.html",
+   "website/templates/welcome.html"
+  ],
+  "set": "third"
+ },
+ {
+  "repo": "linuxscout/mishkal",
+  "commit": "0551369781b23cd7c8a712b94b9d88118349cc62",
+  "language": "Python",
+  "stars": 327,
+  "pages": [
+   "interfaces/web/resources/static/main.html",
+   "interfaces/web/resources/templates/archiv/main2.html",
+   "interfaces/web/resources/templates/archiv/mainol.html",
+   "interfaces/web/resources/templates/main.html",
+   "interfaces/web/views/index.html",
+   "interfaces/web/views/main2.tpl"
+  ],
+  "set": "third"
+ },
+ {
+  "repo": "basnijholt/compose-farm",
+  "commit": "882ccb42fd76b38d9b93959b71c2fc718bc27a48",
+  "language": "Python",
+  "stars": 322,
+  "pages": [
+   "src/compose_farm/web/templates/base.html"
+  ],
+  "set": "third"
+ },
+ {
+  "repo": "OpenPronounce/OpenPronounce",
+  "commit": "d1be23a959205150433f8282983b7251fa62c9ec",
+  "language": "Python",
+  "stars": 316,
+  "pages": [
+   "templates/index.html"
+  ],
+  "set": "third"
+ },
+ {
+  "repo": "devmahmud/Django-Poll-App",
+  "commit": "695964d778992e0fc489cc55ad56a0f54a22bdc1",
+  "language": "Python",
+  "stars": 315,
+  "pages": [
+   "templates/base.html"
+  ],
+  "set": "third"
+ },
+ {
+  "repo": "miguelgrinberg/flask-tables",
+  "commit": "98730ae8e0f3798c5c9c3b9275af252c96ba7004",
+  "language": "Python",
+  "stars": 311,
+  "pages": [
+   "templates/base.html"
+  ],
+  "set": "third"
+ },
+ {
+  "repo": "dannymcc/may",
+  "commit": "dd1919d97cf5aab507e5c1b779727281faae7fa5",
+  "language": "Python",
+  "stars": 296,
+  "pages": [
+   "app/templates/dashboard.html",
+   "app/templates/stations/prices.html",
+   "app/templates/timeline/index.html",
+   "app/templates/trips/report.html",
+   "app/templates/vehicles/mileage.html",
+   "app/templates/vehicles/statistics.html",
+   "app/templates/vehicles/view.html"
+  ],
+  "set": "third"
+ },
+ {
+  "repo": "AmadeusITGroup/GraphDash",
+  "commit": "dd37dbc13c80de7f8a3bd721896ae642b0ea836a",
+  "language": "Python",
+  "stars": 277,
+  "pages": [
+   "graphdash/templates/base.html",
+   "graphdash/templates/family.html",
+   "graphdash/templates/index.html"
+  ],
+  "set": "third"
  }
 ]

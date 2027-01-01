@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 
 const everything = process.argv.slice(2).flatMap((f) => JSON.parse(fs.readFileSync(f, 'utf8')));
-for (const set of ['first', 'second']) {
+for (const set of ['first', 'second', 'third']) {
 const rows = everything.filter((r) => r.set === set);
 if (!rows.length) continue;
 const count = (list) => list.reduce((m, x) => ({ ...m, [x]: (m[x] ?? 0) + 1 }), {});
