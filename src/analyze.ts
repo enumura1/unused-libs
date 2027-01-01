@@ -487,6 +487,10 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
     if (shared) why.push(`the page sets \`${shared.target ?? shared.name}\`, which it reads`);
     const foreign = facts.find((x) => x.kind === 'extend' && !BUILTINS.has(x.target!) && !l.exports.has(x.target!) && !libs.some((o) => o.exports.has(x.target!)));
     if (foreign) why.push(`adds to \`${foreign.target}\`, which is not its own`);
+    for (const f of l.markup?.otherVersion ? group : []) {
+      const old = l.markup!.otherVersion!.exec(withoutComments(f.source));
+      if (old) { why.push(`the page uses \`${old[1]}\` at ${f.name}:${lineAt(f.source, old.index)}, which this version ignores: a version mix-up?`); break; }
+    }
     if (l.markup) {
       // Its attributes are not in these pages, so look where they could come from.
       const piece = others.find((f) => markupIn(l.markup!, withoutComments(f.source)));

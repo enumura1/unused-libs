@@ -7,6 +7,8 @@ export interface Markup {
   attribute: RegExp;
   /** Methods they add to jQuery under computed names, which we cannot read from the code. */
   methods: string[];
+  /** Attributes of another version, which this one ignores. */
+  otherVersion?: RegExp;
 }
 
 const fileOf = (url: string): string => url.split(/[?#]/)[0]!.split('/').at(-1)!;
@@ -19,7 +21,9 @@ export function markupFor(url: string, code: string): Markup | null {
     // Every data attribute that this version of Bootstrap knows, read from its code.
     const names = new Set([...code.matchAll(/\bdata-[a-z]+(?:-[a-z]+)*/g)].map((m) => m[0]));
     if (![...names].some((n) => /^data-(bs-)?(toggle|dismiss)$/.test(n))) return null;
+    const five = [...names].some((n) => n.startsWith('data-bs-'));
     return {
+      otherVersion: five ? /\b(data-(?:toggle|dismiss|slide|ride|spy))(?![\w-])/ : /\b(data-bs-(?:toggle|dismiss|slide|ride|spy))(?![\w-])/,
       attribute: new RegExp(`\\b(data-bs-(?!theme\\b)[a-z-]+|${[...names].sort((a, b) => b.length - a.length).join('|')})(?![\\w-])`),
       methods: ['modal', 'tooltip', 'popover', 'dropdown', 'collapse', 'carousel', 'scrollspy', 'tab', 'toast', 'alert', 'button', 'affix', 'offcanvas', 'typeahead'],
     };

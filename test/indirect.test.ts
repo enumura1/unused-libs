@@ -111,3 +111,9 @@ test('the reason names the unused function that calls a plugin', async () => {
   const l = await of({ 'a.html': page(tag(JQUERY, 'https://unpkg.com/pick'), 'function old() { $("a").pick() } $("b").hide()') }, 'pick');
   expect(l.reasons[0]).toMatch(/only used in old\(\)/);
 });
+
+test('attributes of another Bootstrap version are pointed out', async () => {
+  const l = await of({ 'a.html': page(tag(BOOTSTRAP), '', '<button data-toggle="collapse">x</button>') }, 'bootstrap');
+  expect(l.verdict).toBe('review');
+  expect(l.reasons[0]).toContain('`data-toggle` at a.html:1, which this version ignores');
+});
