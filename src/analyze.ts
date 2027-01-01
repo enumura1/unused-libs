@@ -168,6 +168,18 @@ export async function analyze(targets: string[], options: Options): Promise<Repo
   return { pages, scannedFiles: files.length };
 }
 
+/** What a library does by itself as soon as it is loaded, if anything. */
+export function actsAtLoad(facts: Fact[]): string | null {
+  for (const x of facts) {
+    if (!x.atLoad) continue;
+    if (x.kind === 'loads-script') return 'loads more scripts by itself';
+    if (x.name === 'customElements' || (x.kind === 'text' && x.name === 'DOMContentLoaded')) return 'runs by itself when the page loads';
+    if (x.kind === 'prop' && /^(querySelector(All)?|getElementsBy\w+|MutationObserver)$/.test(x.name)) return 'searches the page for elements as soon as it loads';
+    if (x.kind === 'prop' && x.name === 'addEventListener') return 'listens to page events as soon as it loads';
+  }
+  return null;
+}
+
 /** Files that a template name can mean. */
 function named(name: string, from: SourceFile, files: SourceFile[]): SourceFile[] {
   const tail = `/${name.replace(/^(\.{0,2}\/)+/, '')}`;
@@ -395,11 +407,8 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
     if (patched) why.push(`changes the built-in \`${patched.name}\``);
     if (!isPassive(l.url)) {
       if (facts.some((x) => x.kind === 'dynamic-write')) why.push('creates globals under computed names');
-      if (facts.some((x) => x.kind === 'text' && (x.name === 'DOMContentLoaded' || x.name === 'customElements')) || facts.some((x) => x.kind === 'read' && x.name === 'customElements'))
-        why.push('may run by itself when the page loads');
-      if (facts.some((x) => x.kind === 'prop' && /^(querySelector(All)?|getElementsBy\w+|MutationObserver)$/.test(x.name)))
-        why.push('searches the page for elements, so it may act by itself');
-      if (facts.some((x) => x.kind === 'loads-script')) why.push('loads more scripts');
+      const act = actsAtLoad(facts);
+      if (act) why.push(act);
     }
     if (l.facts!.incomplete) why.push('its code is too complex to follow completely');
     for (const code of new Set(group.flatMap((f) => [f.server.go, f.server.python]))) {
