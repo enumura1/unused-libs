@@ -49,7 +49,10 @@ describe('libraries that other libraries need', () => {
   });
   test('only used if it is there', async () => {
     const l = await of({ 'a.html': page(tag(JQUERY, 'https://unpkg.com/optional'), 'new Opt()') }, 'jquery');
-    expect([l.verdict, l.checks]).toEqual(['likely', ['optional uses it if it is there']]);
+    expect([l.verdict, l.reasons]).toEqual(['review', ['optional uses it if it is there']]);
+    // Bootstrap 5 works the same without jQuery.
+    const b = await of({ 'a.html': page(tag(JQUERY, BOOTSTRAP), '', '<a data-bs-toggle="tab">x</a>') }, 'jquery');
+    expect([b.verdict, b.checks]).toEqual(['likely', [expect.stringContaining('uses it if it is there')]]);
   });
 });
 
@@ -85,4 +88,26 @@ test('document.cookie elsewhere in the project is not a use of a cookie plugin',
   const files = (app: string) => ({ 'a.html': page(tag(JQUERY, 'https://unpkg.com/cook', '/gone.js'), '$("a").hide()'), 'app.js': app });
   expect((await of(files('var c = document.cookie.split(";")'), 'cook')).verdict).toBe('likely');
   expect((await of(files('$.cookie("a")'), 'cook')).verdict).toBe('review');
+});
+
+describe('libraries that meet the page through a shared global', () => {
+  custom['https://unpkg.com/register'] = 'function plugin() {} window.$site.plugins = [].concat(plugin, window.$site.plugins)';
+  custom['https://unpkg.com/config'] = 'var Conf = {}; var o = window.confOptions || {}';
+  test('a plugin that adds itself to settings in the page', async () => {
+    const l = await of({ 'a.html': page('<script>window.$site = { name: "x" }</script>' + tag('https://unpkg.com/register')) }, 'register');
+    expect(l.verdict).toBe('review');
+    expect(l.reasons[0]).toContain('the page sets `$site`');
+  });
+  test('also when the settings are somewhere we cannot see', async () => {
+    expect((await of({ 'a.html': page(tag('https://unpkg.com/register')) }, 'register')).verdict).toBe('review');
+  });
+  test('a library that the page configures', async () => {
+    expect((await of({ 'a.html': page('<script>var confOptions = { a: 1 }</script>' + tag('https://unpkg.com/config')) }, 'config')).verdict).toBe('review');
+    expect((await of({ 'a.html': page(tag('https://unpkg.com/config')) }, 'config')).verdict).toBe('unused');
+  });
+});
+
+test('the reason names the unused function that calls a plugin', async () => {
+  const l = await of({ 'a.html': page(tag(JQUERY, 'https://unpkg.com/pick'), 'function old() { $("a").pick() } $("b").hide()') }, 'pick');
+  expect(l.reasons[0]).toMatch(/only used in old\(\)/);
 });

@@ -453,6 +453,8 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
       extendsOf(l, host).every((x) => x.members!.length > 0 && x.members!.every((m) => own.has(m))) && !actsAtLoad(facts);
   };
 
+  const setByPage = new Set(allFacts.filter((x) => x.kind === 'write' && !BUILTINS.has(x.name) && !DOM_PROPERTIES.has(x.name) && (x.name.length > 2 || /\W|\$/.test(x.name))).map((x) => x.name));
+
   const strings = [...new Set(group.flatMap((f) => [f.server.go, f.server.python]))].flatMap((c) => c?.strings ?? []);
   // Loose pieces can end up in any page, and any page can receive them.
   const loose = !group.some((f) => f.complete);
@@ -480,6 +482,11 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
     if (!l.exports.size && !members(l).size && !l.markup && !fills(l).length) why.push('found no global name that it creates');
     const mention = [...l.exports, ...members(l)].find((n) => n.length > 2 && text.has(n));
     if (mention) why.push(`\`${mention}\` appears inside a string or attribute`);
+    // `window.$docsify = {...}` in the page, and the library reads it or adds itself to it.
+    const shared = facts.find((x) => (x.kind === 'read' || x.kind === 'extend') && setByPage.has(x.target ?? x.name));
+    if (shared) why.push(`the page sets \`${shared.target ?? shared.name}\`, which it reads`);
+    const foreign = facts.find((x) => x.kind === 'extend' && !BUILTINS.has(x.target!) && !l.exports.has(x.target!) && !libs.some((o) => o.exports.has(x.target!)));
+    if (foreign) why.push(`adds to \`${foreign.target}\`, which is not its own`);
     if (l.markup) {
       // Its attributes are not in these pages, so look where they could come from.
       const piece = others.find((f) => markupIn(l.markup!, withoutComments(f.source)));
@@ -523,7 +530,9 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
       if (verdicts.has(l)) continue;
       const user = libs.find((o) => verdicts.has(o) && reads(o, l) === 'needs');
       const host = libs.find((o) => verdicts.has(o) && (reads(l, o) || extendsOf(l, o).length) && !onlyAdds(l, o) && !l.markup);
-      const reason = user ? `${short(user.url)} refers to it` : host ? `never called, but it extends ${short(host.url)}` : null;
+      // Bootstrap 5 only offers jQuery methods if jQuery is there. Others may lose a feature.
+      const maybe = libs.find((o) => verdicts.has(o) && reads(o, l) === 'optional' && !(o.markup && l.exports.has('jQuery')));
+      const reason = user ? `${short(user.url)} refers to it` : maybe ? `${short(maybe.url)} uses it if it is there` : host ? `never called, but it extends ${short(host.url)}` : null;
       if (reason) { verdicts.set(l, { verdict: 'review', reasons: [reason] }); more = true; }
     }
   }
@@ -537,8 +546,9 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
     const other = checks.length ? await mentionedIn(provides.get(l)!, members(l), ctx) : null;
     if (other) { verdicts.set(l, { verdict: 'review', checks, reasons: [`no call found from the page, but ${other} mentions it`] }); continue; }
     if (checks.length) { verdicts.set(l, { verdict: 'likely', checks, reasons: ['no use found, but these could hide one:', ...checks.slice(0, 5), ...(checks.length > 5 ? [`and ${checks.length - 5} more, listed by --json`] : [])] }); continue; }
-    const holder = dead.find((f) => f.facts.some((x) => l.exports.has(x.name) && (x.kind === 'read' || x.kind === 'prop')));
-    const list = [...(provides.get(l)!.size ? provides.get(l)! : members(l))].slice(0, 3).map((n) => `\`${n}\``).join(', ');
+    const names = provides.get(l)!.size ? provides.get(l)! : members(l);
+    const holder = dead.find((f) => f.facts.some((x) => names.has(x.name) && (x.kind === 'read' || (x.kind === 'prop' && (x.call || l.exports.has(x.name))))));
+    const list = [...names].slice(0, 3).map((n) => `\`${n}\``).join(', ');
     verdicts.set(l, {
       verdict: 'unused',
       reasons: [holder ? `${list} is only used in ${holder.name}() (${holder.file}:${holder.line}), which nothing calls`
