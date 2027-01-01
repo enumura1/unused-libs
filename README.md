@@ -93,6 +93,15 @@ Large Django sites often print HTML from a database with `mark_safe`. No tool ca
 2. **Finds the globals each library creates**, such as `Chart` or `$`. Library code is parsed and **never run**. Downloads come only from well-known public CDNs unless you allow another host.
 3. **Follows your code** from what runs on load, through function calls and `onclick` attributes, to see whether it reaches those globals. A library used only by a function nobody calls is still unused.
 
+## Does it work?
+
+Measured on [100 real Go and Python projects](survey/README.md), with libraries added whose answer is known:
+
+| | Result |
+|---|---|
+| Unused libraries found | 96 of 97 (37 UNUSED, 59 LIKELY) |
+| Used libraries wrongly called UNUSED | **0 of 582** |
+
 ## Which tool should I use?
 
 | Your project | Tool |
