@@ -41,7 +41,8 @@ export type FactKind =
   | 'query' // selector it looks up at load, empty if computed
   | 'host-call' // runs something of another library at load: `$(document)`, `L.Marker.include()`
   | 'patch' // changes a built-in: `Array.prototype.x = ...`
-  | 'loads-script';
+  | 'loads-script'
+  | 'effect'; // observable browser operation while loading
 
 export interface Fact {
   kind: FactKind;
@@ -414,6 +415,30 @@ export function analyzeScript(
   }
   const runsAtLoad = (n: Node): boolean => { const o = ownerOf.get(n); return !o || atLoad.has(o); };
 
+  // A second, narrower startup traversal follows resolved function values, not
+  // arbitrary method-name matches or every function passed as an argument.
+  // This identifies concrete startup operations without treating an uncalled
+  // API method with the same name as an internal helper as a load effect.
+  const startup = new Set<Node>();
+  {
+    const calls = new Map<Node | null, Node[]>();
+    for (const n of nodes) if (n.type === 'CallExpression' || n.type === 'NewExpression') {
+      const owner = ownerOf.get(n) ?? null;
+      if (!calls.has(owner)) calls.set(owner, []);
+      calls.get(owner)!.push(n);
+    }
+    const todo: (Node | null)[] = [null];
+    while (todo.length) for (const n of calls.get(todo.pop()!) ?? []) {
+      const c = n.callee;
+      const targets = c.type === 'MemberExpression' && propName(c).some((p) => p === 'call' || p === 'apply') ? fnsOf(c.object) : fnsOf(c);
+      for (const f of targets) if (!startup.has(f)) { startup.add(f); todo.push(f); }
+    }
+  }
+  const startupEffect = (name: string, n: Node) => {
+    const owner = ownerOf.get(n);
+    if (!owner || startup.has(owner)) facts.push({ kind: 'effect', name, offset: n.start, atLoad: true });
+  };
+
   // ---- pass 3: collect facts
   const facts: Fact[] = [];
   const emit = (kind: FactKind, name: string, n: Node, checked = name) => facts.push({ kind, name, offset: n.start, ...(runsAtLoad(n) ? { atLoad: true } : {}),
@@ -447,6 +472,10 @@ export function analyzeScript(
     if (left.type === 'Identifier') { if (!lookup(left)) emit('write', left.name, at); return; }
     if (left.type !== 'MemberExpression') return;
     const props = propName(left);
+    if (isGlobal(left.object) && props.some((p) => (opts.builtins.has(p) && /^on[a-z]/i.test(p)) || p === 'location'))
+      startupEffect('changes browser state or an event handler', at);
+    if ([...namesOf(left.object)].some((g) => /^(document|location|history|localStorage|sessionStorage)$/.test(g)))
+      startupEffect('changes browser state', at);
     if (isGlobal(left.object)) {
       if (props.length) for (const p of props) emit('write', p, at);
       else emit('dynamic-write', '', at);
@@ -521,12 +550,30 @@ export function analyzeScript(
             keys: n.arguments.flatMap((a: Node) => (a.type === 'ObjectExpression' ? a.properties : [])).filter((p: Node) => p.type === 'Property' && !p.computed).map((p: Node) => p.key.name ?? String(p.key.value)),
           });
         }
+        // Standard browser operations, not names of third-party libraries.
+        const browserCall = (name: string) => {
+          if (/^(setTimeout|setInterval|requestAnimationFrame|requestIdleCallback|queueMicrotask)$/.test(name)) startupEffect('schedules work', n);
+          if (/^(fetch|XMLHttpRequest|WebSocket|EventSource|Worker|SharedWorker)$/.test(name)) startupEffect('starts network or background work', n);
+          if (/^(addEventListener|removeEventListener)$/.test(name) && n.arguments[1]?.type === 'Literal' && n.arguments[1].value === null) return;
+          if (/^(addEventListener|removeEventListener|dispatchEvent|postMessage)$/.test(name)) startupEffect('changes or dispatches browser events', n);
+        };
         if (c.type === 'Identifier' && !lookup(c)) {
+          browserCall(c.name);
           if (c.name === 'eval' || c.name === 'Function') emit('dynamic-read', c.name, n);
           if (c.name === 'importScripts') emit('loads-script', c.name, n);
           if ((c.name === 'setTimeout' || c.name === 'setInterval') && stringsOf(n.arguments[0]).size) emit('dynamic-read', c.name, n);
         }
-        if (c.type !== 'MemberExpression' || c.computed) break;
+        if (c.type !== 'MemberExpression') break;
+        const receiverNames = namesOf(c.object);
+        for (const method of propName(c)) {
+          if (isGlobal(c.object)) browserCall(method);
+          if (receiverNames.has('document') && /^(addEventListener|removeEventListener|dispatchEvent)$/.test(method)) browserCall(method);
+          if (receiverNames.has('document') && /^(append|appendChild|prepend|insertBefore|insertAdjacentHTML|insertAdjacentElement|insertAdjacentText|replaceChild|replaceChildren|replaceWith|removeChild|remove|setAttribute|removeAttribute|toggleAttribute|write|writeln|add|remove|toggle)$/.test(method)) startupEffect('changes the document', n);
+          if ((receiverNames.has('localStorage') || receiverNames.has('sessionStorage')) && /^(setItem|removeItem|clear)$/.test(method)) startupEffect('changes browser storage', n);
+          if (receiverNames.has('navigator') && method === 'sendBeacon') startupEffect('sends a network request', n);
+          if ((receiverNames.has('history') || receiverNames.has('location')) && /^(pushState|replaceState|back|forward|go|assign|replace|reload)$/.test(method)) startupEffect('changes navigation', n);
+        }
+        if (c.computed) break;
         const method = c.property.name;
         const [a0, a1] = n.arguments;
         if (method === 'createElement' && [...stringsOf(a0)].some((s) => s.toLowerCase() === 'script')) emit('loads-script', 'createElement', n);
