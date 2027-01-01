@@ -270,6 +270,12 @@ export function packageOf(url: string): string {
   return (file || scoped || clean).toLowerCase().replace(/[.-]?js$/, '');
 }
 
+/** `https://host/ajax/libs/select2/4.0.12/js/i18n/pt-BR.js` and `.../js/select2.min.js` share `select2`. */
+const packageFolder = (url: string): string => /(?:\/npm\/|unpkg\.com\/|\/ajax\/libs\/|\/gh\/[^/]+\/)((?:@[^/@]+\/)?[^/@]+)/.exec(url)?.[1]?.replace(/[.-]?js$/, '') ?? '';
+
+const HTML_TAGS = new Set(('a abbr address area article aside audio b base bdi bdo big blockquote body br button canvas caption center cite code col colgroup data datalist dd del details dfn dialog div dl dt em embed fieldset figcaption figure font footer form frame frameset h1 h2 h3 h4 h5 h6 head header hgroup hr html i iframe img input ins kbd label legend li link main map mark marquee menu meta meter nav nobr noscript object ol optgroup option output p param picture pre progress q rp rt ruby s samp script search section select slot small source span strike strong style sub summary sup svg table tbody td template textarea tfoot th thead time title tr track tt u ul var video wbr ' +
+  'g path circle ellipse line polygon polyline rect text tspan defs use symbol mask filter image stop pattern marker math animate mi mo mn mrow').split(' '));
+
 interface Context {
   uses: Map<SourceFile, { calls: Set<string>; methods: Set<string>; clear: boolean }>;
   /** Every script source in the project, including ones a bundler would build. */
@@ -397,7 +403,7 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
         // For a local file, `app.js?v={{ version }}` still names the file.
         lib.problem = 'the URL is built by the template';
         // `bootstrap@{{ version }}`: the newest version shows which names to look for.
-        const any = /^https?:\/\/(?:cdn\.jsdelivr\.net\/npm|unpkg\.com)\/(?:@[\w.-]+\/)?[\w.-]+@\{[{%][^}]*[}%]\}(?:\/[\w./-]+)?$/.test(url) ? url.replace(/@\{[{%][^}]*[}%]\}/, '') : null;
+        const any = /^https?:\/\/(?:cdn\.jsdelivr\.net\/npm|unpkg\.com)\/(?:@[\w.-]+\/)?[\w.-]+@?\{[{%][^}]*[}%]\}(?:\/[\w./-]+)?$/.test(url) ? url.replace(/@?\{[{%][^}]*[}%]\}/, '') : null;
         if (any) try {
           const got = await load(any, () => ctx.fetchScript(any));
           if (got.facts) { lib.code = got.code; lib.facts = got.facts; lib.markup = markupFor(any, got.code); lib.standIn = true; }
@@ -463,7 +469,8 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
     more = false;
     for (const fn of fns) if (!running.has(fn) && names.has(fn.name)) {
       running.add(fn);
-      live.push(...fn.facts);
+      // Some pages hold so much code that `push(...facts)` overflows the stack.
+      for (const x of fn.facts) live.push(x);
       for (const n of mentions(fn.facts)) names.add(n);
       more = true;
     }
@@ -534,7 +541,7 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
   const onlyRegisters = (l: Lib, host: Lib): boolean => {
     const facts = l.facts!.facts;
     const acts = facts.filter((x) => x.kind === 'host-call' && host.exports.has(x.target!));
-    return acts.length > 0 && acts.every((x) => REGISTERS.test(x.name)) && !extendsOf(l, host).length && !l.facts!.incomplete && !actsAtLoad(facts) &&
+    return acts.length > 0 && acts.every((x) => REGISTERS.test(x.name) || x.name === 'override') && !extendsOf(l, host).length && !l.facts!.incomplete && !actsAtLoad(facts) &&
       !facts.some((x) => x.kind === 'patch' || x.kind === 'dynamic-write');
   };
   const markupIn = (m: Markup, source: string): { name: string; offset: number } | null => {
@@ -600,6 +607,15 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
       }
     }
   };
+  const ownTags = new Set(group.flatMap((f) => [...withoutComments(f.source).matchAll(/<([a-z][\w]*(?:-[\w-]+)*)(?=[\s>/])/g)].map((m) => m[1]!)).filter((t) => !HTML_TAGS.has(t)));
+  const tagFor = (l: Lib, inUse: Lib[]): string | undefined => {
+    const component = inUse.some((o) => o.exports.has('Vue')) && l.facts!.facts.some((x) => (x.kind === 'host-call' && x.target === 'Vue') || (x.kind === 'read' && x.name === 'Vue') || x.kind === 'write');
+    return [...ownTags].find((t) => {
+      if (!component && !t.includes('-')) return false;
+      const camel = t.replace(/(?:^|-)(\w)/g, (_, c: string) => c.toUpperCase());
+      return new RegExp(`["'\`]${t}["'\`]${component ? `|["'\`]${camel}["'\`]|\\b${camel}\\s*:` : ''}`).test(l.code!);
+    });
+  };
   const throughOthers = (l: Lib): string | null => {
     const facts = l.facts!.facts;
     const own = members(l);
@@ -610,6 +626,17 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
       // Bootstrap 5 works the same without jQuery. Others may lose a feature.
       if (how === 'optional' && !(o.markup && l.exports.has('jQuery'))) return `${short(o.url)} uses it if it is there`;
     }
+    // `THREE.EffectComposer` makes a `THREE.ShaderPass`, which is another file.
+    for (const o of inUse) {
+      const part = [...own].find((n) => n.length > 3 && !l.exports.has(n) && !members(o).has(n) && extendsOf(o, o).length + libs.filter((h) => h !== o && h !== l && extendsOf(o, h).length && extendsOf(l, h).length).length > 0 && /^[A-Z]/.test(n) && looksAt(o.code!, n));
+      if (part) return `${short(o.url)} needs its \`${part}\``;
+    }
+    // `<v-app>` and `<trend>` are Vue components.
+    const tag = tagFor(l, inUse);
+    if (tag) return `it provides \`<${tag}>\`, which the page uses`;
+    // `select2/js/i18n/pt-BR.js`
+    const words_ = /\/(i18n|locales?|langs?|languages?|l10n)\//i.test(l.url) && inUse.find((o) => packageFolder(o.url) !== '' && packageFolder(o.url) === packageFolder(l.url));
+    if (words_) return `it is a translation or a language for ${short(words_.url)}`;
     // Settings that the page makes for the library, or a shared list that a plugin adds itself to.
     const config = facts.find((x) => x.kind === 'read' && setByPage.has(x.name) && !libs.some((o) => o !== l && o.exports.has(x.name)));
     if (config) return `the page sets \`${config.name}\` for it`;
@@ -628,7 +655,7 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
         if (x.name === 'registerLanguage') return `it adds a language to ${short(o.url)}, which the page uses`;
         if (name) return `it registers \`${name}\` with ${short(o.url)}, and the page uses that name`;
         // `chartjs-plugin-zoom` waits for `zoom: {...}`.
-        const option = packageOf(l.url).split(/[-.]/).find((w) => w.length > 2 && !/^(plugin|chart|chartjs|adapter|js|jquery|vue|plugins|umd)$/.test(w) && keys.has(w));
+        const option = [...packageOf(l.url).split(/[-.]/), packageOf(l.url).replace(/plugin$/, '')].find((w) => w.length > 2 && !/^(plugin|chart|chartjs|adapter|js|jquery|vue|plugins|umd)$/.test(w) && keys.has(w));
         if (option) return `it registers itself with ${short(o.url)}, and the page sets the option \`${option}\``;
       }
       for (const x of extendsOf(l, o)) {
@@ -720,7 +747,9 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
     // `$(x)[action]()` can call any method by its name.
     const mention = [...l.exports].find((n) => n.length > 2 && textFor(l).has(n)) ?? (l.markup ? undefined : [...members(l)].find((n) => n.length > 2 && wholeText.has(n)));
     if (mention) why.push(`\`${mention}\` appears inside a string or attribute`);
-    const foreign = facts.find((x) => x.kind === 'extend' && !BUILTINS.has(x.target!) && !l.exports.has(x.target!) && !HOSTS.has(x.target!) && !libs.some((o) => o.exports.has(x.target!)));
+    const foreign = facts.find((x) => x.kind === 'extend' && !BUILTINS.has(x.target!) && !l.exports.has(x.target!) && !HOSTS.has(x.target!) && !libs.some((o) => o.exports.has(x.target!)) &&
+      // If nobody else mentions it, adding to it changes nothing here.
+      (!l.exports.size || facts.some((y) => y.kind === 'read' && y.name === x.target && y.atLoad && !y.guarded) || unknown.has(x.target!) || spoken.has(x.target!.toLowerCase()) || libs.some((o) => o !== l && (!o.facts || o.facts.facts.some((y) => y.kind === 'read' && y.name === x.target)))));
     if (foreign) why.push(`adds to \`${foreign.target}\`, which is not its own`);
     for (const f of l.markup?.otherVersion ? group : []) {
       const old = l.markup!.otherVersion!.exec(withoutComments(f.source));
@@ -744,6 +773,7 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
     if (why.length) verdicts.set(l, { verdict: 'review', reasons: why });
   }
   settle();
+  const hooks = new Map<Lib, Lib>();
   // Keep what a library under review may need, and plugins that may act on a library in use.
   for (let more = true; more;) {
     more = false;
@@ -753,6 +783,7 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
       const host = libs.find((o) => verdicts.has(o) && (reads(l, o) || extendsOf(l, o).length) && !onlyAdds(l, o) && !l.markup && !onlyRegisters(l, o));
       // Bootstrap 5 only offers jQuery methods if jQuery is there. Others may lose a feature.
       const maybe = libs.find((o) => verdicts.has(o) && reads(o, l) === 'optional' && !(o.markup && l.exports.has('jQuery')));
+      if (host && !user && !maybe && members(l).size && !l.facts!.facts.some((x) => x.kind === 'dynamic-write' || (x.kind === 'host-call' && x.name === '[computed]') || (x.kind === 'extend' && (!x.name || (!x.direct && !x.members?.length))))) { hooks.set(l, host); continue; }
       const reason = user ? `${short(user.url)} refers to it` : maybe ? `${short(maybe.url)} uses it if it is there` : host ? `never called, but it extends ${short(host.url)}` : null;
       if (reason) { verdicts.set(l, { verdict: 'review', reasons: [reason] }); more = true; }
     }
@@ -765,7 +796,8 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
       .filter((n) => methods.has(n) || libs.some((o) => o !== l && o.facts?.facts.some((x) => x.kind === 'prop' && x.call && x.name === n)));
     // `Chart.register(plugin)`: it is active, but most such plugins wait for an option of their name.
     const host = libs.find((o) => verdicts.get(o)?.verdict === 'used' && l.facts!.facts.some((x) => x.kind === 'host-call' && REGISTERS.test(x.name) && o.exports.has(x.target!)));
-    const checks = [...doubts, ...(host ? [`it registers itself with ${short(host.url)}, so look for an option of its name`] : []), ...filled.slice(0, 3).map((n) => `it adds \`${n}\` to browsers that lack it, and the page calls that`), ...[...unknown].filter((n) => spelled.has(n)).map((n) => `page code uses \`${n}\`, and nothing found defines it`),
+    const hook = hooks.get(l);
+    const checks = [...doubts, ...(hook ? [`it also changes ${short(hook.url)} when it loads`] : []), ...(host ? [`it registers itself with ${short(host.url)}, so look for an option of its name`] : []), ...filled.slice(0, 3).map((n) => `it adds \`${n}\` to browsers that lack it, and the page calls that`), ...[...unknown].filter((n) => spelled.has(n)).map((n) => `page code uses \`${n}\`, and nothing found defines it`),
       ...libs.filter((o) => ['used', 'review'].includes(verdicts.get(o)?.verdict ?? '') && reads(o, l) === 'optional').map((o) => `${short(o.url)} uses it if it is there`)];
     if (checks.length > doubts.size) {
       const other = await mentionedIn(provides.get(l)!, members(l), ctx);

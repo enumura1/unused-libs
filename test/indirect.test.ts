@@ -63,7 +63,7 @@ describe('plugins', () => {
     expect(await plugin('pick', '$("a").pick()')).toBe('used');
     expect(await plugin('pick', '$("a")["pi" + "ck"](); var n = "pick"')).toBe('review');
   });
-  test.each(['acts', 'computed'])('one that does more is not: %s', async (name) => expect(await plugin(name)).toBe('review'));
+  test.each([['acts', 'likely'], ['computed', 'review']])('one that does more is not: %s', async (name, verdict) => expect(await plugin(name)).toBe(verdict));
   test('one that changes the library it extends is in use', async () => expect(await plugin('changes')).toBe('used'));
 });
 
@@ -240,4 +240,35 @@ describe('what checking by hand showed', () => {
     expect((await of({ 'public/index.html': html, 'src/A.tsx': 'export const A = () => <img data-src={"holder.js/20x20"} />' }, 'holder')).verdict).toBe('used');
     expect((await of({ 'public/index.html': html, 'src/A.tsx': 'export const A = 1' }, 'holder')).verdict).toBe('likely');
   });
+});
+
+describe('what the fifth set showed', () => {
+  Object.assign(custom, {
+    'https://unpkg.com/vue@2/dist/vue.js': 'window.Vue = function () {}; Vue.component = function () {}; Vue.use = function () {}',
+    'https://unpkg.com/three@1/three.js': 'window.THREE = {}',
+    'https://unpkg.com/three@1/Composer.js': '(function () { class Composer { constructor() { this.copy = new THREE.CopyPass() } } THREE.Composer = Composer })()',
+    'https://unpkg.com/three@1/CopyPass.js': '(function () { class CopyPass {} THREE.CopyPass = CopyPass })()',
+    'https://unpkg.com/vbuttons': '(function (V) { var all = { VBtn: {}, x: { name: "trend" } }; for (var k in all) V.component(k, all[k]) })(window.Vue)',
+    'https://cdnjs.cloudflare.com/ajax/libs/pickone/4.0/js/pickone.min.js': 'window.Pickone = function () {}',
+    'https://cdnjs.cloudflare.com/ajax/libs/pickone/4.0/js/i18n/ja.js': 'if (window.Pickone) window.Pickone.ja = { a: "b" }',
+  });
+  test('a part that another part needs', async () => {
+    const scripts = tag('https://unpkg.com/three@1/three.js', 'https://unpkg.com/three@1/Composer.js', 'https://unpkg.com/three@1/CopyPass.js');
+    expect((await of({ 'a.html': page(scripts, 'new THREE.Composer()') }, 'CopyPass')).reasons[0]).toContain('needs its `CopyPass`');
+    expect((await of({ 'a.html': page(scripts, 'new THREE.Scene()') }, 'CopyPass')).verdict).toBe('unused');
+  });
+  test.each(['<v-btn>a</v-btn>', '<trend></trend>'])('a Vue component: %s', async (html) => {
+    const files = (body: string) => ({ 'a.html': page(tag('https://unpkg.com/vue@2/dist/vue.js', 'https://unpkg.com/vbuttons'), 'new Vue({})', body) });
+    expect((await of(files(html), 'vbuttons')).verdict).toBe('used');
+    expect((await of(files('<button></button>'), 'vbuttons')).verdict).not.toBe('used');
+  });
+  test('a translation', async () => {
+    const files = (script: string) => ({ 'a.html': page(tag('https://cdnjs.cloudflare.com/ajax/libs/pickone/4.0/js/pickone.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/pickone/4.0/js/i18n/ja.js'), script) });
+    expect((await of(files('new Pickone()'), 'ja.js')).verdict).toBe('used');
+    expect((await of(files('go()'), 'ja.js')).verdict).not.toBe('used');
+  });
+  test('a page with a very large script', async () => {
+    const big = 'function go() {' + 'a.b(c);'.repeat(70_000) + '} go(); new Chart()';
+    expect((await of({ 'a.html': page(tag(CHART), big) }, 'chart.js')).verdict).toBe('used');
+  }, 30_000);
 });
