@@ -16,18 +16,15 @@
 
 ## Quick start
 
-> Not on npm yet. Until the first release, run it from source. It needs Node 20.19+ or 22.12+.
+Run it in your project, with the folder that holds your HTML or templates:
 
 ```bash
-git clone https://github.com/enumura1/unused-libs
-cd unused-libs
-npm ci && npm run build
-
-node dist/cli.js examples             # the page in the picture
-node dist/cli.js path/to/templates    # your project
+npx github:enumura1/unused-libs path/to/templates
 ```
 
-No config, and nothing to add to your project.
+Nothing to install or configure, and your project is not changed. You need Node 20.19+ or 22.12+ and Git.
+
+> **Not released yet.** This runs the current code from GitHub. After the first npm release, the command will be `npx unused-libs`.
 
 ## Why
 
@@ -59,8 +56,11 @@ A wrong UNUSED can break a site, so any doubt becomes LIKELY or REVIEW: a plugin
 ## Use it in a pull request or CI
 
 ```bash
-unused-libs templates --markdown    # a table to paste into a pull request
-unused-libs templates --fail        # exit code 1 if something is unused
+# a table to paste into a pull request
+npx github:enumura1/unused-libs path/to/templates --markdown
+
+# exit code 1 if something is unused
+npx github:enumura1/unused-libs path/to/templates --fail
 ```
 
 | Option | |

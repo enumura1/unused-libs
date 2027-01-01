@@ -11,18 +11,15 @@
 
 ## 使い方
 
-> npmにはまだ公開していません。最初のリリースまでは、ソースから実行してください。Node 20.19以上の20系、または22.12以上が必要です。
+調べたいプロジェクトで、HTMLやテンプレートのあるフォルダを指定して実行します。
 
 ```bash
-git clone https://github.com/enumura1/unused-libs
-cd unused-libs
-npm ci && npm run build
-
-node dist/cli.js examples             # 上の画像のページ
-node dist/cli.js path/to/templates    # 自分のプロジェクト
+npx github:enumura1/unused-libs path/to/templates
 ```
 
-設定は不要で、調べるプロジェクトには何も追加しません。
+インストールも設定も不要で、プロジェクトの中身は変わりません。Node（20.19以上の20系、または22.12以上）とGitが必要です。
+
+> **まだ正式リリース前です。** 上のコマンドは、GitHubにある最新のコードを直接実行します。npmで公開した後は `npx unused-libs` で使えるようになります。
 
 ## なぜ必要か
 
@@ -54,8 +51,11 @@ UNUSEDの意味は、**「読んだファイルの範囲で、動く可能性の
 ## PRとCIで使う
 
 ```bash
-unused-libs templates --markdown    # PRに貼れる表を出す
-unused-libs templates --fail        # 未使用があれば終了コード1
+# PRに貼れる表を出す
+npx github:enumura1/unused-libs path/to/templates --markdown
+
+# 未使用があれば終了コード1
+npx github:enumura1/unused-libs path/to/templates --fail
 ```
 
 ほかのオプションは `--help` か[英語版README](README.md)をご覧ください。
