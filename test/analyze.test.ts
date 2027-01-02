@@ -409,3 +409,31 @@ describe('dynamic code execution through standard aliases', () => {
     'window.setTimeout(() => console.log("ready"), 1)',
   ])('unrelated callable or static callback: %s', async (script) => expect((await scan(script)).verdict).toBe('unused'));
 });
+
+describe('defining a private function member is not registering an event', () => {
+  const scan = async (body: string, script = "") => {
+    const cwd = await mkdtemp(path.join(tmpdir(), 'unused-libs-'));
+    await writeFile(path.join(cwd, 'a.html'), page(tag('https://example.com/unknown-api.js'), script));
+    return (await analyze(['.'], { cwd, fetchScript: async () => `window.XenoApi = (function () { ${body} })()` })).pages[0]!.libraries[0]!;
+  };
+  test.each([
+    'function api() {} api.addEventListener = api; return api;',
+    'function api() {} function remove() {} api.removeEventListener = remove, api.addEventListener = api; return api;',
+    'function api() {} api.MutationObserver = function () {}; return api;',
+  ])('pure private API definition: %s', async (body) => expect((await scan(body)).verdict).toBe('unused'));
+  test.each([
+    'function api() {} api.addEventListener = api; document.addEventListener("click", api); return api;',
+    'function api() {} api.addEventListener = api; api.addEventListener("click", api); return api;',
+    'function api() {} Object.defineProperty(api, "addEventListener", {set(v) { fetch("/event"); }}); api.addEventListener = api; return api;',
+    'function api() {} register(api); api.addEventListener = api; return api;',
+    'const api = getUnknownObject(); api.addEventListener = function () {}; return api;',
+    'function api() {} api = getUnknownObject(); api.addEventListener = function () {}; return api;',
+    'function api() {} api.addEventListener = getUnknownObject(); return api;',
+    'setupUnknown(); function api() {} api.addEventListener = api; return api;',
+    'function api() {} api.__proto__ = {set addEventListener(v) { fetch("/event"); }}; api.addEventListener = api; return api;',
+  ])('unknown or active operation: %s', async (body) => expect((await scan(body)).verdict).not.toBe('unused'));
+  test('a page can patch function prototypes', async () => {
+    expect((await scan('function api() {} api.addEventListener = api; return api;',
+      'Object.defineProperty(Function.prototype, "addEventListener", {set(v) { fetch("/event"); }})')).verdict).not.toBe('unused');
+  });
+});

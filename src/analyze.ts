@@ -200,8 +200,11 @@ const HARMLESS_QUERY = /^(head|body|html|script|style|link|base|\*|script\[[^\]]
 
 /** What a library does by itself as soon as it is loaded, if anything. */
 export function actsAtLoad(facts: Fact[]): string | null {
+  const mayPatchFunctions = facts.some((x) => x.atLoad &&
+    ((x.kind === 'patch' && /^(Function|Object)$/.test(x.name)) || x.kind === 'dynamic-write' ||
+      (x.kind === 'dynamic-read' && /^(eval|Function|setTimeout|setInterval|timer\.apply|Reflect\.apply timer)$/.test(x.name))));
   for (const x of facts) {
-    if (!x.atLoad) continue;
+    if (!x.atLoad || (x.localDefinition && !mayPatchFunctions)) continue;
     if (x.kind === 'effect') return `${x.name} as soon as it loads`;
     if (x.kind === 'loads-script') return 'loads more scripts by itself';
     if (x.kind === 'text' && x.name === 'DOMContentLoaded') return 'runs by itself when the page loads';
@@ -474,6 +477,16 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
     for (const a of f.page.attributes) for (const w of words(a)) live.push({ kind: 'text', name: w, offset: 0, code: true });
   }
   if (!libs.length) return null;
+
+  // A page can install a setter on the prototype of a fresh function object.
+  // Keep the old uncertainty if an explicit prototype patch was found.
+  const patchesFunctions = (x: Fact) => x.kind === 'patch' && /^(Function|Object)$/.test(x.name);
+  if (allFacts.some(patchesFunctions) || libs.some((l) => l.facts?.facts.some(patchesFunctions))) {
+    for (const l of libs) if (l.facts?.facts.some((x) => x.localDefinition)) {
+      // Do not modify the cached facts shared by other pages.
+      l.facts = { ...l.facts, facts: l.facts.facts.map((x) => x.localDefinition ? { ...x, localDefinition: false } : x) };
+    }
+  }
 
   for (const x of allFacts) {
     if (x.kind === 'dynamic-read') doubts.add('page code looks up globals by computed name (window[...], eval)');

@@ -62,6 +62,9 @@ export interface Fact {
   guarded?: boolean;
   /** For `prop`: it is called. */
   call?: boolean;
+  /** A property defined on a private, freshly declared function object. This
+   * is not evidence that the property itself was called at startup. */
+  localDefinition?: boolean;
   /** For `extend`: set on the global itself (or `$.fn`), not deeper inside it. For `prop`: false on a built-in object. */
   direct?: boolean;
   /** Can happen while the script loads, before anyone calls it. */
@@ -526,6 +529,77 @@ export function analyzeScript(
       writeTo(n.left, n);
     }
   }
+  // A private function declaration creates a fresh ordinary function object
+  // each time its enclosing function runs. Before it escapes, assigning a
+  // member on it defines an API; it does not call the member. Restrict this
+  // proof to unconditional writes in the declaring function's own body, with
+  // no previous non-definition reference or nested reference to the binding.
+  // In particular, a write on a parameter, a global or an arbitrary receiver
+  // remains uncertain (it could invoke a setter).
+  const references = new Map<Binding, Node[]>();
+  for (const n of nodes) if (n.type === 'Identifier' && !declared.has(n) && !isName(n)) {
+    const b = lookup(n);
+    if (b?.fns.size === 1 && [...b.fns][0]?.type === 'FunctionDeclaration' && b !== root.vars.get(n.name)) {
+      if (!references.has(b)) references.set(b, []);
+      references.get(b)!.push(n);
+    }
+  }
+  const bodyMemberWrite = (member: Node, owner: Node): boolean => {
+    const assignment = parentOf.get(member);
+    if (!assignment || assignment.type !== 'AssignmentExpression' || assignment.operator !== '=' || assignment.left !== member) return false;
+    if (member.computed && !(member.property.type === 'Literal' && typeof member.property.value === 'string')) return false;
+    if (propName(member).some((name) => name === '__proto__' || name === 'prototype')) return false;
+    const value = assignment.right;
+    // Evaluating the value itself must not invoke a helper or an accessor.
+    if (!isFn(value) && value.type !== 'Literal') {
+      const binding = value.type === 'Identifier' ? lookup(value) : null;
+      const fn = binding?.fns.size === 1 ? [...binding.fns][0] : null;
+      if (!fn || fn.type !== 'FunctionDeclaration' || parentOf.get(fn) !== owner.body) return false;
+    }
+    let expression = assignment;
+    while (parentOf.get(expression)?.type === 'SequenceExpression') expression = parentOf.get(expression);
+    const stmt = parentOf.get(expression);
+    return stmt?.type === 'ExpressionStatement' && parentOf.get(stmt) === owner.body;
+  };
+  const localDefinition = (member: Node): boolean => {
+    if (!writeOnly.has(member) || member.object.type !== 'Identifier') return false;
+    const b = lookup(member.object);
+    if (!b || b === root.vars.get(member.object.name) || b.fns.size !== 1 || b.global || b.names.size || b.exact.size || b.strings.size) return false;
+    const fn = [...b.fns][0]!;
+    const owner = ownerOf.get(fn);
+    if (!owner || fn.type !== 'FunctionDeclaration' || parentOf.get(fn) !== owner.body || !bodyMemberWrite(member, owner)) return false;
+    // Before the definition, this function body may only perform inert
+    // declarations and other own-member definitions on the same binding.
+    // A prior arbitrary call could have installed a prototype setter.
+    const assignment = parentOf.get(member);
+    const ownWrite = (expression: Node) => expression.type === 'AssignmentExpression' && expression.left.type === 'MemberExpression' &&
+      expression.left.object.type === 'Identifier' && lookup(expression.left.object) === b && bodyMemberWrite(expression.left, owner);
+    const prefix = (expression: Node): boolean => {
+      if (expression === assignment) return true;
+      if (expression.type === 'SequenceExpression') {
+        for (const x of expression.expressions) {
+          if (x === assignment || (x.type === 'SequenceExpression' && x.start <= assignment.start && assignment.end <= x.end)) return prefix(x);
+          if (!ownWrite(x)) return false;
+        }
+        return true;
+      }
+      return ownWrite(expression);
+    };
+    for (const stmt of owner.body.body) {
+      if (stmt.start > member.start) break;
+      if (stmt.type === 'FunctionDeclaration' || stmt.type === 'EmptyStatement') continue;
+      if (stmt.type === 'VariableDeclaration' && stmt.declarations.every((d: Node) =>
+        d.id.type === 'Identifier' && (!d.init || isFn(d.init) || d.init.type === 'Literal'))) continue;
+      if (stmt.type !== 'ExpressionStatement' || !prefix(stmt.expression)) return false;
+      if (stmt.start <= member.start && member.end <= stmt.end) break;
+    }
+    return (references.get(b) ?? []).every((ref) => {
+      if (ownerOf.get(ref) !== owner) return false;
+      if (ref.start >= member.start) return true;
+      const p = parentOf.get(ref);
+      return p?.type === 'MemberExpression' && p.object === ref && bodyMemberWrite(p, owner);
+    });
+  };
   for (const n of nodes) {
     switch (n.type) {
       case 'Identifier':
@@ -539,7 +613,7 @@ export function analyzeScript(
           if (writeOnly.has(n)) break;
           if (props.length) for (const p of props) read(p, n);
           else emit('dynamic-read', '', n);
-        } else for (const p of props) facts.push({ kind: 'prop', name: p, offset: n.start, ...(runsAtLoad(n) ? { atLoad: true } : {}), ...(ofBuiltin(n.object) ? { direct: false } : {}), ...(parentOf.get(n)?.callee === n ? { call: true } : {}) });
+        } else for (const p of props) facts.push({ kind: 'prop', name: p, offset: n.start, ...(runsAtLoad(n) ? { atLoad: true } : {}), ...(ofBuiltin(n.object) ? { direct: false } : {}), ...(parentOf.get(n)?.callee === n ? { call: true } : {}), ...(localDefinition(n) ? { localDefinition: true } : {}) });
         break;
       }
       case 'VariableDeclarator': readPattern(n.id, n.init); break;
