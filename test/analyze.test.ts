@@ -278,3 +278,22 @@ describe('load-time effects cannot be hidden by a library name', () => {
     expect((await scan('unknown.js', 'window.OtherApi = () => fetch("/status")')).verdict).toBe('unused');
   });
 });
+
+
+test('a plugin registration cannot become UNUSED by being judged before its uncertain host', async () => {
+  const host = 'https://example.com/zenhost.js';
+  const plugin = 'https://example.com/zenplugin.js';
+  const code: Record<string, string> = {
+    [host]: 'window.ZenHost = { register(x) { document.body.textContent = x.name } }; document.addEventListener("click", () => {})',
+    [plugin]: 'ZenHost.register({ name: "plugin" })',
+  };
+  for (const order of [[host, plugin], [plugin, host]]) {
+    const cwd = await mkdtemp(path.join(tmpdir(), 'unused-libs-'));
+    // Async tags make the source order alone insufficient to infer execution order.
+    await writeFile(path.join(cwd, 'a.html'), page(order.map((url) => `<script async src="${url}"></script>`).join('')));
+    const result = await analyze(['.'], { cwd, fetchScript: async (u) => code[u]! });
+    const libraries = result.pages[0]!.libraries;
+    expect(libraries.find((l) => l.url === host)?.verdict).toBe('review');
+    expect(libraries.find((l) => l.url === plugin)?.verdict).toBe('review');
+  }
+});
