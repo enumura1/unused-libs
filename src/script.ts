@@ -14,6 +14,8 @@ interface Binding {
   global: boolean;
   /** May refer to an existing page node, a collection, or its mutable DOM state. */
   pageDom: boolean;
+  /** Native browser subscription objects this binding may contain. */
+  watchers: Set<"observer" | "media-query">;
   /** Globals this may refer to, or be a member of. */
   names: Set<string>;
   /** Globals this may be exactly equal to. */
@@ -146,7 +148,7 @@ export function analyzeScript(
   const root = newScope(null, true);
   const declare = (scope: Scope, name: string): Binding => {
     let b = scope.vars.get(name);
-    if (!b) scope.vars.set(name, (b = { global: false, pageDom: false, names: new Set(), exact: new Set(), via: new Set(), strings: new Set(), fns: new Set() }));
+    if (!b) scope.vars.set(name, (b = { global: false, pageDom: false, watchers: new Set(), names: new Set(), exact: new Set(), via: new Set(), strings: new Set(), fns: new Set() }));
     return b;
   };
   const fnScope = (s: Scope): Scope => { while (!s.fn) s = s.parent!; return s; };
@@ -347,6 +349,33 @@ export function analyzeScript(
     }
     return false;
   };
+  type Watcher = "observer" | "media-query";
+  // Constructors and factories of browser APIs, not library names.
+  // Merely constructing an observer (or reading matchMedia().matches)
+  // is not registration. Track the returned object to its subscription call.
+  const watchersOf = (n: Node): Set<Watcher> => {
+    switch (n?.type) {
+      case 'Identifier': return lookup(n)?.watchers ?? new Set();
+      case 'NewExpression':
+        return [...exactOf(n.callee)].some((name) => /^(MutationObserver|WebKitMutationObserver|ResizeObserver|IntersectionObserver|PerformanceObserver|ReportingObserver)$/.test(name))
+          ? new Set(['observer']) : new Set();
+      case 'CallExpression': return exactOf(n.callee).has('matchMedia') ? new Set(['media-query']) : new Set();
+      case 'TSAsExpression': case 'TSNonNullExpression': case 'TSTypeAssertion':
+      case 'TSSatisfiesExpression': case 'ChainExpression': return watchersOf(n.expression);
+      case 'ConditionalExpression': return new Set([...watchersOf(n.consequent), ...watchersOf(n.alternate)]);
+      case 'LogicalExpression': return new Set([...watchersOf(n.left), ...watchersOf(n.right)]);
+      case 'AssignmentExpression': return watchersOf(n.right);
+      case 'SequenceExpression': return watchersOf(n.expressions.at(-1));
+    }
+    return new Set();
+  };
+  const subscribes = (member: Node): boolean => {
+    if (member?.type !== 'MemberExpression') return false;
+    const watchers = watchersOf(member.object);
+    return propName(member).some((name) =>
+      (watchers.has('observer') && name === 'observe') ||
+      (watchers.has('media-query') && /^(addListener|addEventListener)$/.test(name)));
+  };
   const domForEach = (c: Node): boolean => c?.type === 'MemberExpression' && pageDom(c.object) && propName(c).includes('forEach');
 
   let changed = true;
@@ -360,6 +389,7 @@ export function analyzeScript(
     if (!b) return;
     if (!b.global && isGlobal(value)) { b.global = true; changed = true; }
     if (!b.pageDom && pageDom(value)) { b.pageDom = true; changed = true; }
+    add(b.watchers, watchersOf(value));
     add(b.names, namesOf(value));
     add(b.exact, exactOf(value));
     add(b.via, viaOf(value));
@@ -797,6 +827,11 @@ export function analyzeScript(
           }
         }
         if (c.type !== 'MemberExpression') break;
+        if (subscribes(c) ||
+            (propName(c).some((p) => p === 'call' || p === 'apply') && subscribes(c.object)) ||
+            (exactOf(c.object).has('Reflect') && propName(c).includes('apply') && subscribes(n.arguments[0]))) {
+          startupEffect('subscribes to browser changes', n);
+        }
         const receiverNames = namesOf(c.object);
         const dom = pageDom(c.object);
         if (domForEach(c) && !fnsOf(n.arguments[0]).size) startupEffect('passes page elements to an unresolved callback', n, false, selectorGate(c));
