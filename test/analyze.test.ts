@@ -496,3 +496,39 @@ test('a null-listener probe cannot hide a page-patched event API', async () => {
   const r = await analyze(['.'], { cwd, fetchScript: async () => 'window.XenoApi = function () {}; document.addEventListener("test", null)' });
   expect(r.pages[0]!.libraries[0]!.verdict).not.toBe('unused');
 });
+
+describe('browser observer and media-query subscriptions', () => {
+  const scan = async (action: string, name = 'observer-fixture.js') => {
+    const cwd = await mkdtemp(path.join(tmpdir(), 'unused-libs-'));
+    await writeFile(path.join(cwd, 'a.html'), page(tag(`https://example.com/${name}`), ''));
+    return (await analyze(['.'], { cwd, fetchScript: async () => `window.XenoApi = function () {}; (function () { ${action} })();` })).pages[0]!.libraries[0]!;
+  };
+  test.each([
+    'new MutationObserver(() => {}).observe(document.body, {childList:true})',
+    'const o = new ResizeObserver(() => {}); o.observe(document.body)',
+    'new IntersectionObserver(() => {}).observe(document.body)',
+    'const o = new PerformanceObserver(() => {}); o.observe({entryTypes:["resource"]})',
+    'const Observer = window.ResizeObserver; const o = new Observer(() => {}); const alias = o; alias["observe"](document.body)',
+    'function start(o) { o.observe(document.body) } start(new ResizeObserver(() => {}))',
+    'const o = new MutationObserver(() => {}); o.observe.call(o, document.body, {childList:true})',
+    'const o = new ResizeObserver(() => {}); Reflect.apply(o.observe, o, [document.body])',
+    'window.matchMedia("(prefers-color-scheme: dark)").addListener(() => {})',
+    'const query = matchMedia("(max-width: 600px)"); const alias = query; alias.addEventListener("change", () => {})',
+  ])('retains active subscriptions: %s', async (action) => {
+    for (const name of ['observer-fixture.js', 'chart.js', 'htmx.min.js']) {
+      const result = await scan(action, name);
+      expect(result.verdict, name).not.toBe('unused');
+      expect(result.reasons.join(' ')).toContain('subscribes to browser changes');
+    }
+  });
+  test.each([
+    'const o = new MutationObserver(() => {})',
+    'const q = matchMedia("(max-width: 600px)"); const active = q.matches',
+    'const Observer = function () {}; Observer.prototype.observe = function () {}; new Observer().observe(document.body)',
+    'const ResizeObserver = function () {}; const o = new ResizeObserver(); o.observe(document.body)',
+    'const obj = { observe() {} }; obj.observe(document.body)',
+    'window.startLater = () => new ResizeObserver(() => {}).observe(document.body)',
+  ])('does not mistake inactive or private operations for subscriptions: %s', async (action) => {
+    expect((await scan(action)).verdict).toBe('unused');
+  });
+});
