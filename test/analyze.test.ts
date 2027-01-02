@@ -532,3 +532,42 @@ describe('browser observer and media-query subscriptions', () => {
     expect((await scan(action)).verdict).toBe('unused');
   });
 });
+
+describe('browser UI operations at startup', () => {
+  const scan = async (action: string, name = 'ui-fixture.js') => {
+    const cwd = await mkdtemp(path.join(tmpdir(), 'unused-libs-'));
+    await writeFile(path.join(cwd, 'a.html'), page(tag(`https://example.com/${name}`), ''));
+    return (await analyze(['.'], { cwd, fetchScript: async () => `window.XenoApi = function () {}; (function () { ${action} })();` })).pages[0]!.libraries[0]!;
+  };
+  test.each([
+    'window.scrollTo(0, 100)',
+    'scrollBy(0, 100)',
+    'const scroll = window.scroll; scroll(0, 10)',
+    'window.focus.call(window)',
+    'Reflect.apply(window.scrollTo, window, [0, 100])',
+    'window.alert("ready")',
+    'window.open("/help")',
+    'document.body.focus()',
+    'const node = document.body; node.scrollIntoView()',
+    'document.body["click"]()',
+    'document.body.focus.call(document.body)',
+    'Reflect.apply(document.body.click, document.body, [])',
+    'document.execCommand("selectAll")',
+    'document.body.requestFullscreen()',
+  ])('retains UI operations: %s', async (action) => {
+    for (const name of ['ui-fixture.js', 'chart.js', 'htmx.min.js']) {
+      const result = await scan(action, name);
+      expect(result.verdict, name).not.toBe('unused');
+      expect(result.reasons.join(' ')).toContain('changes browser UI');
+    }
+  });
+  test.each([
+    'const e = document.createElement("div"); e.focus()',
+    'const e = document.createElement("div"); e.scrollIntoView()',
+    'const scrollTo = () => {}; scrollTo(0, 10)',
+    'const api = {open() {}, focus() {}}; api.open(); api.focus()',
+    'window.startLater = () => document.body.focus()',
+  ])('does not classify detached or private operations as browser UI: %s', async (action) => {
+    expect((await scan(action)).verdict).toBe('unused');
+  });
+});

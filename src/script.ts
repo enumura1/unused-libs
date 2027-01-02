@@ -376,6 +376,8 @@ export function analyzeScript(
       (watchers.has('observer') && name === 'observe') ||
       (watchers.has('media-query') && /^(addListener|addEventListener)$/.test(name)));
   };
+  const pageUiCall = (c: Node): boolean => c?.type === 'MemberExpression' && pageDom(c.object) &&
+    propName(c).some((name) => /^(focus|blur|click|scroll|scrollTo|scrollBy|scrollIntoView|scrollIntoViewIfNeeded|requestFullscreen|exitFullscreen|showModal|showPopover|hidePopover|togglePopover|showPicker|execCommand|select|setSelectionRange|setRangeText)$/.test(name));
   const domForEach = (c: Node): boolean => c?.type === 'MemberExpression' && pageDom(c.object) && propName(c).includes('forEach');
 
   let changed = true;
@@ -789,6 +791,7 @@ export function analyzeScript(
         const browserCall = (name: string, args: Node[] = n.arguments, unknownArgs = false) => {
           if (/^(setTimeout|setInterval|requestAnimationFrame|requestIdleCallback|queueMicrotask)$/.test(name)) startupEffect('schedules work', n);
           if (/^(fetch|XMLHttpRequest|WebSocket|EventSource|Worker|SharedWorker)$/.test(name)) startupEffect('starts network or background work', n);
+          if (/^(scroll|scrollTo|scrollBy|focus|blur|open|close|moveTo|moveBy|resizeTo|resizeBy|alert|confirm|prompt|print)$/.test(name)) startupEffect('changes browser UI', n);
           if (listenerName(name) && nullListenerProbe(args, unknownArgs)) {
             startupEffect('may invoke a replaced event API', n, true);
             return;
@@ -831,6 +834,11 @@ export function analyzeScript(
             (propName(c).some((p) => p === 'call' || p === 'apply') && subscribes(c.object)) ||
             (exactOf(c.object).has('Reflect') && propName(c).includes('apply') && subscribes(n.arguments[0]))) {
           startupEffect('subscribes to browser changes', n);
+        }
+        if (pageUiCall(c) ||
+            (propName(c).some((p) => p === 'call' || p === 'apply') && pageUiCall(c.object)) ||
+            (exactOf(c.object).has('Reflect') && propName(c).includes('apply') && pageUiCall(n.arguments[0]))) {
+          startupEffect('changes browser UI', n);
         }
         const receiverNames = namesOf(c.object);
         const dom = pageDom(c.object);
