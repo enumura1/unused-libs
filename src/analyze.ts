@@ -203,8 +203,9 @@ export function actsAtLoad(facts: Fact[]): string | null {
   const mayPatchFunctions = facts.some((x) => x.atLoad &&
     ((x.kind === 'patch' && /^(Function|Object)$/.test(x.name)) || x.kind === 'dynamic-write' ||
       (x.kind === 'dynamic-read' && /^(eval|Function|setTimeout|setInterval|timer\.apply|Reflect\.apply timer)$/.test(x.name))));
+  const mightPatchEvents = mayPatchFunctions || facts.some((x) => x.atLoad && x.kind === 'patch');
   for (const x of facts) {
-    if (!x.atLoad || (x.localDefinition && !mayPatchFunctions)) continue;
+    if (!x.atLoad || (x.localDefinition && !mayPatchFunctions) || (x.inertProbe && !mightPatchEvents)) continue;
     if (x.kind === 'effect') return `${x.name} as soon as it loads`;
     if (x.kind === 'loads-script') return 'loads more scripts by itself';
     if (x.kind === 'text' && x.name === 'DOMContentLoaded') return 'runs by itself when the page loads';
@@ -481,11 +482,18 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
   // A page can install a setter on the prototype of a fresh function object.
   // Keep the old uncertainty if an explicit prototype patch was found.
   const patchesFunctions = (x: Fact) => x.kind === 'patch' && /^(Function|Object)$/.test(x.name);
-  if (allFacts.some(patchesFunctions) || libs.some((l) => l.facts?.facts.some(patchesFunctions))) {
-    for (const l of libs) if (l.facts?.facts.some((x) => x.localDefinition)) {
-      // Do not modify the cached facts shared by other pages.
-      l.facts = { ...l.facts, facts: l.facts.facts.map((x) => x.localDefinition ? { ...x, localDefinition: false } : x) };
-    }
+  const patchesEvents = (x: Fact) => (x.kind === 'patch' && /^(Function|Object|EventTarget|Window|Document|HTMLDocument|Element)$/.test(x.name)) ||
+    (x.kind === 'write' && /^(addEventListener|removeEventListener)$/.test(x.name));
+  const anyFact = (p: (x: Fact) => boolean) => allFacts.some(p) || libs.some((l) => l.facts?.facts.some(p));
+  const functionPatch = anyFact(patchesFunctions);
+  const eventPatch = anyFact(patchesEvents);
+  if (functionPatch || eventPatch) for (const l of libs) {
+    if (!l.facts?.facts.some((x) => (functionPatch && x.localDefinition) || (eventPatch && x.inertProbe))) continue;
+    // Do not modify the cached facts shared by other pages.
+    l.facts = { ...l.facts, facts: l.facts.facts.map((x) => ({
+      ...x, ...(functionPatch && x.localDefinition ? { localDefinition: false } : {}),
+      ...(eventPatch && x.inertProbe ? { inertProbe: false } : {}),
+    })) };
   }
 
   for (const x of allFacts) {
@@ -515,6 +523,26 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
     }
   }
   const dead = fns.filter((f) => !running.has(f));
+
+  // A new callback effect is conditional when a direct simple query supplies
+  // its elements. Only discard that evidence in a closed, static page with
+  // no other observed startup activity that could create those elements.
+  // Keep all the original query facts; they still participate in the normal
+  // uncertainty checks. Never assume absence in a template or dynamic page.
+  if (libs.length === 1 && group.length === 1 && group[0]!.complete && !others.length && !doubts.size &&
+      !pageCode.some((p) => p.code.trim()) && !group[0]!.page.handlers.length && !/<(?:iframe|frame|object|embed|svg)\b/i.test(group[0]!.source) &&
+      !tokenize(group[0]!.source, group[0]!.dialect).length) {
+    const l = libs[0]!, facts = l.facts?.facts;
+    if (facts && !l.facts!.incomplete && !facts.some((x) => x.kind === 'host-call' || (x.atLoad &&
+        (['patch', 'dynamic-write', 'dynamic-read', 'loads-script', 'element'].includes(x.kind) ||
+          (x.kind === 'effect' && !x.selectors && !x.inertProbe) ||
+          (x.kind === 'prop' && x.call && !/^(querySelectorAll|forEach)$/.test(x.name)))))) {
+      const page = group[0]!.page;
+      const absent = (s: string) => /^[.#][A-Za-z_][\w-]*$/.test(s) &&
+        ![...(s.startsWith('#') ? page.ids : page.classes)].some((value) => value.toLowerCase() === s.slice(1).toLowerCase());
+      l.facts = { ...l.facts!, facts: facts.filter((x) => !(x.kind === 'effect' && x.selectors?.length && x.selectors.every(absent))) };
+    }
+  }
 
   // A global nobody defines may come from an export we failed to see.
   const defined = new Set([
@@ -834,7 +862,7 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
     }
     if (l.markup?.inText && group.some((f) => tokenize(f.source, f.dialect).some((t) => t.kind === 'value'))) why.push('what it looks for may be in text that the template prints');
     // A concrete startup effect is never suppressed by a package name or markup adapter.
-    const effect = facts.find((x) => x.kind === 'effect' && x.atLoad);
+    const effect = facts.find((x) => x.kind === 'effect' && x.atLoad && !x.inertProbe);
     if (effect) why.push(`${effect.name} as soon as it loads`);
     if (!l.markup) {
       if (isSelfActivating(l.url)) why.push('this library works without being called');
