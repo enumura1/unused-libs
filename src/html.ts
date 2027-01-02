@@ -21,13 +21,16 @@ export interface Page {
   handlers: string[];
   /** Attribute values read by frameworks (data-*, x-*, hx-*, @click...). */
   attributes: string[];
+  /** Decoded static IDs and class tokens, including inert template content. */
+  ids: Set<string>;
+  classes: Set<string>;
 }
 
 const JS_TYPE = /^(|module|text\/babel|(text|application)\/(x-)?(java|ecma)script)$/i;
 const FRAMEWORK_ATTR = /^(data-|x-|hx-|ng-|v-|@|:|_$|script$)/;
 
 export function parsePage(source: string, dialect: Dialect = 'go'): Page {
-  const page: Page = { placeAt: (at) => { const a = areas.findLast((x) => at >= x.start && at < x.end); return a ? a.place : 'text'; }, scripts: [], handlers: [], attributes: [] };
+  const page: Page = { placeAt: (at) => { const a = areas.findLast((x) => at >= x.start && at < x.end); return a ? a.place : 'text'; }, scripts: [], handlers: [], attributes: [], ids: new Set(), classes: new Set() };
   const areas: { start: number; end: number; place: Place | null }[] = [];
   const visit = (node: any): void => {
     const attrs: { name: string; value: string }[] = node.attrs ?? [];
@@ -47,6 +50,8 @@ export function parsePage(source: string, dialect: Dialect = 'go'): Page {
       return /\{[{%]/.test(text) ? text.slice(text.indexOf('=') + 1).trim().replace(/^["']|["']$/g, '') : fallback;
     };
     for (const a of attrs) {
+      if (a.name === 'id') page.ids.add(a.value);
+      if (a.name === 'class') for (const name of a.value.split(/[\t\n\f\r ]+/)) if (name) page.classes.add(name);
       if (/^on/.test(a.name)) page.handlers.push(raw(a.name, a.value));
       else if (/^\s*javascript:/i.test(a.value)) page.handlers.push(a.value.replace(/^\s*javascript:/i, ''));
       else if (FRAMEWORK_ATTR.test(a.name)) page.attributes.push(raw(a.name, a.value));

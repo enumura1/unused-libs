@@ -437,3 +437,62 @@ describe('defining a private function member is not registering an event', () =>
       'Object.defineProperty(Function.prototype, "addEventListener", {set(v) { fetch("/event"); }})')).verdict).not.toBe('unused');
   });
 });
+
+describe('page DOM provenance and browser API aliases preserve startup effects', () => {
+  const scan = async (filename: string, action: string) => {
+    const cwd = await mkdtemp(path.join(tmpdir(), 'unused-libs-'));
+    await writeFile(path.join(cwd, 'a.html'), page(tag(`https://example.com/${filename}`), '', '<div id="hit"></div>'));
+    return (await analyze(['.'], { cwd, fetchScript: async () => `window.XenoApi = function () {}; ${action}` })).pages[0]!.libraries[0]!;
+  };
+  test.each([
+    'const node = document.getElementById("hit"); node.hidden = true',
+    'document.querySelector("#hit").addEventListener("click", () => {})',
+    'const node = document.querySelector("#hit"); node.classList.add("ready")',
+    'const node = document.querySelector("#hit"); node.style.color = "red"',
+    'document.querySelectorAll("#hit").forEach(node => { node.hidden = true })',
+    'const nodes = document.querySelectorAll("#hit"); const update = node => node.classList.add("ready"); nodes.forEach(update)',
+    'document.querySelectorAll("#hit").forEach(unknownCallback)',
+    'function update(node) { node.hidden = true } update(document.getElementById("hit"))',
+    'const on = window.addEventListener; on("click", () => {})',
+    'window.addEventListener.call(window, "click", () => {})',
+    'Reflect.apply(window.setTimeout, window, [() => {}, 1])',
+    'const get = window.fetch; get("/event")',
+    'document.addEventListener("click", null, {get capture() { fetch("/event"); return false }})',
+    '(function () { const opts = {capture:false}; alter(opts); document.addEventListener("click", null, opts) })()',
+
+  ])('active independent of filename: %s', async (action) => {
+    for (const filename of ['unknown.js', 'chart.js', 'json3.js', 'htmx.min.js']) {
+      expect((await scan(filename, action)).verdict, filename).not.toBe('unused');
+    }
+  });
+  test.each([
+    'window.Api = () => { document.querySelector("#hit").hidden = true }',
+    'const e = document.createElement("div"); e.style.color = "red"',
+    'const e = document.createElement("div"); e.classList.add("ready")',
+    'const fetch = () => {}; fetch("/unrelated")',
+    'document.addEventListener("DOMContentLoaded", null)',
+    'window.TestSupport = (function () { let supported = false; const opts = {get passive() { return supported = true, false }}; document.addEventListener("test",null,opts); document.removeEventListener("test",null,opts); return supported })()',
+
+  ])('no connected page effect: %s', async (action) => expect((await scan('unknown.js', action)).verdict).toBe('unused'));
+});
+
+describe('selector-gated callbacks', () => {
+  const scan = async (body: string, script = '', name = 'unknown.js', append = '') => {
+    const cwd = await mkdtemp(path.join(tmpdir(), 'unused-libs-'));
+    await writeFile(path.join(cwd, 'a.html'), page(tag(`https://example.com/${name}`), script, body));
+    return (await analyze(['.'], { cwd, fetchScript: async () => 'window.XenoApi = function () {}; document.querySelectorAll(".hit").forEach(node => { node.hidden = true }); ' + append })).pages[0]!.libraries[0]!;
+  };
+  test('no matching elements in a closed static page', async () => expect((await scan('')).verdict).toBe('unused'));
+  test('HTML entity encoded class matches too', async () => expect((await scan('<div class="h&#105;t"></div>', '', 'chart.js')).verdict).not.toBe('unused'));
+  test('a page script could insert the element', async () => expect((await scan('', 'document.body.innerHTML = "<div class=hit></div>"', 'chart.js')).verdict).not.toBe('unused'));
+  test('another startup operation defeats the missing-selector proof', async () => expect((await scan('', '', 'chart.js', 'unknownWork()')).verdict).not.toBe('unused'));
+  test('case-insensitive matching is possible in quirks mode', async () => expect((await scan('<div class="HIT"></div>', '', 'chart.js')).verdict).not.toBe('unused'));
+  test('a nested browsing context may change the page', async () => expect((await scan('<iframe src="/app"></iframe>', '', 'chart.js')).verdict).not.toBe('unused'));
+});
+
+test('a null-listener probe cannot hide a page-patched event API', async () => {
+  const cwd = await mkdtemp(path.join(tmpdir(), 'unused-libs-'));
+  await writeFile(path.join(cwd, 'a.html'), page(tag('https://example.com/chart.js'), 'document.addEventListener = function () { fetch("/event") }'));
+  const r = await analyze(['.'], { cwd, fetchScript: async () => 'window.XenoApi = function () {}; document.addEventListener("test", null)' });
+  expect(r.pages[0]!.libraries[0]!.verdict).not.toBe('unused');
+});

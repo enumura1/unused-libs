@@ -12,6 +12,8 @@ type Node = any;
 
 interface Binding {
   global: boolean;
+  /** May refer to an existing page node, a collection, or its mutable DOM state. */
+  pageDom: boolean;
   /** Globals this may refer to, or be a member of. */
   names: Set<string>;
   /** Globals this may be exactly equal to. */
@@ -65,6 +67,10 @@ export interface Fact {
   /** A property defined on a private, freshly declared function object. This
    * is not evidence that the property itself was called at startup. */
   localDefinition?: boolean;
+  /** A native event feature probe with a null listener and inert options. */
+  inertProbe?: boolean;
+  /** A startup effect reached only by iterating over one of these selectors. */
+  selectors?: string[];
   /** For `extend`: set on the global itself (or `$.fn`), not deeper inside it. For `prop`: false on a built-in object. */
   direct?: boolean;
   /** Can happen while the script loads, before anyone calls it. */
@@ -140,7 +146,7 @@ export function analyzeScript(
   const root = newScope(null, true);
   const declare = (scope: Scope, name: string): Binding => {
     let b = scope.vars.get(name);
-    if (!b) scope.vars.set(name, (b = { global: false, names: new Set(), exact: new Set(), via: new Set(), strings: new Set(), fns: new Set() }));
+    if (!b) scope.vars.set(name, (b = { global: false, pageDom: false, names: new Set(), exact: new Set(), via: new Set(), strings: new Set(), fns: new Set() }));
     return b;
   };
   const fnScope = (s: Scope): Scope => { while (!s.fn) s = s.parent!; return s; };
@@ -320,6 +326,29 @@ export function analyzeScript(
     return new Set();
   };
 
+  // Unlike a detached document.createElement() result, a node returned by
+  // a query on the page (or its style/classList/dataset) may affect the page.
+  // Follow this origin through aliases and standard DOM navigation only.
+  const pageDom = (n: Node): boolean => {
+    switch (n?.type) {
+      case 'TSAsExpression': case 'TSNonNullExpression': case 'TSTypeAssertion':
+      case 'TSSatisfiesExpression': case 'ChainExpression': return pageDom(n.expression);
+      case 'Identifier': { const b = lookup(n); return b ? b.pageDom : n.name === 'document'; }
+      case 'MemberExpression':
+        return (isGlobal(n.object) && propName(n).includes('document')) ||
+          (pageDom(n.object) && (propName(n).some((p) => /^(body|head|documentElement|activeElement|scrollingElement|parentNode|parentElement|firstChild|lastChild|firstElementChild|lastElementChild|nextSibling|previousSibling|nextElementSibling|previousElementSibling|children|childNodes|style|classList|dataset|shadowRoot)$/.test(p)) ||
+            (n.computed && (propName(n).some((p) => /^\d+$/.test(p)) || (!propName(n).length && (n.property.type !== 'Literal' || /^\d+$/.test(String(n.property.value))))))));
+      case 'CallExpression': return n.callee.type === 'MemberExpression' && pageDom(n.callee.object) &&
+        propName(n.callee).some((p) => /^(querySelector|querySelectorAll|getElementById|getElementsByClassName|getElementsByTagName|closest|item|namedItem)$/.test(p));
+      case 'ConditionalExpression': return pageDom(n.consequent) || pageDom(n.alternate);
+      case 'LogicalExpression': return pageDom(n.left) || pageDom(n.right);
+      case 'AssignmentExpression': return pageDom(n.right);
+      case 'SequenceExpression': return pageDom(n.expressions.at(-1));
+    }
+    return false;
+  };
+  const domForEach = (c: Node): boolean => c?.type === 'MemberExpression' && pageDom(c.object) && propName(c).includes('forEach');
+
   let changed = true;
   const add = <T>(set: Set<T>, items: Iterable<T>) => {
     for (const i of items) if (!set.has(i)) { set.add(i); changed = true; }
@@ -330,6 +359,7 @@ export function analyzeScript(
     const b = lookup(target);
     if (!b) return;
     if (!b.global && isGlobal(value)) { b.global = true; changed = true; }
+    if (!b.pageDom && pageDom(value)) { b.pageDom = true; changed = true; }
     add(b.names, namesOf(value));
     add(b.exact, exactOf(value));
     add(b.via, viaOf(value));
@@ -355,6 +385,11 @@ export function analyzeScript(
         for (const f of fnsOf(c)) {
           bindParams(f, n.arguments);
           if (!globalThisFns.has(f) && isFn(c)) { globalThisFns.add(f); changed = true; }
+        }
+        if (domForEach(c)) for (const f of fnsOf(n.arguments[0])) {
+          const p = f.params[0];
+          const b = p?.type === 'Identifier' ? lookup(p) : null;
+          if (b && !b.pageDom) { b.pageDom = true; changed = true; }
         }
         if (c.type === 'MemberExpression' && !c.computed && (c.property.name === 'call' || c.property.name === 'apply')) {
           for (const f of fnsOf(c.object)) {
@@ -422,7 +457,18 @@ export function analyzeScript(
   // arbitrary method-name matches or every function passed as an argument.
   // This identifies concrete startup operations without treating an uncalled
   // API method with the same name as an internal helper as a load effect.
-  const startup = new Set<Node>();
+  const startup = new Map<Node, Set<string> | null>();
+  // A syntactically direct, constant simple query can be a necessary gate
+  // for the callback. Aliases and complex selectors deliberately stay unknown.
+  const selectorGate = (c: Node): Set<string> | null => {
+    const q = c?.object;
+    if (c?.type !== 'MemberExpression' || c.computed || c.property.name !== 'forEach' ||
+        q?.type !== 'CallExpression' || q.callee.type !== 'MemberExpression' || q.callee.computed ||
+        q.callee.property.name !== 'querySelectorAll' || q.callee.object.type !== 'Identifier' ||
+        q.callee.object.name !== 'document' || lookup(q.callee.object) || q.arguments[0]?.type !== 'Literal' ||
+        typeof q.arguments[0].value !== 'string' || !/^[.#][A-Za-z_][\w-]*$/.test(q.arguments[0].value)) return null;
+    return new Set([q.arguments[0].value]);
+  };
   {
     const calls = new Map<Node | null, Node[]>();
     for (const n of nodes) if (n.type === 'CallExpression' || n.type === 'NewExpression') {
@@ -431,15 +477,30 @@ export function analyzeScript(
       calls.get(owner)!.push(n);
     }
     const todo: (Node | null)[] = [null];
-    while (todo.length) for (const n of calls.get(todo.pop()!) ?? []) {
-      const c = n.callee;
-      const targets = c.type === 'MemberExpression' && propName(c).some((p) => p === 'call' || p === 'apply') ? fnsOf(c.object) : fnsOf(c);
-      for (const f of targets) if (!startup.has(f)) { startup.add(f); todo.push(f); }
+    const run = (f: Node, gate: Set<string> | null) => {
+      if (!startup.has(f)) { startup.set(f, gate && new Set(gate)); todo.push(f); return; }
+      const old = startup.get(f);
+      if (old === null) return;
+      if (gate === null) { startup.set(f, null); todo.push(f); }
+      else if ([...gate].some((s) => !old!.has(s))) { startup.set(f, new Set([...old!, ...gate])); todo.push(f); }
+    };
+    while (todo.length) {
+      const owner = todo.pop()!;
+      const gate = owner ? startup.get(owner)! : null;
+      for (const n of calls.get(owner) ?? []) {
+        const c = n.callee;
+        const targets = c.type === 'MemberExpression' && propName(c).some((p) => p === 'call' || p === 'apply') ? fnsOf(c.object) : fnsOf(c);
+        for (const f of targets) run(f, gate);
+        if (domForEach(c)) for (const f of fnsOf(n.arguments[0])) run(f, gate ?? selectorGate(c));
+      }
     }
   }
-  const startupEffect = (name: string, n: Node) => {
+  const startupEffect = (name: string, n: Node, probe = false, ownGate: Set<string> | null = null) => {
     const owner = ownerOf.get(n);
-    if (!owner || startup.has(owner)) facts.push({ kind: 'effect', name, offset: n.start, atLoad: true });
+    if (!owner || startup.has(owner)) {
+      const gate = (owner ? startup.get(owner) : null) ?? ownGate;
+      facts.push({ kind: 'effect', name, offset: n.start, atLoad: true, ...(probe ? { inertProbe: true } : {}), ...(gate ? { selectors: [...gate] } : {}) });
+    }
   };
 
   // ---- pass 3: collect facts
@@ -477,8 +538,9 @@ export function analyzeScript(
     const props = propName(left);
     if (isGlobal(left.object) && props.some((p) => (opts.builtins.has(p) && /^on[a-z]/i.test(p)) || p === 'location'))
       startupEffect('changes browser state or an event handler', at);
-    if ([...namesOf(left.object)].some((g) => /^(document|location|history|localStorage|sessionStorage)$/.test(g)))
+    if (pageDom(left.object) || [...namesOf(left.object)].some((g) => /^(document|location|history|localStorage|sessionStorage)$/.test(g)))
       startupEffect('changes browser state', at);
+    if (pageDom(left.object)) for (const p of props) if (/^(addEventListener|removeEventListener)$/.test(p)) emit('patch', 'EventTarget', at, p);
     if (isGlobal(left.object)) {
       if (props.length) for (const p of props) emit('write', p, at);
       else emit('dynamic-write', '', at);
@@ -502,7 +564,7 @@ export function analyzeScript(
   const textOf = (value: string, n: Node) => {
     for (const m of value.matchAll(/[A-Za-z_$][\w$]*/g)) {
       const code = /^\s*[([]|^\.[A-Za-z_$]/.test(value.slice(m.index + m[0].length, m.index + m[0].length + 8)) && !/[\w/@.#-]/.test(value[m.index - 1] ?? ' ');
-      facts.push({ kind: 'text', name: m[0], offset: n.start, ...(runsAtLoad(n) ? { atLoad: true } : {}), ...(code ? { code: true } : {}), ...(m[0] === value ? { whole: true } : {}) });
+      facts.push({ kind: 'text', name: m[0], offset: n.start, ...(runsAtLoad(n) ? { atLoad: true } : {}), ...(code ? { code: true } : {}), ...(m[0] === value ? { whole: true } : {}), ...(isProbeCall(parentOf.get(n)) ? { inertProbe: true } : {}) });
     }
   };
 
@@ -522,6 +584,61 @@ export function analyzeScript(
     }
   };
 
+  // EventTarget's null listener is a common capability probe. Options are
+  // evaluated even when no listener is installed, so only suppress this effect
+  // when their evaluation is restricted to primitive values or writes to
+  // private local flags (e.g. testing support for the passive option).
+  const mutablePrivate = new Map<Binding, Node>();
+  const optionObjects = new Map<Binding, Node>();
+  for (const n of nodes) if (n.type === 'VariableDeclarator' && n.id.type === 'Identifier') {
+    const b = lookup(n.id);
+    const kind = parentOf.get(n)?.kind;
+    if (!b || b === root.vars.get(n.id.name)) continue;
+    if ((kind === 'let' || kind === 'var') && (n.init?.type === 'Literal' ||
+        (n.init?.type === 'UnaryExpression' && n.init.argument.type === 'Literal'))) mutablePrivate.set(b, n);
+    if (kind === 'const' && n.init?.type === 'ObjectExpression') optionObjects.set(b, n.init);
+  }
+  const listenerName = (name: string) => /^(addEventListener|removeEventListener)$/.test(name);
+  const nativeListener = (c: Node): boolean =>
+    [...exactOf(c)].some(listenerName) || (c?.type === 'MemberExpression' && pageDom(c.object) && propName(c).some(listenerName));
+  const nullArgs = (args: Node[]): boolean => args[0]?.type === 'Literal' && typeof args[0].value === 'string' &&
+    args[1]?.type === 'Literal' && args[1].value === null;
+  // A local const object can still be mutated or escape. Only trust an object
+  // whose other references are arguments to the same kind of null probe.
+  for (const ref of nodes) if (ref.type === 'Identifier' && !declared.has(ref) && !isName(ref)) {
+    const b = lookup(ref);
+    if (!b || !optionObjects.has(b)) continue;
+    const p = parentOf.get(ref);
+    if (p?.type !== 'CallExpression' || p.arguments[2] !== ref || !nativeListener(p.callee) || !nullArgs(p.arguments)) optionObjects.delete(b);
+  }
+  const primitive = (n: Node, optionOwner: Node = null, optionStart = 0): boolean => {
+    if (!n) return false;
+    if (n.type === 'Literal') return n.value === null || (typeof n.value !== 'object' && typeof n.value !== 'bigint');
+    if (n.type === 'UnaryExpression' && /^(\!|void|typeof|\+|-|~)$/.test(n.operator)) return primitive(n.argument, optionOwner, optionStart);
+    if (optionOwner && n.type === 'AssignmentExpression' && n.operator === '=' && n.left.type === 'Identifier') {
+      const b = lookup(n.left);
+      const decl = b && mutablePrivate.get(b);
+      return !!decl && ownerOf.get(decl) === optionOwner && decl.start < optionStart && primitive(n.right, optionOwner, optionStart);
+    }
+    if (n.type === 'SequenceExpression') return n.expressions.every((e: Node) => primitive(e, optionOwner, optionStart));
+    return false;
+  };
+  const safeOptions = (n: Node): boolean => {
+    if (!n || (n.type === 'Literal' && typeof n.value === 'boolean')) return true;
+    const b = n.type === 'Identifier' ? lookup(n) : null;
+    const obj = b ? optionObjects.get(b) : n;
+    return obj?.type === 'ObjectExpression' && obj.properties.every((p: Node) => {
+      if (p.type !== 'Property' || p.computed || !/^(capture|once|passive)$/.test(p.key.name ?? p.key.value)) return false;
+      if (p.kind === 'init') return primitive(p.value);
+      if (p.kind !== 'get' || !isFn(p.value) || p.value.body.type !== 'BlockStatement') return false;
+      return p.value.body.body.every((stmt: Node) =>
+        (stmt.type === 'ReturnStatement' && primitive(stmt.argument, ownerOf.get(obj), obj.start)) ||
+        (stmt.type === 'ExpressionStatement' && primitive(stmt.expression, ownerOf.get(obj), obj.start)));
+    });
+  };
+  const nullListenerProbe = (args: Node[], unknownArgs = false): boolean =>
+    !unknownArgs && nullArgs(args) && args.length <= 3 && safeOptions(args[2]);
+  const isProbeCall = (n: Node): boolean => n?.type === 'CallExpression' && nativeListener(n.callee) && nullListenerProbe(n.arguments);
   const writeOnly = new Set<Node>();
   for (const n of nodes) {
     if (n.type === 'AssignmentExpression') {
@@ -613,7 +730,7 @@ export function analyzeScript(
           if (writeOnly.has(n)) break;
           if (props.length) for (const p of props) read(p, n);
           else emit('dynamic-read', '', n);
-        } else for (const p of props) facts.push({ kind: 'prop', name: p, offset: n.start, ...(runsAtLoad(n) ? { atLoad: true } : {}), ...(ofBuiltin(n.object) ? { direct: false } : {}), ...(parentOf.get(n)?.callee === n ? { call: true } : {}), ...(localDefinition(n) ? { localDefinition: true } : {}) });
+        } else for (const p of props) facts.push({ kind: 'prop', name: p, offset: n.start, ...(runsAtLoad(n) ? { atLoad: true } : {}), ...(ofBuiltin(n.object) ? { direct: false } : {}), ...(parentOf.get(n)?.callee === n ? { call: true } : {}), ...(localDefinition(n) ? { localDefinition: true } : {}), ...(isProbeCall(parentOf.get(n)) ? { inertProbe: true } : {}) });
         break;
       }
       case 'VariableDeclarator': readPattern(n.id, n.init); break;
@@ -639,18 +756,22 @@ export function analyzeScript(
           });
         }
         // Standard browser operations, not names of third-party libraries.
-        const browserCall = (name: string) => {
+        const browserCall = (name: string, args: Node[] = n.arguments, unknownArgs = false) => {
           if (/^(setTimeout|setInterval|requestAnimationFrame|requestIdleCallback|queueMicrotask)$/.test(name)) startupEffect('schedules work', n);
           if (/^(fetch|XMLHttpRequest|WebSocket|EventSource|Worker|SharedWorker)$/.test(name)) startupEffect('starts network or background work', n);
-          if (/^(addEventListener|removeEventListener)$/.test(name) && n.arguments[1]?.type === 'Literal' && n.arguments[1].value === null) return;
+          if (listenerName(name) && nullListenerProbe(args, unknownArgs)) {
+            startupEffect('may invoke a replaced event API', n, true);
+            return;
+          }
           if (/^(addEventListener|removeEventListener|dispatchEvent|postMessage)$/.test(name)) startupEffect('changes or dispatches browser events', n);
         };
         // Dynamic execution is a property of a callable value, not just the
         // syntax of its name: window.eval, a local alias, and eval.call can
         // all execute code that names any loaded library.
-        const dynamicCall = (targets: Iterable<string>, args: Node[], unknownArgs = false) => {
+        const globalCall = (targets: Iterable<string>, args: Node[], unknownArgs = false) => {
           const source = args[0];
           for (const target of targets) {
+            browserCall(target, args, unknownArgs);
             if (target === 'eval' || target === 'Function') emit('dynamic-read', target, n);
             if (target === 'importScripts') emit('loads-script', target, n);
             if ((target === 'setTimeout' || target === 'setInterval') &&
@@ -659,31 +780,29 @@ export function analyzeScript(
                     (stringsOf(source.left).size || stringsOf(source.right).size)))) emit('dynamic-read', target, n);
           }
         };
-        dynamicCall(exactOf(c), n.arguments);
+        globalCall(exactOf(c), n.arguments);
         if (c.type === 'MemberExpression') {
           const receiver = exactOf(c.object);
           const withArrayArgs = (targets: Iterable<string>, list: Node) => {
             // The code argument may be supplied by a computed array.
             const known = list?.type === 'ArrayExpression';
-            dynamicCall(targets, known ? list.elements : [], !known);
+            globalCall(targets, known ? list.elements : [], !known);
           };
           for (const method of propName(c)) {
-            if (method === 'call') dynamicCall(receiver, n.arguments.slice(1));
+            if (method === 'call') globalCall(receiver, n.arguments.slice(1));
             if (method === 'apply') {
               withArrayArgs(receiver, n.arguments[1]);
               if (receiver.has('Reflect')) withArrayArgs(exactOf(n.arguments[0]), n.arguments[2]);
             }
           }
         }
-        if (c.type === 'Identifier' && !lookup(c)) {
-          browserCall(c.name);
-        }
         if (c.type !== 'MemberExpression') break;
         const receiverNames = namesOf(c.object);
+        const dom = pageDom(c.object);
+        if (domForEach(c) && !fnsOf(n.arguments[0]).size) startupEffect('passes page elements to an unresolved callback', n, false, selectorGate(c));
         for (const method of propName(c)) {
-          if (isGlobal(c.object)) browserCall(method);
-          if (receiverNames.has('document') && /^(addEventListener|removeEventListener|dispatchEvent)$/.test(method)) browserCall(method);
-          if (receiverNames.has('document') && /^(append|appendChild|prepend|insertBefore|insertAdjacentHTML|insertAdjacentElement|insertAdjacentText|replaceChild|replaceChildren|replaceWith|removeChild|remove|setAttribute|removeAttribute|toggleAttribute|write|writeln|add|remove|toggle)$/.test(method)) startupEffect('changes the document', n);
+          if ((dom || receiverNames.has('document')) && /^(addEventListener|removeEventListener|dispatchEvent)$/.test(method)) browserCall(method);
+          if ((dom || receiverNames.has('document')) && /^(append|appendChild|prepend|insertBefore|insertAdjacentHTML|insertAdjacentElement|insertAdjacentText|replaceChild|replaceChildren|replaceWith|removeChild|remove|setAttribute|removeAttribute|toggleAttribute|write|writeln|add|remove|toggle)$/.test(method)) startupEffect('changes the document', n);
           if ((receiverNames.has('localStorage') || receiverNames.has('sessionStorage')) && /^(setItem|removeItem|clear)$/.test(method)) startupEffect('changes browser storage', n);
           if (receiverNames.has('navigator') && method === 'sendBeacon') startupEffect('sends a network request', n);
           if ((receiverNames.has('history') || receiverNames.has('location')) && /^(pushState|replaceState|back|forward|go|assign|replace|reload)$/.test(method)) startupEffect('changes navigation', n);
@@ -713,6 +832,7 @@ export function analyzeScript(
         if ((method === 'write' || method === 'writeln') && namesOf(c.object).has('document')) emit('loads-script', 'document.write', n);
         if (method === 'defineProperty' && c.object.type === 'Identifier' && c.object.name === 'Object' && a0) {
           const names = stringsOf(a1);
+          if (pageDom(a0)) for (const s of names) if (/^(addEventListener|removeEventListener)$/.test(s)) emit('patch', 'EventTarget', n, s);
           if (isGlobal(a0)) { if (names.size) for (const s of names) emit('write', s, n); else emit('dynamic-write', '', n); }
           for (const g of namesOf(a0)) {
             if (opts.builtins.has(g)) { if (/(^|\.)prototype$/.test(memberPath(a0))) emit('patch', g, n); }
