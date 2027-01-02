@@ -31,7 +31,7 @@ A lot, and the table below hides it. The added unused libraries are almost alway
 | Libraries already there and decided, not REVIEW | 93% | 75% |
 | Used libraries called UNUSED | 0 | 0 |
 
-**2. Libraries drawn at random.** `survey/libraries.json` holds 700 of the 2,573 cdnjs libraries that come from npm. 558 have a file for a plain script tag. Each was put on a page of its own.
+**2. Libraries drawn at random.** `survey/libraries.json` holds 700 entries drawn from the 2,573 cdnjs libraries that come from npm (699 unique entries; angular-morris appears twice). The historical denominator retained duplicates. 558 have a file for a plain script tag. Each was put on a page of its own.
 
 | | Result |
 |---|---|
@@ -51,7 +51,7 @@ node survey/libraries.mjs    # downloads about 3 GB, runs no library code
 node survey/libraries.mjs /tmp/libraries result.json sample.json
 ```
 
-New runs report UNUSED, LIKELY, REVIEW, used, service, and error separately. Each analyzed row records the resolved npm version, selected artifact path, and SHA-256. The original sample lists package names, not immutable versions; pin versions in a new sample and retain its output hashes if comparing analyzer revisions. Keep the old cached downloads when comparing to an existing run.
+New runs report UNUSED, LIKELY, REVIEW, used, service, and error separately. Each analyzed row records the resolved npm version, selected artifact path, and SHA-256. The original sample lists package names, not immutable versions; pin versions in a new sample and retain its output hashes if comparing analyzer revisions. Keep the old cached downloads when comparing to an existing run. Each new run also writes a sibling `<result.json>.audit.json` with the exact sample SHA-256, requested and analyzed counts, excluded entries and reasons, and exact duplicate entries. Each analyzed row has its original sample index, so the two outputs account for every requested entry. Duplicate entries are disclosed rather than silently changing historical denominators; deduplicate before freezing a new evaluation sample.
 
 ### Evaluation protocol for future changes
 
