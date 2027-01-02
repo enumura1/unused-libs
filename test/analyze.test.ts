@@ -249,6 +249,40 @@ describe('standard reads of an unknown library through the global object', () =>
   ])('unrelated names: %s', async (script) => expect(await scan(script)).toBe('unused'));
 });
 
+describe('property names do not establish global usage', () => {
+  const url = 'https://example.com/pure-xeno.js';
+  const scan = async (script: string, fragment = false) => {
+    const cwd = await mkdtemp(path.join(tmpdir(), 'unused-libs-'));
+    await writeFile(path.join(cwd, 'a.html'), page(tag(url), fragment ? '' : script));
+    if (fragment) await writeFile(path.join(cwd, 'fragment.html'), `<script>${script}</script>`);
+    return (await analyze(['.'], { cwd, fetchScript: async () => 'window.XenoApi = function () {}' })).pages[0]!.libraries[0]!;
+  };
+  test.each([
+    'const obj = { XenoApi() {} }; obj.XenoApi()',
+    'const obj = { XenoApi: 1 }; console.log(obj.XenoApi)',
+    'const obj = { XenoApi: 1 }; console.log(obj["XenoApi"])',
+    'getUnknownObject().XenoApi()',
+  ])('property alone is uncertain: %s', async (script) => {
+    const result = await scan(script);
+    expect(result.verdict).toBe('review');
+    expect(result.reasons).toContain('a page property named `XenoApi` may refer to this library');
+  });
+  test.each([
+    'XenoApi()',
+    'window.XenoApi()',
+    'const w = window; w.XenoApi()',
+    'Reflect.get(window, "XenoApi")()',
+  ])('established global reference: %s', async (script) => {
+    expect((await scan(script)).verdict).toBe('used');
+  });
+  test('a matching property name in a possible fragment remains uncertain', async () => {
+    expect((await scan('getUnknownObject().XenoApi()', true)).verdict).toBe('review');
+  });
+  test('unrelated names remain unused', async () => {
+    expect((await scan('console.log("XenoApi")')).verdict).toBe('unused');
+  });
+});
+
 describe('load-time effects cannot be hidden by a library name', () => {
   const scan = async (filename: string, action: string) => {
     const cwd = await mkdtemp(path.join(tmpdir(), 'unused-libs-'));
