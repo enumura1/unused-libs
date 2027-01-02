@@ -143,7 +143,8 @@ test('jQuery plugins', async () => {
   const idle = await run({ 'a.html': page(urls, '$("#a").hide()') });
   expect(idle.of('pick').verdict).toBe('unused');
   const none = await run({ 'a.html': page(urls, 'var a = 1') });
-  expect([none.of('jquery').verdict, none.of('pick').verdict]).toEqual(['unused', 'unused']);
+  // jQuery itself registers startup handlers; that does not make an idle plugin used.
+  expect([none.of('jquery').verdict, none.of('pick').verdict]).toEqual(['review', 'unused']);
 });
 
 test('each complete page is judged on its own', async () => {
@@ -246,4 +247,34 @@ describe('standard reads of an unknown library through the global object', () =>
     'const Reflect = { get() {} }; Reflect.get(window, "Xenoflux")',
     'const { ["Xenoflux"]: api } = { Xenoflux: 1 }; console.log(api)',
   ])('unrelated names: %s', async (script) => expect(await scan(script)).toBe('unused'));
+});
+
+describe('load-time effects cannot be hidden by a library name', () => {
+  const scan = async (filename: string, action: string) => {
+    const cwd = await mkdtemp(path.join(tmpdir(), 'unused-libs-'));
+    await writeFile(path.join(cwd, 'a.html'), page(tag(`https://example.com/${filename}`)));
+    return (await analyze(['.'], { cwd, fetchScript: async () => `window.Xenoflux = function () {}; ${action}` })).pages[0]!.libraries[0]!;
+  };
+  test.each([
+    'document.body.textContent = "ready"',
+    'setTimeout(() => { document.title = "ready" }, 0)',
+    'document.body.onclick = () => {}',
+    'window.onclick = () => {}',
+    'fetch("/status")',
+    'window["fetch"]("/status")',
+    'document.body.append(document.createElement("hr"))',
+    'localStorage.setItem("x", "1")',
+    'document.addEventListener("click", () => {})',
+    'addEventListener("click", () => {})',
+    '(function () { document.title = "ready" })()',
+    'function start() { document.body.append(document.createElement("hr")) } start()',
+    '(function (factory) { factory() })(function () { fetch("/status") })',
+  ])('load effect: %s', async (action) => {
+    for (const filename of ['unknown.js', 'chart.js', 'json3.js', 'htmx.min.js']) {
+      expect((await scan(filename, action)).verdict, filename).not.toBe('unused');
+    }
+  });
+  test('an effect that waits for an unused API to be called is not a load effect', async () => {
+    expect((await scan('unknown.js', 'window.OtherApi = () => fetch("/status")')).verdict).toBe('unused');
+  });
 });
