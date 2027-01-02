@@ -280,7 +280,7 @@ const HTML_TAGS = new Set(('a abbr address area article aside audio b base bdi b
   'g path circle ellipse line polygon polyline rect text tspan defs use symbol mask filter image stop pattern marker math animate mi mo mn mrow').split(' '));
 
 interface Context {
-  uses: Map<SourceFile, { calls: Set<string>; methods: Set<string>; clear: boolean; dynamic: boolean }>;
+  uses: Map<SourceFile, { calls: Set<string>; methods: Set<string>; properties: Set<string>; clear: boolean; dynamic: boolean }>;
   /** Every script source in the project, including ones a bundler would build. */
   sourceFiles: string[];
   sources?: Promise<{ name: string; text: string }[]>;
@@ -357,7 +357,7 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
     if (!parsed || parsed.some((p) => !p)) {
       doubts.add(`could not parse the script at ${where}`);
       // Still, `new Chart(` is a use, whatever surrounds it.
-      for (const w of new Set(words(code))) live.push({ kind: usesName(code, w) ? 'prop' : 'text', name: w, offset: 0, call: true });
+      for (const w of new Set(words(code))) live.push({ kind: usesName(code, w) ? 'read' : 'text', name: w, offset: 0, call: true });
       return;
     }
     for (const p of parsed as ScriptFacts[]) {
@@ -510,7 +510,10 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
   ]);
   const unknown = new Set(allFacts.filter((x) => x.kind === 'read' && x.name && !BUILTINS.has(x.name) && !defined.has(x.name)).map((x) => x.name));
 
-  const calls = new Set(live.filter((x) => x.kind === 'read' || x.kind === 'prop').map((x) => x.name));
+  // A property on an arbitrary receiver is not a read of a global with
+  // the same spelling. Keep such matches as uncertainty, not proof of use.
+  const calls = new Set(live.filter((x) => x.kind === 'read').map((x) => x.name));
+  const propertyNames = new Set(live.filter((x) => x.kind === 'prop').map((x) => x.name));
   const called = new Set(live.filter((x) => x.kind === 'read' || (x.kind === 'prop' && x.direct !== false)).map((x) => x.name));
   // A name in a plain string matters only if something looks names up at run time.
   const looksUp = (l: Lib) => !!l.facts?.facts.some((x) => x.kind === 'dynamic-read');
@@ -706,14 +709,15 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
   settle();
 
   /** Names that the scripts of another page or fragment really use. */
-  const usesIn = (f: SourceFile): { calls: Set<string>; methods: Set<string>; clear: boolean; dynamic: boolean } => {
+  const usesIn = (f: SourceFile): { calls: Set<string>; methods: Set<string>; properties: Set<string>; clear: boolean; dynamic: boolean } => {
     const known = ctx.uses.get(f);
     if (known) return known;
-    const out = { calls: new Set<string>(), methods: new Set<string>(), clear: true, dynamic: false };
+    const out = { calls: new Set<string>(), methods: new Set<string>(), properties: new Set<string>(), clear: true, dynamic: false };
     const collect = (p: ScriptFacts) => {
       if (p.incomplete) out.dynamic = true;
       for (const x of p.facts) {
         if (x.kind === 'read' || (x.kind === 'text' && x.code)) out.calls.add(x.name);
+        if (x.kind === 'prop') out.properties.add(x.name);
         if (x.kind === 'prop' && x.call && x.direct !== false) out.methods.add(x.name);
         if (x.kind === 'dynamic-read' || x.kind === 'loads-script') out.dynamic = true;
       }
@@ -751,6 +755,8 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
       const u = usesIn(f);
       const name = [...provided].find((n) => u.calls.has(n)) ?? [...own, ...(l.markup?.methods ?? [])].find((n) => u.methods.has(n));
       if (name) return { sure: true, reason: `${f.name} uses \`${name}\`, and can be shown in this page` };
+      const property = [...provided].find((n) => u.properties.has(n));
+      if (property) return { sure: false, reason: `${f.name} has a property named \`${property}\` that may refer to this library` };
       if (u.dynamic) return { sure: false, reason: `${f.name} may look up globals or load more code dynamically` };
       const loose = text.replace(/<script\b[\s\S]*?<\/script\s*>/gi, ' ');
       if ([...provided].some((n) => usesName(loose, n))) return { sure: false, reason: `also mentioned in ${f.name}, which may share a page with it` };
@@ -800,6 +806,8 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
     // This is a property of the code, independent of which host has been judged yet.
     const registers = libs.some((o) => o.exports.size && onlyRegisters(l, o));
     if (!l.exports.size && !members(l).size && !l.markup && !fills(l).length && !registers) why.push('found no global name that it creates');
+    const property = [...provides.get(l)!].find((n) => propertyNames.has(n));
+    if (property) why.push(`a page property named \`${property}\` may refer to this library`);
     // `$(x)[action]()` can call any method by its name.
     const mention = [...l.exports].find((n) => n.length > 2 && textFor(l).has(n)) ?? (l.markup ? undefined : [...members(l)].find((n) => n.length > 2 && wholeText.has(n)));
     if (mention) why.push(`\`${mention}\` appears inside a string or attribute`);
