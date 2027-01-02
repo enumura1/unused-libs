@@ -571,11 +571,38 @@ export function analyzeScript(
           if (/^(addEventListener|removeEventListener)$/.test(name) && n.arguments[1]?.type === 'Literal' && n.arguments[1].value === null) return;
           if (/^(addEventListener|removeEventListener|dispatchEvent|postMessage)$/.test(name)) startupEffect('changes or dispatches browser events', n);
         };
+        // Dynamic execution is a property of a callable value, not just the
+        // syntax of its name: window.eval, a local alias, and eval.call can
+        // all execute code that names any loaded library.
+        const dynamicCall = (targets: Iterable<string>, args: Node[], unknownArgs = false) => {
+          const source = args[0];
+          for (const target of targets) {
+            if (target === 'eval' || target === 'Function') emit('dynamic-read', target, n);
+            if (target === 'importScripts') emit('loads-script', target, n);
+            if ((target === 'setTimeout' || target === 'setInterval') &&
+                (unknownArgs || stringsOf(source).size || source?.type === 'TemplateLiteral' ||
+                  (source?.type === 'BinaryExpression' && source.operator === '+' &&
+                    (stringsOf(source.left).size || stringsOf(source.right).size)))) emit('dynamic-read', target, n);
+          }
+        };
+        dynamicCall(exactOf(c), n.arguments);
+        if (c.type === 'MemberExpression') {
+          const receiver = exactOf(c.object);
+          const withArrayArgs = (targets: Iterable<string>, list: Node) => {
+            // The code argument may be supplied by a computed array.
+            const known = list?.type === 'ArrayExpression';
+            dynamicCall(targets, known ? list.elements : [], !known);
+          };
+          for (const method of propName(c)) {
+            if (method === 'call') dynamicCall(receiver, n.arguments.slice(1));
+            if (method === 'apply') {
+              withArrayArgs(receiver, n.arguments[1]);
+              if (receiver.has('Reflect')) withArrayArgs(exactOf(n.arguments[0]), n.arguments[2]);
+            }
+          }
+        }
         if (c.type === 'Identifier' && !lookup(c)) {
           browserCall(c.name);
-          if (c.name === 'eval' || c.name === 'Function') emit('dynamic-read', c.name, n);
-          if (c.name === 'importScripts') emit('loads-script', c.name, n);
-          if ((c.name === 'setTimeout' || c.name === 'setInterval') && stringsOf(n.arguments[0]).size) emit('dynamic-read', c.name, n);
         }
         if (c.type !== 'MemberExpression') break;
         const receiverNames = namesOf(c.object);
