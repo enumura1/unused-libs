@@ -297,3 +297,46 @@ test('a plugin registration cannot become UNUSED by being judged before its unce
     expect(libraries.find((l) => l.url === plugin)?.verdict).toBe('review');
   }
 });
+
+describe('inline handlers are JavaScript, not plain names', () => {
+  const url = 'https://example.com/pure-xeno.js';
+  const scan = async (handler: string, fragment = false, link = false) => {
+    const cwd = await mkdtemp(path.join(tmpdir(), 'unused-libs-'));
+    const attr = handler.replaceAll('&', '&amp;').replaceAll('"', '&quot;');
+    const body = link ? `<a href="javascript:${attr}">go</a>` : `<button onclick="${attr}">go</button>`;
+    await writeFile(path.join(cwd, 'a.html'), page(tag(url), '', fragment ? '' : body));
+    if (fragment) await writeFile(path.join(cwd, 'fragment.html'), body);
+    return (await analyze(['.'], { cwd, fetchScript: async () => 'window.XenoApi = function () {}' })).pages[0]!.libraries[0]!;
+  };
+  test.each([
+    'return XenoApi()',
+    'window.XenoApi()',
+    'Reflect.get(window, "XenoApi")()',
+    'this.XenoApi()',
+  ])('explicit handler use: %s', async (handler) => {
+    expect((await scan(handler)).verdict).toBe('used');
+  });
+  test.each([
+    'console.log("XenoApi")',
+    'const XenoApi = () => {}; XenoApi()',
+    '/* XenoApi() */ return false',
+    'const value = { XenoApi: 1 }; return false',
+  ])('unrelated handler name: %s', async (handler) => {
+    expect((await scan(handler)).verdict).toBe('unused');
+  });
+  test.each([
+    'window[location.hash.slice(1)]()',
+    'eval(location.hash.slice(1))',
+    'this[location.hash.slice(1)]()',
+    'return {{.Handler}}',
+  ])('uncertain handler use: %s', async (handler) => {
+    expect((await scan(handler)).verdict).not.toBe('unused');
+  });
+  test('dynamic lookup in an HTML fragment', async () => {
+    expect((await scan('window[location.hash.slice(1)]()', true)).verdict).not.toBe('unused');
+  });
+  test('a javascript: link is also parsed', async () => {
+    expect((await scan('XenoApi()', false, true)).verdict).toBe('used');
+    expect((await scan('console.log("XenoApi")', false, true)).verdict).toBe('unused');
+  });
+});

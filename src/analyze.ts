@@ -280,7 +280,7 @@ const HTML_TAGS = new Set(('a abbr address area article aside audio b base bdi b
   'g path circle ellipse line polygon polyline rect text tspan defs use symbol mask filter image stop pattern marker math animate mi mo mn mrow').split(' '));
 
 interface Context {
-  uses: Map<SourceFile, { calls: Set<string>; methods: Set<string>; clear: boolean }>;
+  uses: Map<SourceFile, { calls: Set<string>; methods: Set<string>; clear: boolean; dynamic: boolean }>;
   /** Every script source in the project, including ones a bundler would build. */
   sourceFiles: string[];
   sources?: Promise<{ name: string; text: string }[]>;
@@ -323,6 +323,16 @@ function scriptFacts(code: string, module = false): ScriptFacts | null {
   let facts = factsOf.get(key);
   if (facts === undefined) factsOf.set(key, (facts = analyzeScript(code, { module, builtins: BUILTINS })));
   return facts;
+}
+
+// An inline handler is a function body, not a standalone script: return is
+// legal and local variables do not declare page globals. Some handlers (e.g.
+// body.onload) receive window as this. Include that possibility conservatively.
+function handlerFacts(code: string, dialect: Dialect): ScriptFacts | null {
+  if (tokenize(code, dialect).length) return null;
+  const prefix = '(function(event) {\n';
+  const parsed = scriptFacts(prefix + code + '\n}).call(window)');
+  return parsed && { ...parsed, facts: parsed.facts.filter((x) => x.offset >= prefix.length && x.offset < prefix.length + code.length) };
 }
 
 async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResult | null> {
@@ -450,7 +460,17 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
       for (const x of lib.facts?.facts ?? []) if (x.kind === 'write' && !BUILTINS.has(x.name) && !DOM_PROPERTIES.has(x.name)) lib.exports.add(x.name);
       libs.push(lib);
     }
-    for (const h of f.page.handlers) for (const w of words(h)) live.push({ kind: 'prop', name: w, offset: 0 });
+    for (const h of f.page.handlers) {
+      const parsed = handlerFacts(h, f.dialect);
+      if (!parsed) {
+        doubts.add(`could not parse an inline handler in ${f.name}`);
+        // Retain the old conservative name hints for unsupported syntax.
+        for (const w of words(h)) live.push({ kind: 'prop', name: w, offset: 0 });
+        continue;
+      }
+      if (parsed.incomplete) doubts.add(`an inline handler in ${f.name} is too complex to follow completely`);
+      for (const x of parsed.facts) { allFacts.push(x); live.push(x); }
+    }
     for (const a of f.page.attributes) for (const w of words(a)) live.push({ kind: 'text', name: w, offset: 0, code: true });
   }
   if (!libs.length) return null;
@@ -686,20 +706,32 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
   settle();
 
   /** Names that the scripts of another page or fragment really use. */
-  const usesIn = (f: SourceFile): { calls: Set<string>; methods: Set<string>; clear: boolean } => {
+  const usesIn = (f: SourceFile): { calls: Set<string>; methods: Set<string>; clear: boolean; dynamic: boolean } => {
     const known = ctx.uses.get(f);
     if (known) return known;
-    const out = { calls: new Set<string>(), methods: new Set<string>(), clear: true };
+    const out = { calls: new Set<string>(), methods: new Set<string>(), clear: true, dynamic: false };
+    const collect = (p: ScriptFacts) => {
+      if (p.incomplete) out.dynamic = true;
+      for (const x of p.facts) {
+        if (x.kind === 'read' || (x.kind === 'text' && x.code)) out.calls.add(x.name);
+        if (x.kind === 'prop' && x.call && x.direct !== false) out.methods.add(x.name);
+        if (x.kind === 'dynamic-read' || x.kind === 'loads-script') out.dynamic = true;
+      }
+    };
     for (const sc of f.page.scripts) {
       if (sc.code === undefined) continue;
       const all = [scriptFacts(sc.code, sc.module), ...(scriptVariants(sc.code, f.dialect) ?? []).map((v) => scriptFacts(v, sc.module))].filter((x) => x !== null);
       if (!all.length) out.clear = false;
-      for (const p of all) for (const x of p.facts) {
-        if (x.kind === 'read' || (x.kind === 'text' && x.code)) out.calls.add(x.name);
-        if (x.kind === 'prop' && x.call && x.direct !== false) out.methods.add(x.name);
+      for (const p of all) collect(p);
+    }
+    for (const h of f.page.handlers) {
+      const parsed = handlerFacts(h, f.dialect);
+      if (parsed) collect(parsed);
+      else {
+        out.dynamic = true;
+        for (const w of words(h)) out.calls.add(w);
       }
     }
-    for (const h of f.page.handlers) for (const w of words(h)) out.calls.add(w);
     ctx.uses.set(f, out);
     return out;
   };
@@ -719,6 +751,7 @@ async function analyzeGroup(group: SourceFile[], ctx: Context): Promise<PageResu
       const u = usesIn(f);
       const name = [...provided].find((n) => u.calls.has(n)) ?? [...own, ...(l.markup?.methods ?? [])].find((n) => u.methods.has(n));
       if (name) return { sure: true, reason: `${f.name} uses \`${name}\`, and can be shown in this page` };
+      if (u.dynamic) return { sure: false, reason: `${f.name} may look up globals or load more code dynamically` };
       const loose = text.replace(/<script\b[\s\S]*?<\/script\s*>/gi, ' ');
       if ([...provided].some((n) => usesName(loose, n))) return { sure: false, reason: `also mentioned in ${f.name}, which may share a page with it` };
       if (!u.clear && [...provided].some((n) => n.length > 1 && words(withoutUrls(text)).includes(n))) return { sure: false, reason: `also mentioned in ${f.name}, which may share a page with it` };
