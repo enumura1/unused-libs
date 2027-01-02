@@ -374,3 +374,38 @@ describe('inline handlers are JavaScript, not plain names', () => {
     expect((await scan('console.log("XenoApi")', false, true)).verdict).toBe('unused');
   });
 });
+
+describe('dynamic code execution through standard aliases', () => {
+  const url = 'https://example.com/pure-xeno.js';
+  const scan = async (script: string) => {
+    const cwd = await mkdtemp(path.join(tmpdir(), 'unused-libs-'));
+    await writeFile(path.join(cwd, 'a.html'), page(tag(url), script));
+    return (await analyze(['.'], { cwd, fetchScript: async () => 'window.XenoApi = function () {}' })).pages[0]!.libraries[0]!;
+  };
+  test.each([
+    'window.eval(location.hash.slice(1))',
+    'globalThis["eval"](location.hash.slice(1))',
+    'const execute = eval; execute(location.hash.slice(1))',
+    'const execute = window.eval; execute(location.hash.slice(1))',
+    '(0, eval)(location.hash.slice(1))',
+    'new window.Function(location.hash.slice(1))()',
+    'const F = globalThis.Function; F(location.hash.slice(1))()',
+    'eval.call(null, location.hash.slice(1))',
+    'eval.apply(null, args)',
+    'Reflect.apply(window.eval, null, [location.hash.slice(1)])',
+    'window.setTimeout("run()", 1)',
+    'const schedule = setTimeout; schedule("run()", 1)',
+    'window.setInterval(`run(${location.hash})`, 1)',
+    'window.setTimeout.call(window, "run()", 1)',
+    'Reflect.apply(setTimeout, window, ["run()", 1])',
+    'setTimeout.apply(window, args)',
+    'const load = importScripts; load(location.hash)',
+  ])('dynamic execution: %s', async (script) => expect((await scan(script)).verdict).not.toBe('unused'));
+  test.each([
+    'const eval = () => {}; eval("unrelated")',
+    'const box = { eval() {} }; box.eval("unrelated")',
+    'const Function = () => {}; Function("unrelated")',
+    'setTimeout(() => console.log("ready"), 1)',
+    'window.setTimeout(() => console.log("ready"), 1)',
+  ])('unrelated callable or static callback: %s', async (script) => expect((await scan(script)).verdict).toBe('unused'));
+});
