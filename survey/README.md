@@ -6,7 +6,7 @@ Does the tool find unused libraries, and does it ever call a used one unused? Te
 
 **What is measured**
 
-1. Each project as it is. Every library that was already there and is called unused is checked by hand, with a text search that does not use this tool.
+1. Each project as it is. Libraries that were already there and were called unused were checked by hand with a text search that did not use this tool. This is a review of findings, not an exhaustive ground truth for all libraries; a text search cannot establish absence of indirect use or startup effects.
 2. Libraries that nothing uses are added: a plain one, Bootstrap and a jQuery plugin. The right answer is UNUSED, or LIKELY with a list of places to check.
 3. Libraries that are used in several ways are added: a direct call, `onclick`, an event listener, an alias of `window`, a template branch, the project's own script, attributes and a plugin. UNUSED would be wrong.
 
@@ -39,15 +39,28 @@ A lot, and the table below hides it. The added unused libraries are almost alway
 | The same without rules for named libraries | 276 of 558 (49%) |
 | Used in three ways, and called used | 241 of 241, each way |
 
-The last row only has libraries whose author declares the global name, so that the answer does not come from this tool. Plugins were tested without the library they belong to, which makes some of the 558 harder than on a real page.
+The last row only has libraries for which a candidate global was found from a declaration or a wrapper heuristic, independently of this analyzer. This does not guarantee that every generated invocation is a valid API call. Plugins were tested without the library they belong to, which makes some of the 558 harder than on a real page.
 
 The most common reasons for REVIEW there: no global name was found (69), the library listens to events when it loads (49), or it searches the page for elements when it loads (42).
 
-So the general part is safe, but it gives up too often. Without a rule for the name, it cannot tell a library that works by itself from one that only prepares itself.
+The historical 56% is the share classified UNUSED or LIKELY on pages with no explicit reference, **not measured recall of scripts known safe to remove**. Startup effects, plugin requirements, and unverified candidate globals mean the ground truth is incomplete. Zero observed errors in selected reference patterns is not proof of general safety. Without a rule for a name, the analyzer often cannot tell a library that works by itself from one that only prepares itself.
 
 ```bash
 node survey/libraries.mjs    # downloads about 3 GB, runs no library code
+# Optional exact sample file (entries can include npm package version):
+node survey/libraries.mjs /tmp/libraries result.json sample.json
 ```
+
+New runs report UNUSED, LIKELY, REVIEW, used, service, and error separately. Each analyzed row records the resolved npm version, selected artifact path, and SHA-256. The original sample lists package names, not immutable versions; pin versions in a new sample and retain its output hashes if comparing analyzer revisions. Keep the old cached downloads when comparing to an existing run.
+
+### Evaluation protocol for future changes
+
+- Use the existing projects, library sample, and known failure examples as development/regression data. They have already influenced the rules.
+- Freeze a separate, version-pinned sample of package families before inspecting analyzer results. Keep related plugins, editions and versions on the same side of the split. Record the selection method, excluded packages, file paths and hashes.
+- Label removal safety manually from source and page context, independently of the analyzer. Include used APIs, reachable startup effects, unused pure APIs, and unresolved cases; do not label "no explicit call" as safe by default. Have a second reviewer resolve disagreements where practical.
+- On the frozen sample report strict UNUSED precision and recall on independently labeled cases, false UNUSED counts on used cases, and the distribution of LIKELY/REVIEW separately. Report unlabelable cases and errors, not just the successfully parsed sample.
+- Once a holdout failure is used to change the implementation, that case becomes regression data; evaluate the next revision on a fresh held-out set. No library execution is required by this protocol.
+
 
 ## Results today, with the same few added libraries
 
@@ -61,7 +74,7 @@ node survey/libraries.mjs    # downloads about 3 GB, runs no library code
 | Sixth | 134 | 288 of 316 | 0 of 1,025 | 458 of 544 |
 | **Seventh** | **140** | **294 of 315 (93%)** | **0 of 1,088** | **364 of 385 (95%)** |
 
-"Found" means UNUSED or LIKELY. "Decided" counts a library once per project and leaves out hosted services. The rules were improved with the first six sets, so only the seventh shows how the tool does on projects it has never seen. One rule was added after looking at the seventh set (Popper, below). It only turns answers into REVIEW.
+"Found" means UNUSED or LIKELY. "Decided" counts a library once per project and leaves out hosted services. The first six sets informed the rules. The first pass on the seventh set (reported below) was an unseen-project evaluation, but its final results are not an untouched holdout: a Popper-specific rule was added after inspecting that set. It turns answers into REVIEW.
 
 No project stopped with an error. The median time is half a second, and 95 % finish in 8 seconds.
 
@@ -81,7 +94,7 @@ These numbers are from the first look at each set, before anything was fixed.
 
 The fourth set was first used while the rules were still changing, so it has no clean first look.
 
-Each mistake led to a general rule and a test, and the next set was taken to check the result on new projects.
+The mistakes informed subsequent rules and tests; some rules are library-specific. Later sets were used to check new projects. The inspected data should now be treated as regression data.
 
 ### What this does not show
 
